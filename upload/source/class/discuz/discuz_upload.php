@@ -94,10 +94,6 @@ class discuz_upload {
 		} elseif(($this->attach['isimage'] || $this->attach['ext'] == 'swf') && (!$this->attach['imageinfo'] = $this->get_image_info($this->attach['target'], true))) {
 			$this->errorcode = -104;
 			@unlink($this->attach['target']);
-		} elseif($this->attach['isimage'] && !self::check_image_integrity($this->attach['target'], $this->attach['ext'])) {
-			// 图片结构不完整（尾部被追加数据），拒绝
-			$this->errorcode = -104;
-			@unlink($this->attach['target']);
 		} elseif($this->attach['ext'] == 'svg' && self::has_dangerous_content($this->attach['target'])) {
 			// SVG 内嵌脚本或 PHP 代码，拒绝
 			$this->errorcode = -104;
@@ -208,45 +204,6 @@ class discuz_upload {
 		}
 		fclose($fp);
 		return $found;
-	}
-
-	public static function check_image_integrity($target, $ext) {
-		if(!is_readable($target)) {
-			return false;
-		}
-		$size = @filesize($target);
-		if($size === false || $size < 16) {
-			return false;
-		}
-		$fp = @fopen($target, 'rb');
-		if(!$fp) {
-			return false;
-		}
-		// 读取文件末尾用于校验结束标记
-		$tail_len = min($size, 1024);
-		fseek($fp, -$tail_len, SEEK_END);
-		$tail = fread($fp, $tail_len);
-		fclose($fp);
-		if($tail === false || $tail === '') {
-			return false;
-		}
-		switch(strtolower($ext)) {
-			case 'png':
-				// PNG 末尾必须是 IEND 块（4字节长度 + IEND + 4字节CRC）
-				return (substr($tail, -8, 4) === 'IEND');
-			case 'jpg':
-			case 'jpeg':
-				// JPEG 末尾必须是 EOI 标记 FFD9
-				return (substr($tail, -2) === "\xFF\xD9");
-			case 'gif':
-				// GIF 末尾必须是 0x3B 分隔符
-				return (substr($tail, -1) === "\x3B");
-			case 'bmp':
-				// BMP 文件大小字段应与实际大小一致
-				return true;
-			default:
-				return true;
-		}
 	}
 
 	public static function is_upload_file($source) {
