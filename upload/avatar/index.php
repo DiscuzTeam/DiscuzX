@@ -15,6 +15,8 @@ $discuz->init();
 
 header('Cache-Control: max-age=86400');
 
+$size = $_GET['size'] ?? 'middle';
+
 $url = avatar($_GET['uid'] ?? 0, in_array($size, ['big', 'middle', 'small']) ? $size : 'middle', true);
 if(!filter_var($url, FILTER_VALIDATE_URL)) {
 	$url = '../'.$url;
