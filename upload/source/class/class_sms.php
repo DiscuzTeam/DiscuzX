@@ -125,7 +125,10 @@ class sms {
 			// 单号码/单用户风控规则
 			$ut = table_common_smslog::t()->get_sms_by_ut($uid, $smstimelimit);
 			$mmt = table_common_smslog::t()->get_sms_by_mmt($secmobicc, $secmobile, $smstimelimit);
-			if($time - $ut[0]['dateline'] < $smsinterval || $time - $mmt[0]['dateline'] < $smsinterval) {
+			// 查询结果无序，需取时间窗口内最近一次发送时间
+			$utlast = $ut ? max(array_column($ut, 'dateline')) : 0;
+			$mmtlast = $mmt ? max(array_column($mmt, 'dateline')) : 0;
+			if($time - $utlast < $smsinterval || $time - $mmtlast < $smsinterval) {
 				return self::DISCUZ_CLASS_SMS_ERROR_TIMELESS;
 			}
 			if(count($ut) > $smsnumlimit || count($mmt) > $smsnumlimit) {
