@@ -29,13 +29,17 @@ function userlogin($username, $password, $questionid, $answer, $loginfield = 'us
 		loaducenter();
 	}
 	if($isuid == 3) {
+		$return['ucresult'] = [0];
 		if(!strcmp(dintval($username), $username) && getglobal('setting/uidlogin')) {
 			$return['ucresult'] = uc_user_login($username, $password, 1, 1, $questionid, $answer, $ip, 1);
 		} elseif(isemail($username)) {
 			$return['ucresult'] = uc_user_login($username, $password, 2, 1, $questionid, $answer, $ip, 1);
-		} elseif(preg_match('/^(\d{1,12}|\d{1,3}-\d{1,12})$/', $username) && getglobal('setting/secmobilelogin')) {
-			$username = !str_contains($username, '-') ? (getglobal('setting/smsdefaultcc').'-'.$username) : $username;
-			$return['ucresult'] = uc_user_login($username, $password, 4, 1, $questionid, $answer, $ip, 1);
+		}
+		// 纯数字既可能是 UID 也可能是手机号：按 UID 登录失败后再按手机号登录
+		if($return['ucresult'][0] <= 0 && $return['ucresult'][0] != -3 && preg_match('/^(\d{1,12}|\d{1,3}-\d{1,12})$/', $username) && getglobal('setting/secmobilelogin')) {
+			// 不覆盖 $username，下面按用户名登录时仍用用户输入的原文
+			$mobile = !str_contains($username, '-') ? (getglobal('setting/smsdefaultcc').'-'.$username) : $username;
+			$return['ucresult'] = uc_user_login($mobile, $password, 4, 1, $questionid, $answer, $ip, 1);
 		}
 		if($return['ucresult'][0] <= 0 && $return['ucresult'][0] != -3) {
 			$return['ucresult'] = uc_user_login(addslashes($username), $password, 0, 1, $questionid, $answer, $ip);
