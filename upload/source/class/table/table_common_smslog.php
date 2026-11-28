@@ -36,7 +36,7 @@ class table_common_smslog extends discuz_table {
 
 	public function get_sms_by_ut($uid, $time) {
 		$dateline = time() - $time;
-		return DB::fetch_all('SELECT dateline FROM %t WHERE status >= 0 AND dateline > %d AND uid = %d', [$this->_table, $uid, $dateline]);
+		return DB::fetch_all('SELECT dateline FROM %t WHERE status >= 0 AND dateline > %d AND uid = %d', [$this->_table, $dateline, $uid]);
 	}
 
 	public function get_sms_by_mmt($secmobicc, $secmobile, $time) {
