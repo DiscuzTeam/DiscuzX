@@ -60,7 +60,11 @@ class sms {
 		$smsverifylimit = $smsverifylimit > 0 ? $smsverifylimit : 5;
 		$lastsend = table_common_smslog::t()->get_lastsms_by_uumm($uid, $svctype, $secmobicc, $secmobile);
 		$result = self::DISCUZ_CLASS_SMS_VERIFY_FAIL;
-		if($seccode == $lastsend['content'] && $lastsend['verify'] < $smsverifylimit && time() - $lastsend['dateline'] < $smstimelimit) {
+		if(empty($lastsend)) {
+			return $result;
+		}
+		// 按字符串严格比较，避免数字字符串按数值比较（如 0123 与 123）
+		if((string)$seccode !== '' && hash_equals((string)$lastsend['content'], (string)$seccode) && $lastsend['verify'] < $smsverifylimit && time() - $lastsend['dateline'] < $smstimelimit) {
 			$result = self::DISCUZ_CLASS_SMS_VERIFY_PASS;
 		}
 		if($lastsend['verify'] >= $smsverifylimit) {
