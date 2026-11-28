@@ -24,7 +24,7 @@ if($step == 0) {
 	$tmpdir = DISCUZ_DATA.'./download/'.$_GET['rid'];
 	$end = '';
 	$md5tmp = DISCUZ_DATA.'./download/'.$_GET['rid'].'.md5';
-	if($packnum) {
+	if($packnum && file_exists($md5tmp)) {
 		list($md5total, $md5s) = dunserialize(implode('', @file($md5tmp)));
 		dmkdir($tmpdir, 0777, false);
 	} else {
@@ -104,6 +104,7 @@ if($step == 0) {
 		cpmsg('cloudaddons_installing', "action=cloudaddons&operation=download&addonids={$_GET['addonids']}&i=$addoni&end=$end&step=2&md5hash=".$_GET['md5hash'].'&timestamp='.$_GET['timestamp'], 'loading', ['addonid' => $_GET['key'].'.'.$_GET['type']], FALSE);
 	}
 } elseif($step == 2) {
+	$_G['treeop']['md5'] = $_G['treeop']['md5old'] = [];
 	$tmpdir = DISCUZ_DATA.'./download/'.$_GET['rid'];
 	if(!file_exists($tmpdir)) {
 		dir_clear($tmpdir);
