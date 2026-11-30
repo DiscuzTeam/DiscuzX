@@ -932,7 +932,11 @@ function template($file, $templateid = 0, $tpldir = '', $gettplfile = 0, $primal
 			$mobiletplfile = DISCUZ_TEMPLATE('./template/default/'.$file.'.php');
 			if(!tplfile::file_exists($mobiletplfile) && !$_G['forcemobilemessage'] && empty($_GET['mobilediy'])) {
 				$url = $_SERVER['REQUEST_URI'].(strexists($_SERVER['REQUEST_URI'], '?') ? '&' : '?').'mobile=no';
-				showmessage('mobile_template_no_found', '', ['url' => $url]);
+				if (isset($_G['config']['templatedeveloper']) && $_G['config']['templatedeveloper']) {
+					showmessage('template_developer_not_in_mobile', '', ['file' => $file, 'url' => $url]);
+				} else {
+					showmessage('mobile_template_no_found', '', ['url' => $url]);
+				}
 			} else {
 				$tplfile = $mobiletplfile;
 			}
@@ -2763,8 +2767,8 @@ function dunserialize($data) {
 	// 考虑到 PHP 8 增强了类型体系, 此类数据直接送 unserialize 会导致 Fatal Error, 需要通过代码层面对此情况进行规避.
 	if(is_array($data)) {
 		$ret = $data;
-	} elseif(($ret = @unserialize($data)) === false) {
-		$ret = @unserialize(stripslashes($data));
+	} elseif(($ret = @unserialize($data, ['allowed_classes' => false])) === false) {
+		$ret = @unserialize(stripslashes($data), ['allowed_classes' => false]);
 	}
 	return $ret;
 }

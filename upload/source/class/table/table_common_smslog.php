@@ -36,7 +36,7 @@ class table_common_smslog extends discuz_table {
 
 	public function get_sms_by_ut($uid, $time) {
 		$dateline = time() - $time;
-		return DB::fetch_all('SELECT dateline FROM %t WHERE status >= 0 AND dateline > %d AND uid = %d', [$this->_table, $uid, $dateline]);
+		return DB::fetch_all('SELECT dateline FROM %t WHERE status >= 0 AND dateline > %d AND uid = %d', [$this->_table, $dateline, $uid]);
 	}
 
 	public function get_sms_by_mmt($secmobicc, $secmobile, $time) {
@@ -47,7 +47,7 @@ class table_common_smslog extends discuz_table {
 	public function count_sms_by_milions_mmt($secmobicc, $secmobile, $time) {
 		$dateline = time() - $time;
 		$secmobile = substr($secmobile, 0, -4);
-		return DB::result_first('SELECT COUNT(*) FROM %t WHERE secmobicc = %d AND secmobile LIKE %d AND dateline > %d', [$this->_table, $secmobicc, $secmobile, $dateline]);
+		return DB::result_first('SELECT COUNT(*) FROM %t WHERE secmobicc = %s AND %i AND dateline > %d', [$this->_table, $secmobicc, DB::field('secmobile', $secmobile.'%', 'like'), $dateline]);
 	}
 
 	public function count_sms_by_time($time) {
