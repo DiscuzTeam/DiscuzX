@@ -648,8 +648,8 @@ class editorBlock {
 		$language = preg_replace('/[^a-zA-Z0-9_\-]/', '', is_string($language) ? $language : (string)$language);
 		$n_count = intval($n_count);
 		$code = str_replace(
-			['`', '${'],
-			['\`', '\${'],
+			['\\', '`', '${'],
+			['\\\\', '\`', '\${'],
 			$code
 		);
 		$code = dhtmlspecialchars($code);
