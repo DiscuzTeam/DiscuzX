@@ -60,5 +60,12 @@ class table_home_blacklist extends discuz_table {
 	public function delete_by_uid_buid($uid, $buid) {
 		return DB::query('DELETE FROM %t WHERE uid=%d AND buid=%d', [$this->_table, $uid, $buid]);
 	}
+
+	public function delete_by_uid_or_buid($uids) {
+		if(!$uids) {
+			return null;
+		}
+		return DB::delete($this->_table, DB::field('uid', $uids).' OR '.DB::field('buid', $uids));
+	}
 }
 

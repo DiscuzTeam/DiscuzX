@@ -58,6 +58,7 @@ function deletemember($uids, $delpost = true) {
 	table_home_comment::t()->delete_by_uid($arruids);
 	table_home_visitor::t()->delete_by_uid_or_vuid($uids);
 	table_home_friend::t()->delete_by_uid_fuid($arruids);
+	table_home_blacklist::t()->delete_by_uid_or_buid($arruids);
 	table_home_friend_request::t()->delete_by_uid_or_fuid($arruids);
 	table_common_invite::t()->delete_by_uid_or_fuid($arruids);
 	table_common_moderate::t()->delete_moderate($arruids, 'uid_cid');
