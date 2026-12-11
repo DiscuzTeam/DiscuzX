@@ -91,6 +91,9 @@
 					<!--{if in_array($thread['displayorder'], array(1, 2, 3, 4))}-->
 					<span class="micon">{lang mobzhiding}</span>
 					<!--{/if}-->
+					<!--{if $thread['icon'] >= 0 && $_G['cache']['stamps'][$thread['icon']]}-->
+					<img src="{STATICURL}image/stamp/{$_G['cache']['stamps'][$thread['icon']]['url']}" alt="{$_G['cache']['stamps'][$thread['icon']]['text']}" class="stamp" />
+					<!--{/if}-->
 					<em $thread['highlight']>{$thread['subject']}</em>
 				</a>
 			</li>
@@ -137,6 +140,9 @@
 						<!--{/if}-->
 						<!--{if $thread['digest'] > 0}-->
 						<span class="micon digest">{lang thread_digest}</span>
+						<!--{/if}-->
+						<!--{if $thread['icon'] >= 0 && $_G['cache']['stamps'][$thread['icon']]}-->
+						<img src="{STATICURL}image/stamp/{$_G['cache']['stamps'][$thread['icon']]['url']}" alt="{$_G['cache']['stamps'][$thread['icon']]['text']}" class="stamp" />
 						<!--{/if}-->
 						<em $thread['highlight']>{$thread['subject']}</em>
 					</div>
