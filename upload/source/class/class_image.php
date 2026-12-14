@@ -166,6 +166,8 @@ class image {
 		if(!is_readable($source) || !is_writable($targetpath)) {
 			return -2;
 		}
+		/* Remote sources were downloaded to a temp file above; filesize() of the URL was false */
+		$this->imginfo['size'] = (int)@filesize($source);
 
 		$imginfo = @getimagesize($source);
 		if($imginfo === FALSE) {
@@ -216,7 +218,7 @@ class image {
 			if(!($fp = @fopen($source, 'rb'))) {
 				return -2;
 			}
-			$content = fread($fp, $this->imginfo['size']);
+			$content = $this->imginfo['size'] > 0 ? fread($fp, $this->imginfo['size']) : '';
 			fclose($fp);
 			$this->imginfo['animated'] = !str_contains($content, 'NETSCAPE2.0') ? 0 : 1;
 		} elseif(!$this->libmethod && $this->imginfo['mime'] == 'image/webp') {
