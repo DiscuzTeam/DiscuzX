@@ -644,7 +644,9 @@ function del_newsletter($cachename) {
 }
 
 function get_newsletter($cachename) {
-	foreach(table_common_cache::t()->fetch_all($cachename) as $result) {
+	/* fetch_all() needs an array: with a string, array_diff() throws a TypeError on PHP 8 when the memory cache is on */
+	$data = '';
+	foreach(table_common_cache::t()->fetch_all([$cachename]) as $result) {
 		$data = $result['cachevalue'];
 	}
 	return $data;
