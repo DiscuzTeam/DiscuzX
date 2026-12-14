@@ -25,7 +25,10 @@ function domessageformat(array $value, array $recommend_status): array {
 
 	// 处理记录内容，确保链接和媒体正确显示
 	require_once libfile('function/discuzcode');
-	$value['message'] = preg_replace_callback('/http[s]?:\/\/[a-zA-Z0-9\-\._~:\/?#[\]@!\$&\'\(\)\*\+,;=.]+/', function($matches) {
+	$value['message'] = preg_replace_callback('/<a\b[^>]*>.*?<\/a>|<[^>]*>|http[s]?:\/\/[a-zA-Z0-9\-\._~:\/?#[\]@!\$&\'\(\)\*\+,;=.]+/is', function($matches) {
+		if($matches[0][0] === '<') {
+			return $matches[0];
+		}
 		$url = $matches[0];
 		$url = preg_replace('/(&nbsp;)+$/', '', $url);
 		$url = trim($url);
