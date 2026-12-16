@@ -452,7 +452,9 @@ if($op == 'block') {
 			$item['fields'] = dunserialize($item['fields']);
 		}
 	} elseif($op == 'push') {
-
+		if(!$allowmanage && !$allowdata) {
+			showmessage('block_edit_nopermission');
+		}
 		$item = get_push_item($block, $thestyle, $_GET['id'], $_GET['idtype']);
 		if($itemid) {
 			$item['itemid'] = $itemid;
