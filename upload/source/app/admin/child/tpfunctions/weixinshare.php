@@ -14,11 +14,11 @@ $mask = '**********';
 
 if(submitcheck('settingsubmit')) {
 
-	$settingnew = $_GET['settingnew'];
+	$settingnew = [];
 
 	// 兼容 GET / POST 两种表单提交方式（getgpc 会依次尝试）
 	$raw = (array)getgpc('settingnew');
-	$wx = (array)($raw['wxshare'] ?? $settingnew['wxshare'] ?? []);
+	$wx = (array)($raw['wxshare'] ?? []);
 
 	// AppSecret 掩码处理：若提交内容包含掩码，说明未修改，保留原值
 	if(!empty($wx['appsecret']) && str_contains($wx['appsecret'], $mask)) {

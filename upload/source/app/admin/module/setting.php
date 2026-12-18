@@ -34,6 +34,9 @@ if(!submitcheck('settingsubmit')) {
 } else {
 
 	$settingnew = $_GET['settingnew'];
+	if($operation !== 'credits' && isset($settingnew['creditsformula'])) {
+		cpmsg('setting_creditsformula_invalid', '', 'error');
+	}
 
 	require_once $file;
 

@@ -138,6 +138,9 @@ function import_styles($ignoreversion = 1, $dir = '', $restoreid = 0, $updatecac
 			}
 			foreach($stylearray['style'] as $variable => $substitute) {
 				if(!isset($stylevars[$variable])) {
+					if(stylevar_name_is_reserved($variable) && !in_array($variable, ['imgdir', 'stypeid', 'available'], true)) {
+						cpmsg('styles_edit_variable_illegal', 'action=styles', 'error');
+					}
 					$substitute = @dhtmlspecialchars($substitute);
 					table_common_stylevar::t()->insert(['styleid' => $styleidnew, 'variable' => $variable, 'substitute' => $substitute]);
 				}
@@ -240,7 +243,7 @@ function import_styles($ignoreversion = 1, $dir = '', $restoreid = 0, $updatecac
 				$stylearray['setting']['styleid'] = $styleidnew;
 			}
 
-			if(!empty($stylearray['setting'])) {
+			if($dir && !empty($stylearray['setting'])) {
 				table_common_setting::t()->update_batch($stylearray['setting']);
 			}
 

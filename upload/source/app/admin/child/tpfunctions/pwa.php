@@ -12,10 +12,10 @@ if(!defined('IN_DISCUZ') || !defined('IN_ADMINCP')) {
 
 if(submitcheck('settingsubmit')) {
 
-	$settingnew = $_GET['settingnew'];
+	$settingnew = [];
 
 	$raw = (array)getgpc('settingnew');
-	$pwa = (array)($raw['pwa'] ?? $settingnew['pwa'] ?? []);
+	$pwa = (array)($raw['pwa'] ?? []);
 
 	$settingnew['pwa'] = [
 		'allow' => !empty($pwa['allow']) ? 1 : 0,
