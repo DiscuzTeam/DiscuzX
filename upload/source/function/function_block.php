@@ -30,6 +30,9 @@ function block_script($blockclass, $script) {
 			$_G[$var] = $xmlid ? new $class($xmlid) : new $class();
 		} elseif(@include_once libfile($class, 'class/block/'.$dirname)) {
 			$_G[$var] = $xmlid ? new $class($xmlid) : new $class();
+		} elseif(preg_match('/^\w+$/', $dirname) && preg_match('/^\w+$/', $script) &&
+			@include_once MITFRAME_APP($dirname).'/block/'.$class.'.php') {
+			$_G[$var] = $xmlid ? new $class($xmlid) : new $class();
 		}
 	}
 	return $_G[$var];
@@ -951,27 +954,44 @@ function blockclass_cache() {
 			$dirs[$filename] = $dir.$filename.'/';
 		}
 	}
+	closedir($dh);
 	ksort($dirs);
+	$blockdirs = [];
+	foreach($dirs as $name => $dir) {
+		$blockdirs[] = [$name, $dir];
+	}
 	if(!empty($_G['setting']['plugins']['available'])) {
 		foreach($_G['setting']['plugins']['available'] as $key) {
 			$dir = DISCUZ_PLUGIN($key).'/block';
 			if(!file_exists($dir) || !file_exists($dir.'/blockclass.php')) {
 				continue;
 			}
-			$dirs[$key] = $dir.'/';
+			$blockdirs[] = [$key, $dir.'/'];
 		}
 	}
-	foreach($dirs as $name => $dir) {
+	$appdir = MITFRAME_APP();
+	$dh = opendir($appdir);
+	while(($filename = readdir($dh))) {
+		if(is_dir($appdir.'/'.$filename) && !str_starts_with($filename, '.')) {
+			$dir = MITFRAME_APP($filename).'/block';
+			if(!file_exists($dir) || !file_exists($dir.'/blockclass.php')) {
+				continue;
+			}
+			$blockdirs[] = [$filename, $dir.'/'];
+		}
+	}
+	closedir($dh);
+	foreach($blockdirs as [$name, $dir]) {
 		$blockclass = $blockconvert = [];
 		if(file_exists($dir.'blockclass.php')) {
 			include_once($dir.'blockclass.php');
 		}
 		if(empty($blockclass['name'])) {
-			$blockclass['name'] = $name;
+			$blockclass['name'] = $data[$name]['name'] ?? $name;
 		} else {
 			$blockclass['name'] = dhtmlspecialchars($blockclass['name']);
 		}
-		$blockclass['subs'] = [];
+		$blockclass['subs'] = $data[$name]['subs'] ?? [];
 
 		$dh = opendir($dir);
 		while(($filename = readdir($dh))) {
@@ -1035,6 +1055,7 @@ function blockclass_cache() {
 				}
 			}
 		}
+		closedir($dh);
 
 		if($blockclass['subs']) {
 			$data[$name] = $blockclass;
@@ -1057,7 +1078,7 @@ function blockclass_cache() {
 		}
 
 		if(!empty($blockconvert)) {
-			$dataconvert[$name] = $blockconvert;
+			$dataconvert[$name] = array_merge($dataconvert[$name] ?? [], $blockconvert);
 		}
 
 	}
