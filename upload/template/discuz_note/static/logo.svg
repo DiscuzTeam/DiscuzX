@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="40" viewBox="0 0 132 40" role="img" aria-label="Note">
+	<rect width="132" height="40" rx="8" fill="#24201b"/>
+	<circle cx="22" cy="20" r="7" fill="#b4552d"/>
+	<text x="38" y="26" fill="#f7f4ee" font-family="Georgia,serif" font-size="17" letter-spacing="3">NOTE</text>
+</svg>

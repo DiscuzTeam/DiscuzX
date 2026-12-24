@@ -1,0 +1,1278 @@
+/* ==========================================================================
+   空间、设置、提醒与弹窗
+   与记录页共用纸感墨绿设计令牌
+   ========================================================================== */
+
+/* 面包屑 ---------------------------------------------------------------- */
+.lc-crumb {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 22px 0 0;
+	color: var(--lc-muted);
+	font-size: 12px;
+	line-height: 1.6;
+}
+
+.lc-crumb a {
+	color: var(--lc-muted);
+	text-decoration: none;
+}
+
+.lc-crumb a:hover {
+	color: var(--lc-accent);
+}
+
+.lc-crumb .lc-crumb-sep {
+	color: var(--lc-line-strong);
+}
+
+body.lc-body #pt {
+	margin: 20px 0 0;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+body.lc-body #pt .z {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	color: var(--lc-muted);
+	font-size: 12px;
+	line-height: 1.6;
+}
+
+body.lc-body #pt .z a {
+	color: var(--lc-muted);
+	text-decoration: none;
+}
+
+body.lc-body #pt .z a:hover {
+	color: var(--lc-accent);
+}
+
+body.lc-body #pt .z a.nvhm {
+	padding: 0;
+	background: none;
+	color: var(--lc-ink);
+	font-weight: 600;
+}
+
+body.lc-body #pt .z em {
+	color: var(--lc-line-strong);
+	font-style: normal;
+}
+
+/* 空间页通用 ------------------------------------------------------------ */
+.lc-page {
+	padding: 0 0 64px;
+}
+
+.lc-page .lc-shell {
+	max-width: var(--lc-content-width, 1240px);
+	margin: 0 auto;
+	padding: 0 24px;
+	box-sizing: border-box;
+}
+
+.lc-space-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 320px;
+	gap: 30px;
+	margin-top: 22px;
+	align-items: start;
+}
+
+.lc-space-main {
+	min-width: 0;
+}
+
+.lc-space-side {
+	position: sticky;
+	top: 96px;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+/* 空间头 ---------------------------------------------------------------- */
+.lc-uhd {
+	margin-top: 22px;
+	border: 1px solid var(--lc-line);
+	border-radius: 24px;
+	background: var(--lc-surface);
+	box-shadow: var(--lc-shadow-sm);
+	overflow: hidden;
+}
+
+.lc-uhd-main {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	padding: 26px 28px 22px;
+}
+
+.lc-uhd-avatar {
+	flex: 0 0 auto;
+}
+
+.lc-uhd-avatar img {
+	display: block;
+	width: 76px;
+	height: 76px;
+	border-radius: 50%;
+	object-fit: cover;
+	background: var(--lc-bg-deep);
+}
+
+.lc-uhd-id {
+	min-width: 0;
+}
+
+.lc-uhd-name-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 10px;
+}
+
+.lc-uhd-name {
+	margin: 0;
+	color: var(--lc-ink);
+	font-family: var(--lc-font-display);
+	font-size: 26px;
+	font-weight: 600;
+	line-height: 1.25;
+	letter-spacing: -.4px;
+}
+
+.lc-uhd-bkname {
+	color: var(--lc-muted);
+	font-size: 11px;
+}
+
+.lc-uhd-bkname a {
+	color: var(--lc-accent);
+	text-decoration: none;
+}
+
+.lc-uhd-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 8px 0 0;
+	color: var(--lc-muted);
+	font-size: 12px;
+	line-height: 1.7;
+}
+
+.lc-uhd-meta a {
+	color: var(--lc-muted);
+	text-decoration: none;
+}
+
+.lc-uhd-meta a:hover {
+	color: var(--lc-accent);
+}
+
+.lc-uhd-meta .lc-dot {
+	width: 3px;
+	height: 3px;
+	border-radius: 50%;
+	background: var(--lc-line-strong);
+}
+
+.lc-uhd-act {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-left: auto;
+}
+
+.lc-uhd-tabs {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 0 20px;
+	border-top: 1px solid var(--lc-line-soft);
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.lc-uhd-tabs::-webkit-scrollbar {
+	display: none;
+}
+
+.lc-uhd-tab {
+	flex: 0 0 auto;
+	padding: 15px 14px 13px;
+	border-bottom: 2px solid transparent;
+	color: var(--lc-muted);
+	font-size: 13px;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: color .16s ease, border-color .16s ease;
+}
+
+.lc-uhd-tab:hover {
+	color: var(--lc-ink);
+}
+
+.lc-uhd-tab.is-active {
+	border-bottom-color: var(--lc-accent);
+	color: var(--lc-accent-strong);
+	font-weight: 600;
+}
+
+/* 小按钮 */
+.lc-btn--sm {
+	height: 32px;
+	padding: 0 14px;
+	font-size: 12px;
+}
+
+.lc-link-more {
+	color: var(--lc-accent);
+	font-size: 12.5px;
+	text-decoration: none;
+}
+
+.lc-link-more:hover {
+	color: var(--lc-accent-strong);
+}
+
+/* 个人资料主体 ---------------------------------------------------------- */
+.lc-profile-card {
+	padding: 26px 28px;
+}
+
+.lc-profile-card .u_profile {
+	padding: 0;
+	background: none;
+}
+
+.lc-profile-card .u_profile > .pbm > h2.mbn {
+	display: none;
+}
+
+.lc-profile-card .u_profile .pbm {
+	margin: 0 0 20px;
+	padding: 0 0 18px;
+	border-bottom: 1px solid var(--lc-line-soft);
+}
+
+.lc-profile-card .u_profile .pbm:last-child {
+	margin-bottom: 0;
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
+.lc-profile-card .pf_l {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px 28px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lc-profile-card .pf_l li {
+	color: var(--lc-ink-2);
+	font-size: 13px;
+	line-height: 1.8;
+	word-break: break-word;
+}
+
+.lc-profile-card .pf_l em,
+.lc-profile-card .u_profile em.xg2 {
+	display: block;
+	margin-bottom: 2px;
+	color: var(--lc-muted);
+	font-style: normal;
+	font-size: 11px;
+	letter-spacing: .3px;
+}
+
+.lc-profile-card .u_profile > ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lc-profile-card .u_profile > ul > li {
+	padding: 6px 0;
+	color: var(--lc-ink-2);
+	font-size: 13px;
+	line-height: 1.8;
+}
+
+.lc-profile-card .u_profile .pipe {
+	margin: 0 8px;
+	color: var(--lc-line-strong);
+}
+
+.lc-profile-card .u_profile a {
+	color: var(--lc-accent);
+	text-decoration: none;
+}
+
+.lc-profile-card .u_profile table {
+	margin: 6px 0;
+}
+
+/* 侧栏资料卡 ------------------------------------------------------------ */
+.lc-space-side #pcd {
+	border: 1px solid var(--lc-line);
+	border-radius: 22px;
+	background: var(--lc-surface);
+	box-shadow: var(--lc-shadow-sm);
+	overflow: hidden;
+}
+
+.lc-space-side #pcd .bm_c {
+	padding: 22px;
+}
+
+.lc-space-side #pcd .hm {
+	text-align: center;
+}
+
+.lc-space-side #pcd .hm .avtm img {
+	display: inline-block;
+	width: 72px;
+	height: 72px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.lc-space-side #pcd .hm h2 {
+	margin: 10px 0 0;
+	font-family: var(--lc-font-display);
+	font-size: 18px;
+}
+
+.lc-space-side #pcd .hm h2 a {
+	color: var(--lc-ink);
+	text-decoration: none;
+}
+
+.lc-space-side #pcd ul.xl {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	margin: 16px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lc-space-side #pcd ul.xl li {
+	float: none;
+	width: auto;
+}
+
+.lc-space-side #pcd ul.xl a {
+	display: block;
+	padding: 9px 12px;
+	border: 1px solid var(--lc-line);
+	border-radius: 999px;
+	color: var(--lc-ink-2);
+	font-size: 12.5px;
+	text-align: center;
+	text-decoration: none;
+	transition: border-color .16s ease, color .16s ease, background .16s ease;
+}
+
+.lc-space-side #pcd ul.xl a:hover {
+	border-color: var(--lc-accent);
+	background: var(--lc-accent-soft);
+	color: var(--lc-accent-strong);
+}
+
+.lc-space-side #pcd hr.da {
+	margin: 16px 0 12px;
+	border: 0;
+	border-top: 1px solid var(--lc-line-soft);
+}
+
+.lc-space-side #pcd .ptn {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* 提示块（.tbn）样式统一写在文件末尾的「侧栏菜单」段落 */
+
+/* 设置页 ---------------------------------------------------------------- */
+.lc-cp {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 300px;
+	gap: 30px;
+	margin-top: 22px;
+	align-items: start;
+}
+
+.lc-cp-main {
+	min-width: 0;
+}
+
+.lc-cp > .appl {
+	float: none;
+	width: auto;
+	margin: 0;
+	padding: 0;
+}
+
+.lc-cp-card {
+	padding: 0 28px 28px;
+	border: 1px solid var(--lc-line);
+	border-radius: 24px;
+	background: var(--lc-surface);
+	box-shadow: var(--lc-shadow-sm);
+}
+
+.lc-cp-head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 22px;
+	padding: 26px 0 18px;
+	border-bottom: 1px solid var(--lc-line-soft);
+}
+
+.lc-cp-head h1,
+.lc-cp-head h2 {
+	margin: 6px 0 0;
+	color: var(--lc-ink);
+	font-family: var(--lc-font-display);
+	font-size: 26px;
+	font-weight: 600;
+	line-height: 1.3;
+	letter-spacing: -.4px;
+}
+
+.lc-cp-side {
+	position: sticky;
+	top: 96px;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.lc-cp-menu {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* 默认样式里 li 常带固定高度/浮动，会让菜单行距忽大忽小 */
+.lc-cp-menu li {
+	float: none;
+	display: block;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	line-height: 1.6;
+}
+
+.lc-cp-menu a {
+	display: block;
+	float: none;
+	height: auto;
+	padding: 9px 12px;
+	border-radius: 10px;
+	color: var(--lc-ink-2);
+	font-size: 13px;
+	line-height: 1.6;
+	text-decoration: none;
+	transition: background .16s ease, color .16s ease;
+}
+
+.lc-cp-menu a:hover {
+	background: var(--lc-bg-deep);
+	color: var(--lc-ink);
+}
+
+.lc-cp-menu li.a a,
+.lc-cp-menu li.a > a {
+	background: var(--lc-accent-soft);
+	color: var(--lc-accent-strong);
+	font-weight: 600;
+}
+
+/* 设置子页：默认模板回退时的页签与表格标题 */
+.lc-cp-card ul.tb {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 20px;
+	padding: 0 0 14px;
+	border-bottom: 1px solid var(--lc-line-soft);
+	list-style: none;
+}
+
+.lc-cp-card ul.tb li {
+	float: none;
+	margin: 0;
+}
+
+.lc-cp-card ul.tb li a {
+	display: block;
+	padding: 6px 13px;
+	border-radius: 999px;
+	color: var(--lc-muted);
+	font-size: 12.5px;
+	text-decoration: none;
+	transition: background .16s ease, color .16s ease;
+}
+
+.lc-cp-card ul.tb li.a a,
+.lc-cp-card ul.tb li a:hover {
+	background: var(--lc-accent-soft);
+	color: var(--lc-accent-strong);
+}
+
+body.lc-body table.tfm caption {
+	padding: 0 0 14px;
+	text-align: left;
+}
+
+body.lc-body table.tfm caption h2,
+body.lc-body table.tfm caption h2.xs2 {
+	margin: 0 0 4px;
+	color: var(--lc-ink);
+	font-family: var(--lc-font-display);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+body.lc-body table.tfm caption p {
+	margin: 0;
+	color: var(--lc-muted);
+	font-size: 12px;
+	line-height: 1.8;
+}
+
+.lc-cp-card .tbms {
+	margin: 0 0 14px;
+	color: var(--lc-muted);
+	font-size: 12px;
+	line-height: 1.8;
+}
+
+/* 通用默认块：个人资料/设置/其他空间页 */
+body.lc-body #ct.ct1 .bm,
+body.lc-body #ct.ct2_a .bm {
+	margin-bottom: 18px;
+	border: 1px solid var(--lc-line);
+	border-radius: 22px;
+	background: var(--lc-surface);
+	box-shadow: var(--lc-shadow-sm);
+	overflow: hidden;
+}
+
+body.lc-body #ct.ct1 .bm_h,
+body.lc-body #ct.ct2_a .bm_h {
+	padding: 18px 22px;
+	border-bottom: 1px solid var(--lc-line-soft);
+	background: var(--lc-surface-2);
+}
+
+body.lc-body #ct.ct1 .bm_h h1,
+body.lc-body #ct.ct1 .bm_h h2,
+body.lc-body #ct.ct2_a .bm_h h1,
+body.lc-body #ct.ct2_a .bm_h h2 {
+	margin: 0;
+	color: var(--lc-ink);
+	font-family: var(--lc-font-display);
+	font-size: 18px;
+	font-weight: 600;
+}
+
+body.lc-body #ct.ct1 .bm_c,
+body.lc-body #ct.ct2_a .bm_c {
+	padding: 20px 22px;
+}
+
+body.lc-body #ct.ct1 .bm.bw0,
+body.lc-body #ct.ct2_a .bm.bw0 {
+	border: 1px solid var(--lc-line);
+	background: var(--lc-surface);
+}
+
+/* 表单表格 -------------------------------------------------------------- */
+body.lc-body table.tfm {
+	width: 100%;
+	border-collapse: collapse;
+	background: transparent;
+}
+
+body.lc-body table.tfm th,
+body.lc-body table.tfm td {
+	padding: 13px 0;
+	border: 0;
+	border-bottom: 1px solid var(--lc-line-soft);
+	background: transparent;
+	color: var(--lc-ink-2);
+	font-size: 13px;
+	line-height: 1.85;
+	text-align: left;
+	vertical-align: top;
+}
+
+body.lc-body table.tfm th {
+	width: 132px;
+	padding-right: 18px;
+	color: var(--lc-ink);
+	font-weight: 600;
+}
+
+body.lc-body table.tfm tr:last-child th,
+body.lc-body table.tfm tr:last-child td {
+	border-bottom: 0;
+}
+
+body.lc-body .tfm .px,
+body.lc-body .tfm textarea,
+body.lc-body .tfm select {
+	width: 100%;
+	max-width: none;
+	box-sizing: border-box;
+}
+
+body.lc-body .px,
+body.lc-body textarea,
+body.lc-body select {
+	border: 1px solid var(--lc-line);
+	border-radius: 10px;
+	background: var(--lc-surface-2);
+	color: var(--lc-ink);
+	font-family: inherit;
+	font-size: 13px;
+	line-height: 1.7;
+}
+
+body.lc-body .px {
+	height: 36px;
+	padding: 0 12px;
+}
+
+body.lc-body textarea {
+	padding: 10px 12px;
+}
+
+body.lc-body .px:focus,
+body.lc-body textarea:focus,
+body.lc-body select:focus {
+	border-color: var(--lc-accent);
+	background: #fff;
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(46, 107, 86, .09);
+}
+
+body.lc-body .pn,
+body.lc-body .pnc {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 34px;
+	padding: 0 18px;
+	border: 1px solid var(--lc-line);
+	border-radius: 999px;
+	background: var(--lc-surface);
+	color: var(--lc-ink);
+	font-size: 13px;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+body.lc-body .pnc,
+body.lc-body .pn.pnc {
+	border-color: var(--lc-accent);
+	background: var(--lc-accent);
+	color: #fff;
+}
+
+/* 提醒 ---------------------------------------------------------------- */
+.lc-notice-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 300px;
+	gap: 30px;
+	margin-top: 22px;
+	align-items: start;
+}
+
+.lc-board {
+	border: 1px solid var(--lc-line);
+	border-radius: 24px;
+	background: var(--lc-surface);
+	box-shadow: var(--lc-shadow-sm);
+	overflow: hidden;
+}
+
+.lc-board-head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 26px 28px 18px;
+	border-bottom: 1px solid var(--lc-line-soft);
+}
+
+.lc-board-head h1 {
+	margin: 6px 0 0;
+	color: var(--lc-ink);
+	font-family: var(--lc-font-display);
+	font-size: 26px;
+	font-weight: 600;
+	letter-spacing: -.4px;
+}
+
+.lc-board-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 14px 28px;
+	border-bottom: 1px solid var(--lc-line-soft);
+}
+
+.lc-board-tabs a {
+	padding: 6px 12px;
+	border-radius: 999px;
+	color: var(--lc-muted);
+	font-size: 12px;
+	text-decoration: none;
+}
+
+.lc-board-tabs a.is-active,
+.lc-board-tabs a:hover {
+	background: var(--lc-accent-soft);
+	color: var(--lc-accent-strong);
+}
+
+.lc-board-body {
+	padding: 8px 28px 24px;
+}
+
+.lc-notice-item {
+	display: flex;
+	gap: 14px;
+	padding: 18px 0;
+	border-bottom: 1px dashed var(--lc-line);
+}
+
+.lc-notice-item:last-child {
+	border-bottom: 0;
+}
+
+.lc-notice-avatar img {
+	display: block;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.lc-notice-main {
+	min-width: 0;
+}
+
+.lc-notice-body {
+	color: var(--lc-ink-2);
+	font-size: 13.5px;
+	line-height: 1.85;
+	word-break: break-word;
+}
+
+.lc-notice-body a {
+	color: var(--lc-accent-strong);
+}
+
+.lc-notice-hint {
+	margin: 6px 0 0;
+	color: var(--lc-muted);
+	font-size: 11.5px;
+}
+
+.lc-notice-meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-top: 7px;
+	color: var(--lc-muted);
+	font-size: 11.5px;
+}
+
+.lc-notice-meta a {
+	color: var(--lc-muted);
+	text-decoration: none;
+}
+
+.lc-notice-meta a:hover {
+	color: var(--lc-accent);
+}
+
+.lc-notice-more {
+	margin: 18px 0 4px;
+	text-align: center;
+}
+
+.lc-notice-more a {
+	color: var(--lc-accent);
+	font-size: 12.5px;
+	text-decoration: none;
+}
+
+/* 空状态 */
+.lc-space-empty {
+	padding: 56px 20px;
+	text-align: center;
+}
+
+.lc-space-empty h2 {
+	margin: 0 0 8px;
+	color: var(--lc-ink);
+	font-family: var(--lc-font-display);
+	font-size: 20px;
+}
+
+.lc-space-empty p {
+	margin: 0;
+	color: var(--lc-muted);
+	font-size: 13px;
+	line-height: 1.8;
+}
+
+/* 弹窗：showWindow / showDialog ----------------------------------------- */
+/* 遮罩层盒子只有弹窗那么大，直接给它背景色会在圆角外露出四角色块，
+   因此遮罩本身透明，改由 ::before 铺一层 fixed 全屏遮罩 */
+body.lc-body .fwinmask {
+	background: transparent !important;
+}
+
+body.lc-body .fwinmask::before {
+	content: "";
+	position: fixed;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(22, 26, 24, .42);
+	pointer-events: none;
+}
+
+body.lc-body .fwinmask > table.fwin {
+	position: relative;
+	z-index: 1;
+}
+
+body.lc-body table.fwin {
+	width: auto !important;
+	border-collapse: separate !important;
+	border-spacing: 0 !important;
+	background: transparent !important;
+}
+
+body.lc-body table.fwin td {
+	background: transparent !important;
+	background-image: none !important;
+}
+
+body.lc-body table.fwin td.t_l,
+body.lc-body table.fwin td.t_c,
+body.lc-body table.fwin td.t_r,
+body.lc-body table.fwin td.b_l,
+body.lc-body table.fwin td.b_c,
+body.lc-body table.fwin td.b_r,
+body.lc-body table.fwin td.m_l,
+body.lc-body table.fwin td.m_r {
+	display: none !important;
+	width: 0 !important;
+	padding: 0 !important;
+}
+
+body.lc-body table.fwin td.m_c {
+	display: block !important;
+	width: auto !important;
+	min-width: 320px;
+	max-width: min(640px, calc(100vw - 40px));
+	padding: 0 !important;
+	overflow: visible;
+	border: 1px solid var(--lc-line);
+	border-radius: 18px;
+	background: var(--lc-surface) !important;
+	box-shadow: 0 34px 90px -34px rgba(22, 26, 24, .5);
+}
+
+/* 弹窗标题栏：标题占满左侧，操作区固定右侧，避免长标题挤压关闭键 */
+body.lc-body .flb {
+	display: flex !important;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	height: auto !important;
+	margin: 0;
+	padding: 15px 20px;
+	border-bottom: 1px solid var(--lc-line-soft);
+	border-radius: 18px 18px 0 0;
+	background: var(--lc-surface-2);
+	line-height: 1.45;
+	overflow: visible;
+	box-sizing: border-box;
+}
+
+body.lc-body .flb em {
+	flex: 1 1 auto;
+	float: none !important;
+	min-width: 0;
+	overflow: hidden;
+	color: var(--lc-ink);
+	font-family: var(--lc-font-display);
+	font-size: 16px;
+	font-style: normal;
+	font-weight: 600;
+	letter-spacing: -.2px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+body.lc-body .flb span {
+	display: inline-flex;
+	align-items: center;
+	flex: 0 0 auto;
+	float: none !important;
+	gap: 8px;
+	margin-left: auto;
+}
+
+body.lc-body .flb > .flbc {
+	flex: 0 0 auto;
+	margin-left: auto !important;
+}
+
+body.lc-body .flb span a,
+body.lc-body .flb span strong,
+body.lc-body .flb strong {
+	float: none !important;
+	margin: 0 !important;
+	color: var(--lc-muted);
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+body.lc-body .flbc {
+	position: relative;
+	float: none !important;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	margin: 0 !important;
+	padding: 0;
+	border-radius: 50%;
+	background: transparent !important;
+	background-image: none !important;
+	color: var(--lc-muted);
+	font-size: 0 !important;
+	line-height: 1;
+	text-indent: 0 !important;
+	text-decoration: none;
+	overflow: visible;
+	transition: background .16s ease, color .16s ease;
+}
+
+body.lc-body .flbc::before {
+	content: "\00d7" !important;
+	display: inline-block;
+	position: static;
+	width: auto;
+	height: auto;
+	margin: 0;
+	color: currentColor;
+	font-size: 16px;
+	font-weight: 400 !important;
+	line-height: 1 !important;
+}
+
+body.lc-body .flbc:hover {
+	background: var(--lc-bg-deep) !important;
+	color: var(--lc-accent);
+}
+
+body.lc-body .fwin .c {
+	padding: 18px 20px;
+	color: var(--lc-ink-2);
+	font-size: 13.5px;
+	line-height: 1.9;
+	overflow: visible;
+}
+
+body.lc-body .fwin .c .tb {
+	margin-bottom: 14px;
+}
+
+body.lc-body .fwin .c > .alert_error:first-child,
+body.lc-body .fwin .c > .alert_right:first-child,
+body.lc-body .fwin .c > .alert_info:first-child {
+	margin-top: 0;
+}
+
+/* 底栏：默认 height:26px 会把加高后的按钮裁掉，改成弹性底栏 */
+body.lc-body .fwin .o,
+body.lc-body .fwin .pns,
+body.lc-body .fwin .o.pns,
+body.lc-body .fwin p.pns,
+body.lc-body .m_c .o {
+	display: flex !important;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	height: auto !important;
+	margin: 0;
+	padding: 0 20px 16px;
+	line-height: 1.5;
+	text-align: right;
+	overflow: visible;
+	box-sizing: border-box;
+}
+
+body.lc-body .fwin .o .z,
+body.lc-body .fwin .pns .z {
+	float: none !important;
+	margin-right: auto;
+	color: var(--lc-muted);
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+body.lc-body .fwin .o .pn,
+body.lc-body .fwin .pns .pn,
+body.lc-body .fwin .o button,
+body.lc-body .fwin .pns button {
+	float: none !important;
+	margin: 0 !important;
+	flex: 0 0 auto;
+}
+
+body.lc-body .fwin table.tfm th {
+	width: 88px;
+	padding-right: 12px;
+}
+
+/* 弹窗内提示 */
+body.lc-body .fwin .alert_error,
+body.lc-body .fwin .alert_right,
+body.lc-body .fwin .alert_info {
+	margin: 0 0 12px;
+}
+
+/* showmessage 独立页 ---------------------------------------------------- */
+body.lc-body #ct.w.wp {
+	max-width: 560px;
+	margin: 44px auto;
+	padding: 0;
+}
+
+body.lc-body #ct.w.wp .nfl {
+	border: 0;
+	background: none;
+}
+
+body.lc-body #ct.w.wp .f_c.altw {
+	padding: 28px;
+	border: 1px solid var(--lc-line);
+	border-radius: 24px;
+	background: var(--lc-surface);
+	box-shadow: var(--lc-shadow-sm);
+}
+
+body.lc-body #messagetext {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--lc-ink-2);
+	font-size: 14px;
+	line-height: 1.9;
+}
+
+body.lc-body .alert_error,
+body.lc-body .alert_right,
+body.lc-body .alert_info {
+	margin: 16px 0;
+	padding: 14px 16px;
+	border: 1px solid var(--lc-line);
+	border-left: 3px solid var(--lc-accent);
+	border-radius: 14px;
+	background: var(--lc-surface-2);
+	color: var(--lc-ink-2);
+	font-size: 13px;
+	line-height: 1.85;
+}
+
+body.lc-body .alert_error {
+	border-left-color: #b4402d;
+}
+
+body.lc-body .alert_right {
+	border-left-color: #6f8f52;
+}
+
+body.lc-body .alert_btnleft a {
+	display: inline-block;
+	margin-top: 12px;
+	padding: 8px 18px;
+	border-radius: 999px;
+	background: var(--lc-accent);
+	color: #fff;
+	font-size: 12.5px;
+	text-decoration: none;
+}
+
+body.lc-body .alert_btnleft a:hover {
+	background: var(--lc-accent-strong);
+}
+
+/* 线程/日志等默认空间页的容器 */
+body.lc-body #ct.ct1,
+body.lc-body #ct.ct2_a {
+	margin-top: 20px;
+}
+
+body.lc-body #ct.ct2_a .mn,
+body.lc-body #ct.ct1 .mn {
+	background: none;
+}
+
+/* 侧栏菜单（.tbn）：默认 li/a 是固定 height:33px + line-height:33px，
+   不重置就会撑破圆角卡片、图标与文字错位 */
+.lc-space-side .tbn,
+body.lc-body #ct .tbn {
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--lc-line);
+	border-radius: 22px;
+	background: var(--lc-surface);
+	box-shadow: var(--lc-shadow-sm);
+	overflow: hidden;
+}
+
+.lc-space-side .tbn h2,
+.lc-space-side .tbn .mt,
+body.lc-body #ct .tbn h2,
+body.lc-body #ct .tbn .mt {
+	margin: 0;
+	padding: 15px 20px;
+	border-bottom: 1px solid var(--lc-line-soft);
+	background: var(--lc-surface-2);
+	color: var(--lc-ink);
+	font-family: var(--lc-font-display);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.5;
+	letter-spacing: 0;
+}
+
+.lc-space-side .tbn ul,
+body.lc-body #ct .tbn ul {
+	margin: 0;
+	padding: 8px;
+	list-style: none;
+}
+
+.lc-space-side .tbn li,
+.lc-space-side .tbn li.a,
+body.lc-body #ct .tbn li,
+body.lc-body #ct .tbn li.a {
+	display: flex;
+	align-items: center;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+.lc-space-side .tbn li em,
+body.lc-body #ct .tbn li em {
+	float: none;
+	flex: 0 0 auto;
+	width: 18px;
+	height: 18px;
+	margin: 0 8px 0 12px;
+	color: var(--lc-muted);
+	font-size: 15px;
+	line-height: 18px;
+}
+
+.lc-space-side .tbn li a,
+body.lc-body #ct .tbn li a,
+body.lc-body #ct .tbn ul a {
+	display: block;
+	flex: 1 1 auto;
+	height: auto;
+	padding: 9px 10px;
+	border-radius: 10px;
+	color: var(--lc-ink-2);
+	font-size: 13px;
+	line-height: 1.6;
+	text-decoration: none;
+	transition: background .16s ease, color .16s ease;
+}
+
+.lc-space-side .tbn li a:hover,
+.lc-space-side .tbn li.a a,
+body.lc-body #ct .tbn li a:hover,
+body.lc-body #ct .tbn li.a a {
+	background: var(--lc-accent-soft);
+	color: var(--lc-accent-strong);
+	font-weight: 600;
+}
+
+.lc-space-side .tbn li .xi1,
+body.lc-body #ct .tbn li .xi1 {
+	margin-left: 4px;
+	color: var(--lc-muted);
+	font-size: 12px;
+	font-weight: 400;
+}
+
+/* 响应式 */
+@media (max-width: 1080px) {
+	.lc-space-layout,
+	.lc-cp,
+	.lc-notice-layout {
+		grid-template-columns: minmax(0, 1fr) 280px;
+		gap: 22px;
+	}
+}
+
+@media (max-width: 900px) {
+	.lc-space-layout,
+	.lc-cp,
+	.lc-notice-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.lc-space-side,
+	.lc-cp-side {
+		position: static;
+	}
+}

@@ -102,7 +102,6 @@ if(!$nowarray && !$newarray && !$errarray) {
 		['plugins_hooklist', 'plugins&operation=hooklist', 0],
 		['plugins_validator', 'plugins&operation=upgradecheck', 1],
 		['cloudaddons_plugin_link', 'cloudaddons&frame=no&operation=plugins&from=more', 0, 1],
-		['cloudaddons_witframe_link', 'cloudaddons&frame=no&operation=witframe&from=more', 0, 1],
 	]);
 	showboxheader('', '', '', 1);
 	if($nowarray) {

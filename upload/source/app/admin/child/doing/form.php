@@ -23,12 +23,10 @@ if($fromumanage) {
 	$endtime = $_G['adminid'] == 3 || !preg_match('/^(0|\d{4}\-\d{1,2}\-\d{1,2})$/', $endtime) ? dgmdate(TIMESTAMP, 'Y-n-j') : $endtime;
 }
 
+require_once childfile('doing/setting_function');
+
 shownav('topic', 'nav_doing');
-showsubmenu('nav_doing', [
-	['setting_home_base', 'doing&operation=base', false],
-	['newlist', 'doing', !empty($newlist)],
-	['search', 'doing&search=true', empty($newlist)],
-]);
+doing_setting_submenu(!empty($newlist) ? 'list' : 'search');
 empty($newlist) && showsubmenusteps('', [
 	['doing_search', !$searchsubmit],
 	['nav_doing', $searchsubmit]

@@ -36,6 +36,15 @@
 	<div id="{$_GET[key]}_form_{$doid}_{$docid}">
 		<form id="{$_GET[key]}_docommform_{$doid}_{$docid}" method="post" autocomplete="off" action="home.php?mod=spacecp&ac=doing&op=comment&doid=$doid&docid=$docid" {if $_G[inajax]}onsubmit="ajaxpost(this.id, 'return_{$doid}_$_GET[handlekey]');"{/if} class="comment-form-container">
 			<textarea name="message" id="{$_GET[key]}_form_{$doid}_{$docid}_t" cols="40" class="" oninput="resizeTx(this);" onpropertychange="resizeTx(this);" onkeyup="dstrLenCalc(this, '{$_GET[key]}_form_{$doid}_{$docid}_limit')" onkeydown="ctrlEnter(event, '{$_GET[key]}_replybtn_{$doid}_{$docid}');"></textarea>
+			<!--{if $debate_allowed}-->
+			<div class="doing_debate_pick">
+				<span class="doing_debate_pick_label">{lang doing_debate_side_tip}</span>
+				<label class="doing_debate_pick_item"><input type="radio" name="side" value="pro" /> <span>{$debate_info['pro']['title']}</span></label>
+				<label class="doing_debate_pick_item"><input type="radio" name="side" value="con" /> <span>{$debate_info['con']['title']}</span></label>
+			</div>
+			<!--{elseif $debate_side}-->
+			<input type="hidden" name="side" value="{$debate_side}" />
+			<!--{/if}-->
 			<div class="comment-form-actions">
 				<div class="comment-form-left">
 					<span id="{$_GET[key]}_form_{$doid}_{$docid}_face" onclick="showFace(this.id, '{$_GET[key]}_form_{$doid}_{$docid}_t');return false;" class="comment-form-face"><i class="fico-emojifill fic8 vm" ></i></span>

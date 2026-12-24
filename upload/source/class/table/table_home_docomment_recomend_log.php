@@ -28,7 +28,7 @@ class table_home_docomment_recomend_log extends discuz_table {
 	}
 
 	public function delete_by_docid_uid($docid, $uid) {
-		return DB::delete($this->_table, DB::field('doid', $doid).' AND '.DB::field('uid', $uid));
+		return DB::delete($this->_table, DB::field('docid', $docid).' AND '.DB::field('uid', $uid));
 	}
 
 	public function fetch_by_docid_uid($docid, $uid) {
@@ -49,6 +49,10 @@ class table_home_docomment_recomend_log extends discuz_table {
 
 	public function delete_by_docid($docid) {
 		return DB::delete($this->_table, DB::field('docid', $docid));
+	}
+
+	public function delete_by_doid($doids) {
+		return DB::delete($this->_table, DB::field('doid', $doids));
 	}
 
 	public function fetch_all_by_docids_uid($docids, $uid) {

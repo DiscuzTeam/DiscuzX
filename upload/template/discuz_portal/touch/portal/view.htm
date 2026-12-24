@@ -1,0 +1,96 @@
+<?php exit('Access Denied');?>
+<!--{template common/header}-->
+
+<div class="pt-mhead">
+	<a class="pt-mhead__back" href="javascript:history.back();"><i class="pt-mhead__caret pt-mhead__caret--left"></i></a>
+	<h2 class="pt-mhead__title">{lang view_content}</h2>
+	<a class="pt-mhead__home" href="index.php">{lang homepage}</a>
+</div>
+
+<!--[diy=diy1]--><div id="diy1" class="area"></div><!--[/diy]-->
+<!--{hook/view_article_top_mobile}-->
+
+<div class="wzview pt-marticle cl">
+	<!--[diy=diy2]--><div id="diy2" class="area"></div><!--[/diy]-->
+
+	<div class="pt-marticle__head">
+		<!--{if $cat['catname']}--><a class="pt-kicker" href="{echo getportalcategoryurl($cat[catid])}">$cat[catname]</a><!--{/if}-->
+		<h1 class="pt-marticle__title">$article['title']<!--{if $article['status'] == 1}--><span class="pt-badge">{lang moderate_need}</span><!--{elseif $article['status'] == 2}--><span class="pt-badge">{lang ignored}</span><!--{/if}--></h1>
+		<!--{if $ptc['viewmeta']}-->
+		<div class="pt-marticle__meta">
+			<span>$article['dateline']</span>
+			<span><!--{if $article['viewnum'] > 0}-->$article['viewnum']<!--{else}-->0<!--{/if}--> {lang view_views}</span>
+			<span><!--{if $article['commentnum'] > 0}-->$article['commentnum']<!--{else}-->0<!--{/if}--> {lang view_comments}</span>
+			<!--{if $article['from']}--><span><!--{if $article['fromurl']}--><a href="$article['fromurl']">$article['from']</a><!--{else}-->$article['from']<!--{/if}--></span><!--{/if}-->
+			<!--{hook/view_article_subtitle_mobile}-->
+		</div>
+		<!--{/if}-->
+	</div>
+
+	<!--[diy=diy3]--><div id="diy3" class="area"></div><!--[/diy]-->
+
+	<!--{if ($ptc['pic'] && $article['pic']) || ($article['summary'] && empty($cat['notshowarticlesummay']))}-->
+	<div class="pt-marticle__lead{if !$ptc['pic'] || !$article['pic']} pt-marticle__lead--text{/if}">
+		<!--{if $ptc['pic'] && $article['pic']}-->
+		<figure class="pt-marticle__cover"><img src="{$article['pic']}" alt="{$article['title']}" /></figure>
+		<!--{/if}-->
+		<!--{if $article['summary'] && empty($cat['notshowarticlesummay'])}-->
+		<div class="pt-marticle__summary">
+			<p>$article['summary']</p>
+			<!--{hook/view_article_summary_mobile}-->
+		</div>
+		<!--{/if}-->
+	</div>
+	<!--{/if}-->
+
+	<!--[diy=diy4]--><div id="diy4" class="area"></div><!--[/diy]-->
+
+	<div class="wzview_body pt-marticle__body cl">
+		<!--{if $content['title']}--><div class="mtit">$content['title']</div><!--{/if}-->
+		$content['content']
+		<!--{hook/view_article_content_mobile}-->
+		<!--{if $multi}--><div class="page">$multi</div><!--{/if}-->
+	</div>
+
+	<!--[diy=diy5]--><div id="diy5" class="area"></div><!--[/diy]-->
+
+	<!--{if $ptc['tags'] && $article['tags']}-->
+	<div class="pt-marticle__tags">
+		<!--{loop $article['tags'] $var}-->
+		<a href="misc.php?mod=tag&id=$var[0]" target="_blank">$var[1]</a>
+		<!--{/loop}-->
+	</div>
+	<!--{/if}-->
+
+	<!--{if $ptc['prevnext'] && ($article['preaid'] || $article['nextaid'])}-->
+	<nav class="pt-marticle__pren">
+		<!--{if $article['prearticle']}--><a href="{$article['prearticle']['url']}"><em>{lang pre_article}</em>{$article['prearticle']['title']}</a><!--{/if}-->
+		<!--{if $article['nextarticle']}--><a href="{$article['nextarticle']['url']}"><em>{lang next_article}</em>{$article['nextarticle']['title']}</a><!--{/if}-->
+	</nav>
+	<!--{/if}-->
+
+	<!--[diy=diy6]--><div id="diy6" class="area"></div><!--[/diy]-->
+</div>
+
+<!--[diy=diy7]--><div id="diy7" class="area"></div><!--[/diy]-->
+
+<!--{if $ptc['related'] && $article['related']}-->
+<div class="pt-mbox mt10 cl">
+	<h3 class="pt-mbox__title">{lang view_related}</h3>
+	<ul class="pt-mbox__list">
+		<!--{loop $article['related'] $raid $rvalue}-->
+		<li><a href="{$rvalue['uri']}">{$rvalue['title']}</a></li>
+		<!--{/loop}-->
+	</ul>
+</div>
+<!--{/if}-->
+
+<!--[diy=diy8]--><div id="diy8" class="area"></div><!--[/diy]-->
+
+<!--{if $ptc['comment'] && $article['allowcomment'] == 1}-->
+	<!--{eval $data = &$article}-->
+	<!--{subtemplate portal/portal_comment}-->
+<!--{/if}-->
+
+<!--[diy=diy9]--><div id="diy9" class="area"></div><!--[/diy]-->
+<!--{template common/footer}-->

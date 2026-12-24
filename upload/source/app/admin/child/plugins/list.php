@@ -34,30 +34,6 @@ if(!submitcheck('submit')) {
 		$checkresult = $_G['cache']['addoncheck_plugin'];
 	}
 
-	loadwitframe();
-	$baseConf = Lib\Core::GetSetting();
-	if($baseConf) {
-		$witPlugins = witframe_plugin::pluginList();
-		$apis = witframe_plugin::getApis($witPlugins);
-		if($apis) {
-			$title = '<div class="boxheader">'.cplang('cloudaddons_witframe_link').'</div>';
-			foreach($apis as $plugin) {
-				$pluginlist['witframe'][$plugin['path']] = $title.'<div class="boxbody">'.showboxrow('', ['class="dcol"', 'class="dcol d-1"', 'class="plugin_control"'],
-						[
-							'<img src="'.$plugin['appIcon'].'" onerror="this.src=\''.STATICURL.'image/admincp/plugin_logo.png\';this.onerror=null" width="80" height="80" align="left" />',
-							'<h3 class="light" style="font-size:16px">'.dhtmlspecialchars($plugin['appName']).' <span class="smallfont">(<a href="'.$plugin['appUrl'].'" style="color: #555;" target="_blank">'.$plugin['path'].'</a>)</span></h3>'.
-							'<p><span class="light">'.($plugin['sellerName'] ? cplang('author').': '.dhtmlspecialchars($plugin['sellerName']) : '').'</p>'.
-							'<p><a href="'.ADMINSCRIPT.'?action=plugins&operation=witframeConfig&do='.$plugin['path'].'">'.$lang['config'].'</a></p>'
-						], true).'</div>';
-				$title = '';
-			}
-		}
-		$newSetting = witframe_plugin::getSettingValue($apis);
-		if(serialize($newSetting) != serialize($_G['setting']['witframe_plugins'])) {
-			updatecache('setting');
-		}
-	}
-
 	$updatecount = 0;
 	$splitavailable = $addonids = [];
 	foreach($plugins as $plugin) {
@@ -153,7 +129,6 @@ if(!submitcheck('submit')) {
 		['plugins_hooklist', 'plugins&operation=hooklist', 0],
 		['plugins_validator'.($updatecount ? '_new' : ''), 'plugins&operation=upgradecheck', 0],
 		['cloudaddons_plugin_link', 'cloudaddons&frame=no&operation=plugins&from=more', 0, 1],
-		['cloudaddons_witframe_link', 'cloudaddons&frame=no&operation=witframe&from=more', 0, 1],
 	], '<a href="https://www.dismall.com/?from=plugins_question" target="_blank" class="rlink">'.$lang['plugins_question'].'</a>', ['updatecount' => $updatecount]);
 	showformheader('plugins', 'class="pluginlist"');
 	showboxheader('', 'psetting', '', 1);

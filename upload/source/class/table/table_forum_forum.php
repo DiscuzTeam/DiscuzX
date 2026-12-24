@@ -177,7 +177,7 @@ class table_forum_forum extends discuz_table {
 	}
 
 	public function fetch_all_sub_group_by_fup($fups, $limit = 20) {
-		return DB::fetch_all("SELECT fid, fup, name FROM %t WHERE fup IN(%n) AND type='sub' AND level>'-1' ORDER BY commoncredits DESC LIMIT %d", [$this->_table, $fups, $limit], $this->_pk);
+		return DB::fetch_all("SELECT fid, fup, name FROM %t WHERE fup IN(%n) AND type='sub' AND `level`>'-1' ORDER BY commoncredits DESC LIMIT %d", [$this->_table, $fups, $limit], $this->_pk);
 	}
 
 	public function fetch_all_for_threadsorts() {
@@ -244,7 +244,7 @@ class table_forum_forum extends discuz_table {
 		if(!intval($levelid) || !intval($fid)) {
 			return false;
 		}
-		DB::query('UPDATE '.DB::table($this->_table).' SET level=%d WHERE fid=%d', [$levelid, $fid]);
+		DB::query('UPDATE '.DB::table($this->_table).' SET `level`=%d WHERE fid=%d', [$levelid, $fid]);
 	}
 
 	public function fetch_all_fid_for_group($start, $limit, $issub = 0, $conditions = '') {
@@ -286,7 +286,7 @@ class table_forum_forum extends discuz_table {
 	}
 
 	public function insert_group($fup, $type, $name, $status, $level) {
-		DB::query('INSERT INTO %t (fup, type, name, status, level) VALUES (%d, %s, %s, %d, %d)', [$this->_table, $fup, $type, $name, $status, $level]);
+		DB::query('INSERT INTO %t (fup, type, name, status, `level`) VALUES (%d, %s, %s, %d, %d)', [$this->_table, $fup, $type, $name, $status, $level]);
 		return DB::insert_id();
 	}
 
@@ -310,15 +310,15 @@ class table_forum_forum extends discuz_table {
 		if(empty($fids)) {
 			return false;
 		}
-		DB::query('UPDATE '.DB::table($this->_table)." SET level='0' WHERE %i", [DB::field('fid', $fids)]);
+		DB::query('UPDATE '.DB::table($this->_table)." SET `level`='0' WHERE %i", [DB::field('fid', $fids)]);
 	}
 
 	public function validate_level_num() {
-		return DB::result_first('SELECT count(*) FROM '.DB::table($this->_table)." WHERE status='3' AND level='-1'");
+		return DB::result_first('SELECT count(*) FROM '.DB::table($this->_table)." WHERE status='3' AND `level`='-1'");
 	}
 
 	public function fetch_all_validate($start, $limit) {
-		return DB::fetch_all('SELECT f.*, ff.dateline, ff.founderuid, ff.foundername, ff.description FROM '.DB::table($this->_table).' f LEFT JOIN '.DB::table('forum_forumfield')." ff ON ff.fid=f.fid WHERE status='3' AND level='-1' ORDER BY f.fid DESC LIMIT ".intval($start).', '.intval($limit));
+		return DB::fetch_all('SELECT f.*, ff.dateline, ff.founderuid, ff.foundername, ff.description FROM '.DB::table($this->_table).' f LEFT JOIN '.DB::table('forum_forumfield')." ff ON ff.fid=f.fid WHERE status='3' AND `level`='-1' ORDER BY f.fid DESC LIMIT ".intval($start).', '.intval($limit));
 	}
 
 	public function update_archive($fids) {
@@ -347,10 +347,10 @@ class table_forum_forum extends discuz_table {
 		$field = $sort ? 'fup' : 'fid';
 		$fids = $fids && is_array($fids) ? 'f.'.$field.' IN ('.dimplode($fids).')' : '';
 		if(empty($fids)) {
-			$levelsql = " AND f.level>'-1'";
+			$levelsql = " AND f.`level`>'-1'";
 		}
 
-		$fieldsql = $fieldadd.' f.fid, f.name, f.threads, f.posts, f.todayposts, f.level as flevel ';
+		$fieldsql = $fieldadd.' f.fid, f.name, f.threads, f.posts, f.todayposts, f.`level` as flevel ';
 		if($getcount) {
 			return DB::result_first('SELECT count(*) FROM '.DB::table($this->_table)." f $useindex WHERE".($fids ? " $fids AND " : '')." f.type='sub' AND f.status=3 $levelsql");
 		}

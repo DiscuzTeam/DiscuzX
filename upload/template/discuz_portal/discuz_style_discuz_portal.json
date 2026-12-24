@@ -1,0 +1,570 @@
+{
+    "Title": "Discuz! Style",
+    "Version": "X5.0",
+    "Time": "2026-11-25 00:00",
+    "From": "Discuz!",
+    "Data": {
+        "styleid": "0",
+        "name": "X5门户模版",
+        "desc": "为门户模式设计的杂志式皮肤：门户首页、频道列表、文章详情与专题页，并适配个人资料、设置中心、消息提醒与全站弹窗；桌面端与移动端统一视觉，支持后台可视化开关与文案配置。",
+        "available": "1",
+        "templateid": "0",
+        "extstyle": "",
+        "version": "X5.0",
+        "tplname": "X5门户模版",
+        "directory": ".\/template\/discuz_portal",
+        "copyright": "Discuz!",
+        "style": {
+            "menuhoverbgcolor": "#14283f",
+            "menucurbgcolor": "#14283f",
+            "lightlink": "#78828f",
+            "floatbgcolor": "#ffffff",
+            "dropmenubgcolor": "#ffffff",
+            "floatmaskbgcolor": "#0f1720",
+            "dropmenuborder": "#e4e8ee",
+            "specialbg": "#f2f4f7",
+            "specialborder": "#e4e8ee",
+            "commonbg": "#ffffff",
+            "commonborder": "#e4e8ee",
+            "inputbg": "#ffffff",
+            "stypeid": "1",
+            "inputborderdarkcolor": "#ccd4de",
+            "headerbgcolor": "",
+            "headerborder": "0",
+            "sidebgcolor": "#f2f4f7",
+            "msgfontsize": "15px",
+            "bgcolor": "#f5f6f8",
+            "noticetext": "#b3401f",
+            "highlightlink": "#14283f",
+            "link": "#1a2430",
+            "lighttext": "#78828f",
+            "midtext": "#4e5b6a",
+            "tabletext": "#1a2430",
+            "smfontsize": "12px",
+            "threadtitlefont": "Georgia,'Songti SC','Noto Serif SC',serif",
+            "threadtitlefontsize": "22px",
+            "smfont": "-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft Yahei',sans-serif",
+            "titlebgcolor": "#f2f4f7",
+            "fontsize": "15px\/1.7",
+            "font": "-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft Yahei',sans-serif",
+            "styleimgdir": "template\/discuz_portal\/static\/",
+            "imgdir": "",
+            "boardimg": "logo.svg",
+            "searchimg": "",
+            "touchimg": "logo.svg",
+            "available": "",
+            "headertext": "#1a2430",
+            "footertext": "#78828f",
+            "menubgcolor": "#14283f",
+            "menutext": "#e8ecf2",
+            "menuhovertext": "#ffffff",
+            "wrapbg": "#ffffff",
+            "wrapbordercolor": "#e4e8ee",
+            "contentwidth": "1200px",
+            "contentseparate": "#f2f4f7",
+            "inputborder": "#ccd4de",
+            "btnbg": "#b3401f",
+            "btntxt": "#ffffff",
+            "btnbga": "#8f3115",
+            "btntxta": "#ffffff"
+        },
+        "var": {
+            "pt_ui_page": {
+                "displayorder": "0",
+                "title": "配色与版式",
+                "description": "模板主色调、容器宽度与圆角，改动会立即作用于双端页面",
+                "variable": "pt_ui_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_accent": {
+                "displayorder": "1",
+                "title": "强调色",
+                "description": "按钮、标签、强调文字使用的颜色，默认 #b3401f",
+                "variable": "pt_accent",
+                "type": "color",
+                "value": "#b3401f",
+                "extra": ""
+            },
+            "pt_ink": {
+                "displayorder": "2",
+                "title": "正文墨色",
+                "description": "标题与正文的主色，默认 #1a2430",
+                "variable": "pt_ink",
+                "type": "color",
+                "value": "#1a2430",
+                "extra": ""
+            },
+            "pt_bg": {
+                "displayorder": "3",
+                "title": "页面底色",
+                "description": "整站页面背景色，默认 #f5f6f8",
+                "variable": "pt_bg",
+                "type": "color",
+                "value": "#f5f6f8",
+                "extra": ""
+            },
+            "pt_line": {
+                "displayorder": "4",
+                "title": "描边颜色",
+                "description": "卡片、表格、分割线颜色，默认 #e4e8ee",
+                "variable": "pt_line",
+                "type": "color",
+                "value": "#e4e8ee",
+                "extra": ""
+            },
+            "pt_width": {
+                "displayorder": "5",
+                "title": "页面容器宽度",
+                "description": "电脑端内容区最大宽度，单位 px，默认 1200",
+                "variable": "pt_width",
+                "type": "number",
+                "value": "1200",
+                "extra": ""
+            },
+            "pt_radius": {
+                "displayorder": "6",
+                "title": "圆角大小",
+                "description": "卡片与面板的圆角，单位 px，默认 14",
+                "variable": "pt_radius",
+                "type": "number",
+                "value": "14",
+                "extra": ""
+            },
+            "pt_serif": {
+                "displayorder": "7",
+                "title": "标题使用衬线字体",
+                "description": "标题与文章正文使用衬线字族，更接近杂志排版。选择“否”则全部使用无衬线字体",
+                "variable": "pt_serif",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_brand_page": {
+                "displayorder": "10",
+                "title": "站点头部",
+                "description": "",
+                "variable": "pt_brand_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_logo_text": {
+                "displayorder": "11",
+                "title": "标志文字",
+                "description": "留空则使用后台风格设置里的标志图片；填写后以文字标志显示",
+                "variable": "pt_logo_text",
+                "type": "text",
+                "value": "",
+                "extra": ""
+            },
+            "pt_slogan": {
+                "displayorder": "12",
+                "title": "标志副标题",
+                "description": "显示在标志文字下方或右侧的一句话说明，留空不显示",
+                "variable": "pt_slogan",
+                "type": "text",
+                "value": "记录值得被看见的事",
+                "extra": ""
+            },
+            "pt_header_search": {
+                "displayorder": "13",
+                "title": "头部搜索框",
+                "description": "是否在站点头部显示全站搜索",
+                "variable": "pt_header_search",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_header_sticky": {
+                "displayorder": "14",
+                "title": "导航吸顶",
+                "description": "向上滚动页面时，主导航固定在窗口顶部",
+                "variable": "pt_header_sticky",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_header_topbar": {
+                "displayorder": "15",
+                "title": "顶部工具条",
+                "description": "显示站点顶部的小工具条（站点导航与快捷入口）",
+                "variable": "pt_header_topbar",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_nav_num": {
+                "displayorder": "16",
+                "title": "主导航显示数量",
+                "description": "主导航最多显示几项，其余收进“更多”，默认 8",
+                "variable": "pt_nav_num",
+                "type": "number",
+                "value": "8",
+                "extra": ""
+            },
+            "pt_publish": {
+                "displayorder": "17",
+                "title": "头部投稿按钮",
+                "description": "是否在头部显示投稿入口",
+                "variable": "pt_publish",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_publish_text": {
+                "displayorder": "18",
+                "title": "投稿按钮文案",
+                "description": "留空显示“投稿”",
+                "variable": "pt_publish_text",
+                "type": "text",
+                "value": "我要投稿",
+                "extra": ""
+            },
+            "pt_home_page": {
+                "displayorder": "20",
+                "title": "门户首页",
+                "description": "",
+                "variable": "pt_home_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_home_hero": {
+                "displayorder": "21",
+                "title": "焦点头条",
+                "description": "是否在首页顶部显示最新的头条文章",
+                "variable": "pt_home_hero",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_home_hero_style": {
+                "displayorder": "22",
+                "title": "头条样式",
+                "description": "选择头条区域的表现形式",
+                "variable": "pt_home_hero_style",
+                "type": "select",
+                "value": "2",
+                "extra": "1 = 全宽大图\n2 = 左图右文\n3 = 纯文字"
+            },
+            "pt_home_grid": {
+                "displayorder": "23",
+                "title": "卡片列数",
+                "description": "首页文章卡片每行显示几篇，默认 3",
+                "variable": "pt_home_grid",
+                "type": "number",
+                "value": "3",
+                "extra": ""
+            },
+            "pt_home_sections": {
+                "displayorder": "24",
+                "title": "频道区块数量",
+                "description": "首页按频道分区展示，最多显示几个频道，默认 3；填 0 关闭分区",
+                "variable": "pt_home_sections",
+                "type": "number",
+                "value": "3",
+                "extra": ""
+            },
+            "pt_home_section_num": {
+                "displayorder": "25",
+                "title": "每个频道篇文章数",
+                "description": "首页频道区块内展示的文章数量，默认 4",
+                "variable": "pt_home_section_num",
+                "type": "number",
+                "value": "4",
+                "extra": ""
+            },
+            "pt_home_sidebar": {
+                "displayorder": "26",
+                "title": "首页侧栏",
+                "description": "是否显示首页右侧栏",
+                "variable": "pt_home_sidebar",
+                "type": "radio",
+                "value": "0",
+                "extra": ""
+            },
+            "pt_home_pic": {
+                "displayorder": "27",
+                "title": "显示文章缩略图",
+                "description": "列表与卡片是否显示文章图片",
+                "variable": "pt_home_pic",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_home_summary": {
+                "displayorder": "28",
+                "title": "显示文章摘要",
+                "description": "列表与卡片是否显示文章简介",
+                "variable": "pt_home_summary",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_more_text": {
+                "displayorder": "29",
+                "title": "“更多”链接文案",
+                "description": "频道区块标题右侧的链接文字，留空显示“更多”",
+                "variable": "pt_more_text",
+                "type": "text",
+                "value": "查看全部",
+                "extra": ""
+            },
+            "pt_channel_page": {
+                "displayorder": "30",
+                "title": "频道页",
+                "description": "",
+                "variable": "pt_channel_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_list_style": {
+                "displayorder": "31",
+                "title": "频道文章排列",
+                "description": "选择频道页文章列表的呈现方式",
+                "variable": "pt_list_style",
+                "type": "select",
+                "value": "1",
+                "extra": "1 = 图文列表\n2 = 卡片网格"
+            },
+            "pt_list_thumb": {
+                "displayorder": "32",
+                "title": "列表缩略图",
+                "description": "图文列表是否显示文章缩略图",
+                "variable": "pt_list_thumb",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_list_sidebar": {
+                "displayorder": "33",
+                "title": "频道侧栏",
+                "description": "是否显示频道页右侧栏",
+                "variable": "pt_list_sidebar",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_list_num": {
+                "displayorder": "34",
+                "title": "侧栏推荐文章数",
+                "description": "频道页与文章页侧栏“最新文章”显示条数，默认 8",
+                "variable": "pt_list_num",
+                "type": "number",
+                "value": "8",
+                "extra": ""
+            },
+            "pt_article_page": {
+                "displayorder": "40",
+                "title": "文章详情页",
+                "description": "",
+                "variable": "pt_article_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_view_width": {
+                "displayorder": "41",
+                "title": "正文阅读宽度",
+                "description": "文章正文最大宽度，单位 px，默认 760",
+                "variable": "pt_view_width",
+                "type": "number",
+                "value": "760",
+                "extra": ""
+            },
+            "pt_view_meta": {
+                "displayorder": "42",
+                "title": "文章信息栏",
+                "description": "是否显示发布时间、作者、浏览、评论等信息",
+                "variable": "pt_view_meta",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_author": {
+                "displayorder": "43",
+                "title": "作者名片",
+                "description": "在文章正文下方显示作者信息卡片",
+                "variable": "pt_view_author",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_share": {
+                "displayorder": "44",
+                "title": "收藏与分享",
+                "description": "显示收藏、分享、邀请等操作按钮",
+                "variable": "pt_view_share",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_prevnext": {
+                "displayorder": "45",
+                "title": "上一篇/下一篇",
+                "description": "显示相邻文章的导航",
+                "variable": "pt_view_prevnext",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_tags": {
+                "displayorder": "46",
+                "title": "文章标签",
+                "description": "显示文章标签",
+                "variable": "pt_view_tags",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_related": {
+                "displayorder": "47",
+                "title": "相关阅读",
+                "description": "显示相关文章推荐",
+                "variable": "pt_view_related",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_comment": {
+                "displayorder": "48",
+                "title": "文章评论",
+                "description": "显示评论区（同时受频道“允许评论”设置控制）",
+                "variable": "pt_view_comment",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_sidebar": {
+                "displayorder": "49",
+                "title": "文章侧栏",
+                "description": "是否显示文章页右侧栏",
+                "variable": "pt_view_sidebar",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_footer_page": {
+                "displayorder": "50",
+                "title": "站点页脚",
+                "description": "",
+                "variable": "pt_footer_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_footer_about": {
+                "displayorder": "51",
+                "title": "页脚站点简介",
+                "description": "显示在页脚第一栏的一段说明文字",
+                "variable": "pt_footer_about",
+                "type": "textarea",
+                "value": "本站内容由编辑团队维护，转载请联系授权。",
+                "extra": ""
+            },
+            "pt_footer_links": {
+                "displayorder": "52",
+                "title": "页脚链接",
+                "description": "每行一个链接，格式：名称|地址，例如 关于我们|about.php",
+                "variable": "pt_footer_links",
+                "type": "textarea",
+                "value": "关于我们|about.php\n联系方式|contact.php\n投稿须知|portal.php?mod=portalcp&ac=article",
+                "extra": ""
+            },
+            "pt_footer_qr": {
+                "displayorder": "53",
+                "title": "页脚二维码",
+                "description": "上传二维码图片，留空则不显示",
+                "variable": "pt_footer_qr",
+                "type": "uploadimage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_footer_qrtext": {
+                "displayorder": "54",
+                "title": "二维码说明文字",
+                "description": "二维码下方的说明文字",
+                "variable": "pt_footer_qrtext",
+                "type": "text",
+                "value": "扫码关注",
+                "extra": ""
+            },
+            "pt_footer_copyright": {
+                "displayorder": "55",
+                "title": "页脚版权文字",
+                "description": "留空则显示系统默认版权信息",
+                "variable": "pt_footer_copyright",
+                "type": "text",
+                "value": "",
+                "extra": ""
+            },
+            "pt_footer_top": {
+                "displayorder": "56",
+                "title": "返回顶部按钮",
+                "description": "显示右下角返回顶部按钮",
+                "variable": "pt_footer_top",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_member_page": {
+                "displayorder": "60",
+                "title": "用户中心",
+                "description": "",
+                "variable": "pt_member_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_space_cover": {
+                "displayorder": "61",
+                "title": "资料页头图",
+                "description": "个人资料页顶部使用深色头图区域",
+                "variable": "pt_space_cover",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_space_side": {
+                "displayorder": "62",
+                "title": "资料页侧栏",
+                "description": "显示个人资料页右侧的快捷操作卡片",
+                "variable": "pt_space_side",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_notice_style": {
+                "displayorder": "63",
+                "title": "提醒列表样式",
+                "description": "消息提醒页的列表呈现方式",
+                "variable": "pt_notice_style",
+                "type": "select",
+                "value": "1",
+                "extra": "1 = 卡片列表\n2 = 紧凑时间线"
+            },
+            "pt_extra_page": {
+                "displayorder": "70",
+                "title": "高级",
+                "description": "",
+                "variable": "pt_extra_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_custom_css": {
+                "displayorder": "71",
+                "title": "自定义 CSS",
+                "description": "追加到页面中的自定义样式，仅在需要精细调整时使用",
+                "variable": "pt_custom_css",
+                "type": "textarea",
+                "value": "",
+                "extra": ""
+            }
+        },
+        "diy": []
+    }
+}

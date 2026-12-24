@@ -13,7 +13,7 @@ if(!defined('IN_DISCUZ')) {
 if(!defined('DISCUZ_VERSION')) {
 	define('DISCUZ_VERSION_NAME', 'Discuz! &#x5F00;&#x6E90;&#x7248;');
 	define('DISCUZ_VERSION', 'X5.0');
-	define('DISCUZ_SUBVERSION', '.4.Open');
-	define('DISCUZ_RELEASE', '20261201'); 
+	define('DISCUZ_SUBVERSION', '.6.Open');
+	define('DISCUZ_RELEASE', '20270101'); 
 }
 

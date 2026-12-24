@@ -1,0 +1,161 @@
+/* ==========================================================================
+   编辑器正文文档（注入 mod=editor 内层 HtmlEditor iframe）
+   目标是让“正在写”的样子尽量接近发布后的阅读排版
+   ========================================================================== */
+
+html {
+	background: #fffdf9;
+}
+
+body {
+	margin: 0;
+	padding: 26px 30px 80px;
+	color: #322c25;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft Yahei", sans-serif;
+	font-size: 16.5px;
+	line-height: 1.95;
+	letter-spacing: .01em;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+	outline: none;
+	-webkit-font-smoothing: antialiased;
+}
+
+body[data-nb-empty="1"]::before {
+	content: "开始写下你的想法…";
+	color: #b3aa9f;
+	pointer-events: none;
+}
+
+body ::selection {
+	background: #f6ece3;
+	color: #8c3f1f;
+}
+
+p {
+	margin: 0 0 1em;
+}
+
+a {
+	color: #8c3f1f;
+	text-decoration: underline;
+	text-decoration-color: rgba(180, 85, 45, .35);
+	text-underline-offset: 3px;
+}
+
+a:hover {
+	text-decoration-color: #b4552d;
+}
+
+strong {
+	color: #1e1a16;
+	font-weight: 600;
+}
+
+h1, h2, h3, h4 {
+	margin: 1.6em 0 .7em;
+	color: #1e1a16;
+	font-family: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+	font-weight: 600;
+	line-height: 1.45;
+}
+
+h1 { font-size: 1.7em; }
+h2 { font-size: 1.5em; }
+h3 { font-size: 1.25em; }
+h4 { font-size: 1.1em; }
+
+blockquote {
+	margin: 1.6em 0;
+	padding: 14px 18px;
+	border-left: 2px solid #b4552d;
+	background: #faf7f1;
+	color: #463f36;
+	font-family: Georgia, "Songti SC", serif;
+}
+
+blockquote p:last-child {
+	margin-bottom: 0;
+}
+
+ul, ol {
+	margin: 0 0 1em;
+	padding-left: 1.4em;
+}
+
+li {
+	margin-bottom: .4em;
+}
+
+li::marker {
+	color: #b4552d;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 3px;
+}
+
+img[width] {
+	max-width: 100%;
+}
+
+hr {
+	width: 54px;
+	height: 1px;
+	margin: 2.2em auto;
+	border: 0;
+	background: #e5ded1;
+}
+
+pre {
+	margin: 1.6em 0;
+	padding: 14px 16px;
+	overflow: auto;
+	border: 1px solid #e5ded1;
+	border-radius: 3px;
+	background: #fbf8f2;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: .86em;
+	line-height: 1.7;
+}
+
+code {
+	padding: 1px 4px;
+	border-radius: 2px;
+	background: #efeae0;
+	color: #8c3f1f;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: .88em;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: .92em;
+}
+
+th, td {
+	padding: 8px 10px;
+	border: 1px solid #e5ded1;
+	text-align: left;
+}
+
+th {
+	background: #faf7f1;
+	color: #1e1a16;
+	font-weight: 600;
+}
+
+iframe, video, embed {
+	max-width: 100%;
+	border: 0;
+}
+
+/* 表情图片不放大 */
+img[src*="smiley"],
+img[src*="smilies"] {
+	width: auto;
+	vertical-align: -3px;
+}

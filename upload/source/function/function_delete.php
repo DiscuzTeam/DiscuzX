@@ -30,6 +30,17 @@ function deletemember($uids, $delpost = true) {
 	$arruids = $uids;
 	$uids = dimplode($uids);
 	$numdeleted = count($arruids);
+
+	// 记录长文：注销前先退还买家积分并扣回作者收入，避免积分表删除后无法记账
+	$refund_doids = [];
+	foreach(table_home_doing::t()->fetch_all_by_uid_doid($arruids) as $value) {
+		$refund_doids[$value['doid']] = $value['doid'];
+	}
+	if(!empty($refund_doids)) {
+		require_once libfile('function/doing');
+		doing_article_refund_by_doids($refund_doids);
+	}
+
 	foreach(['common_member_field_forum', 'common_member_field_home', 'common_member_count',
 		        'common_member_profile', 'common_member_status',] as $table) {
 		C::t($table)->delete($arruids, true, 1);
@@ -44,11 +55,7 @@ function deletemember($uids, $delpost = true) {
 	table_common_member_action_log::t()->delete_by_uid($arruids);
 	table_forum_moderator::t()->delete_by_uid($arruids);
 	table_forum_post_location::t()->delete_by_uid($arruids);
-	$doids = [];
-	$query = table_home_doing::t()->fetch_all_by_uid_doid($arruids);
-	foreach($query as $value) {
-		$doids[$value['doid']] = $value['doid'];
-	}
+	$doids = $refund_doids;
 
 	table_home_docomment::t()->delete_by_doid_uid($doids, $arruids);
 	table_common_domain::t()->delete_by_id_idtype($arruids, 'home');
@@ -720,6 +727,12 @@ function deletedoings($ids) {
 
 	if(empty($doings)) return [];
 
+	// 记录长文：删除记录前按配置退还买家积分并扣回作者收入
+	require_once libfile('function/doing');
+	if(!empty($newdoids)) {
+		doing_article_refund_by_doids($newdoids);
+	}
+
 	// 获取并处理附件
 	include_once libfile('function/home');
 	$all_attachments = table_home_doing_attachment::t()->fetch_all_by_id(0, 'doid', $newdoids);
@@ -740,6 +753,7 @@ function deletedoings($ids) {
 	table_home_doing_attachment::t()->delete_by_id('doid', $newdoids);
 	table_home_doing::t()->delete($newdoids);
 	table_home_docomment::t()->delete_by_doid_uid($newdoids);
+	table_home_docomment_recomend_log::t()->delete_by_doid($newdoids);
 	table_home_feed::t()->delete_by_id_idtype($newdoids, 'doid');
 	table_common_moderate::t()->delete_moderate($newdoids, 'doid');
 

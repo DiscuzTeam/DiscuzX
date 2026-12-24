@@ -1,0 +1,83 @@
+<?php exit('Access Denied');?>
+<!--{template common/header}-->
+
+<!--{if $op == 'push'}-->
+	<h3 class="flb">
+	<em>{lang article_push}</em>
+	<!--{if $_G[inajax]}--><span><a href="javascript:;" onclick="hideWindow('$_GET[handlekey]');" class="flbc" title="{lang close}">{lang close}</a></span><!--{/if}-->
+	</h3>
+
+	<div class="c" style="width:260px; height: 300px; overflow: hidden; overflow-y: scroll;">
+		<p>{lang category_push_select}</p>
+		<!--{if $categorytree}-->
+		<table class="mtw dt">
+			$categorytree
+		</table>
+		<!--{else}-->
+		<p>{lang portalcp_index_message}</p>
+		<!--{/if}-->
+	</div>
+	<script language="javascript">
+		function toggle_group(oid, obj, conf) {
+			obj = obj ? obj : $('a_'+oid);
+			if(!conf) {
+				var conf = {'show':'[-]','hide':'[+]'};
+			}
+			var obody = $(oid);
+			if(obody.style.display == 'none') {
+				obody.style.display = '';
+				obj.innerHTML = conf.show;
+			} else {
+				obody.style.display = 'none';
+				obj.innerHTML = conf.hide;
+			}
+		}
+	</script>
+
+<!--{else}-->
+
+<div class="pt-mhead">
+	<a class="pt-mhead__back" href="portal.php"><i class="pt-mhead__caret pt-mhead__caret--left"></i></a>
+	<h2 class="pt-mhead__title">创作中心</h2>
+	<a class="pt-mhead__home" href="portal.php">{lang portal}</a>
+</div>
+
+<div class="pt-mcms">
+	<nav class="pt-mcms__quick">
+		<!--{if $admincp2 || $admincp3 || $_G['group']['allowpostarticle'] || $_G['group']['allowmanagearticle']}-->
+		<a href="portal.php?mod=portalcp&ac=article"><strong>写文章</strong><span>发布新的内容</span></a>
+		<a href="portal.php?mod=portalcp&ac=category"><strong>文章管理</strong><span>编辑与审核</span></a>
+		<!--{/if}-->
+		<!--{hook/portalcp_nav_mobile}-->
+	</nav>
+
+	<div class="pt-mcms__card">
+		<div class="pt-mcms__card-h">
+			<span>{lang category_management}</span>
+			<span>{lang portal_manage}</span>
+		</div>
+
+		<!--{if $categorytree}-->
+		<table class="pt-cms__table pt-mcat">
+			<thead>
+			<tr>
+				<th>{lang category_name}</th>
+				<th width="80">{lang article_numbers}</th>
+				<th width="120">{lang article_operation}</th>
+			</tr>
+			</thead>
+			<tbody>
+				$categorytree
+			</tbody>
+		</table>
+		<!--{elseif empty($_G['cache']['portalcategory'])}-->
+		<div class="pt-cms__empty">{lang portalcp_has_no_category}</div>
+		<!--{else}-->
+		<div class="pt-cms__empty">{lang portalcp_index_message}</div>
+		<!--{/if}-->
+	</div>
+</div>
+
+<!--{/if}-->
+
+<!--{template common/footer}-->

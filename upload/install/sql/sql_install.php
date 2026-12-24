@@ -1053,7 +1053,7 @@ CREATE TABLE pre_common_member_profile
 	field6          text                  NOT NULL,
 	field7          text                  NOT NULL,
 	field8          text                  NOT NULL,
-	fields          json                  NOT NULL,
+	fields          json,
 	PRIMARY KEY (uid)
 ) ENGINE = InnoDB;
 
@@ -1115,7 +1115,7 @@ CREATE TABLE pre_common_member_profile_history
 	field6          text                  NOT NULL,
 	field7          text                  NOT NULL,
 	field8          text                  NOT NULL,
-	fields          json                  NOT NULL,
+	fields          json,
 	dateline        int(10) unsigned      NOT NULL DEFAULT '0',
 	PRIMARY KEY (hid)
 ) ENGINE = InnoDB;

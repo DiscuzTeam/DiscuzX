@@ -18,6 +18,8 @@ if(!$_G['setting']['doingstatus']) {
 	showmessage('doing_status_off');
 }
 
+require_once libfile('function/doing');
+
 /**
  * 读取记录上传限制设置（含默认值）
  * 设置项保存在 common_setting，可在 后台->设置->空间设置->记录设置 中修改
@@ -62,6 +64,9 @@ if(!function_exists('doing_check_image_file')) {
 
 $doid = empty($_GET['doid']) ? 0 : intval($_GET['doid']);
 $docid = empty($_GET['docid']) ? 0 : intval($_GET['docid']);
+// 记录辩论：评论表单的立场选择标记，op=docomment 时按记录赛况覆盖
+$debate_allowed = 0;
+$debate_side = '';
 
 if($_GET['op'] == 'delete') {
 	if(submitcheck('deletesubmit')) {
@@ -75,7 +80,8 @@ if($_GET['op'] == 'delete') {
 					if($value['uid'] != $_G['uid'] && $value['duid'] != $_G['uid']) {
 						batchupdatecredit('comment', $value['uid'], [], -1);
 					}
-					table_home_doing::t()->update_replynum_by_doid(-1, $updo['doid']);
+					table_home_doing::t()->update_replynum_by_doid(-1, $value['doid']);
+					table_home_docomment_recomend_log::t()->delete_by_docid($docid);
 				}
 			}
 		} else {
@@ -106,6 +112,23 @@ if($_GET['op'] == 'delete') {
 	
 	if(empty($updo)) {
 		showmessage('docomment_error');
+	}
+
+	// 记录辩论：评论表单需要展示立场选择；回复子评论时继承父评论立场
+	$debate_allowed = 0;
+	$debate_side = '';
+	$debate_doing = $docid ? table_home_doing::t()->fetch(intval($updo['doid'])) : $updo;
+	if($debate_doing) {
+		$debate_fields = json_decode($debate_doing['fields'] ?? '', true) ?: [];
+		$debate_info = doing_debate_format(isset($debate_fields['debate']) ? $debate_fields['debate'] : [], $_G['uid'], [], $debate_doing['uid']);
+		$debate_open = !empty($debate_info['canjoin']);
+		if($docid) {
+			$parent_fields = json_decode($updo['fields'] ?? '', true) ?: [];
+			$debate_side = doing_debate_side(isset($parent_fields['side']) ? $parent_fields['side'] : '');
+			$debate_allowed = $debate_open && $debate_side === '' ? 1 : 0;
+		} else {
+			$debate_allowed = $debate_open ? 1 : 0;
+		}
 	}
 
 	// 移动端单条详情页内联加载时只返回表单片段（不含整页头尾）
@@ -261,7 +284,7 @@ if($_GET['op'] == 'delete') {
 						'id' => "toggle_{$root_id}",
 						'doid' => $root_comment['doid'],
 						'layer' => 2,
-						'style' => "padding-left:2em;",
+						'style' => "padding-left:4em;",
 						'class' => ' dtll toggle-comment',
 						'is_child' => true,
 						'is_toggle' => true,
@@ -279,8 +302,8 @@ if($_GET['op'] == 'delete') {
 					// 添加隐藏的子评论
 					foreach($hide_children as $child_comment) {
 						$child_comment['layer'] = 2;
-						$child_comment['style'] = "padding-left:2em; display: none;";
-						$child_comment['class'] = ' dtll hidden-comment';
+						$child_comment['style'] = "padding-left:4em;";
+						$child_comment['class'] = ' dtll';
 						$child_comment['is_child'] = true;
 						$child_comment['is_hidden'] = true;
 						$child_comment['root_id'] = $root_id;
@@ -308,7 +331,30 @@ if($_GET['op'] == 'delete') {
 			}
 		}
 	}
-	
+
+	// 批量查询当前用户对评论的点赞状态，并统一补齐计数字段
+	$docids = $recommend_status = [];
+	foreach($list as $item) {
+		if(!empty($item['id']) && is_numeric($item['id'])) {
+			$docids[] = intval($item['id']);
+		}
+	}
+	if($_G['uid'] && $docids) {
+		$recommend_status = table_home_docomment_recomend_log::t()->fetch_all_by_docids_uid($docids, $_G['uid']);
+	}
+	foreach($list as &$item) {
+		$item['recomends'] = intval($item['recomends']);
+		$item['recommendstatus'] = !empty($recommend_status[$item['id']]) ? 1 : 0;
+		// 记录辩论：把评论的立场标记解码给模板/移动端 JSON，原始 fields 不再外泄
+		$item['side'] = '';
+		if(!empty($item['fields'])) {
+			$comment_fields = json_decode($item['fields'], true) ?: [];
+			$item['side'] = doing_debate_side(isset($comment_fields['side']) ? $comment_fields['side'] : '');
+		}
+		unset($item['fields']);
+	}
+	unset($item);
+
 	// 生成评论分页链接（只有在单条动态详情页AJAX请求时才显示）
 	$comment_multi = array();
 	if (isset($_GET['page_c'])) {
@@ -415,6 +461,264 @@ if($_GET['op'] == 'delete') {
 		));
 		exit;
 	}
+	exit;
+} elseif($_GET['op'] == 'recommendcomment') {
+	// 评论点赞 / 取消点赞，复用 home_docomment_recomend_log 的唯一键与 home_docomment.recomends 计数
+	$docid = intval($_GET['docid']);
+	$uid = $_G['uid'];
+
+	if(!$uid) {
+		showmessage('to_login', '', array(), array('login' => 1));
+	}
+	if(!submitcheck('docrecommend', 2)) {
+		showmessage('submit_invalid');
+	}
+	if(!$docid) {
+		showmessage('docomment_error');
+	}
+
+	$comment = table_home_docomment::t()->fetch($docid);
+	if(!$comment || !$comment['uid'] || $comment['message'] === '') {
+		showmessage('docomment_error');
+	}
+
+	$exists = table_home_docomment_recomend_log::t()->fetch_by_docid_uid($docid, $uid);
+	if($exists) {
+		table_home_docomment_recomend_log::t()->delete_by_docid_uid($docid, $uid);
+		$status = 0;
+	} else {
+		table_home_docomment_recomend_log::t()->insert(array(
+			'doid' => intval($comment['doid']),
+			'docid' => $docid,
+			'uid' => $uid,
+			'dateline' => TIMESTAMP
+		));
+		$status = 1;
+	}
+
+	// 以日志表实际条数回写，避免并发或历史数据造成计数漂移
+	$recomends = intval(table_home_docomment_recomend_log::t()->count_by_docid($docid));
+	table_home_docomment::t()->update_recommendnum_by_id($docid, $recomends);
+
+	// 记录辩论：论点点赞会改变正反得分，返回最新赛况供前端就地刷新
+	$debate = [];
+	$debate_doid = intval($comment['doid']);
+	$debate_doing = $debate_doid ? table_home_doing::t()->fetch($debate_doid) : [];
+	if($debate_doing) {
+		$debate_fields = json_decode($debate_doing['fields'] ?? '', true) ?: [];
+		if(doing_debate_raw(isset($debate_fields['debate']) ? $debate_fields['debate'] : [])) {
+			$debate_stat = table_home_docomment::t()->fetch_debate_stat_by_doids([$debate_doid], $uid);
+			$debate = doing_debate_format($debate_fields['debate'], $uid, isset($debate_stat[$debate_doid]) ? $debate_stat[$debate_doid] : [], $debate_doing['uid']);
+		}
+	}
+
+	if(defined('IN_RESTFUL')) {
+		showmessage('docomment_recommend_success', '', array(), array('status' => $status, 'count' => $recomends, 'docid' => $docid, 'debate' => $debate));
+		exit();
+	} else {
+		header('Content-Type: application/json');
+		echo json_encode(array(
+			'message' => 'docomment_recommend_success',
+			'status' => $status,
+			'count' => $recomends,
+			'docid' => $docid,
+			'doid' => $debate_doid,
+			'debate' => $debate
+		));
+		exit;
+	}
+} elseif($_GET['op'] == 'vote') {
+	// 记录内原生投票：一人一票（多选仅一次），按 fields.poll.v 版本号乐观锁写回
+	header('Content-Type: application/json; charset=utf-8');
+	$doid = intval($_GET['doid']);
+	$uid = intval($_G['uid']);
+	$out = ['message' => lang('message', 'doing_poll_invalid'), 'error' => 1];
+
+	if(!$uid) {
+		$out['message'] = lang('message', 'to_login');
+		$out['login'] = 1;
+	} elseif(!checkperm('allowdoing')) {
+		$out['message'] = lang('message', 'doing_poll_nopermission');
+	} elseif(getgpc('formhash') != formhash()) {
+		$out['message'] = lang('message', 'submit_invalid');
+	} elseif(!$doid) {
+		$out['message'] = lang('message', 'doing_not_exists');
+	} else {
+		$optids = isset($_POST['opt']) ? (array)$_POST['opt'] : [];
+		for($attempt = 0; $attempt < 3; $attempt++) {
+			$doing = table_home_doing::t()->fetch($doid);
+			if(!$doing || $doing['status'] != 0) {
+				$out['message'] = lang('message', 'doing_not_exists');
+				break;
+			}
+			$fields = json_decode($doing['fields'] ?? '', true) ?: [];
+			$vote = doing_poll_vote($fields, $uid, $optids);
+			if($vote['error']) {
+				$out['message'] = lang('message', $vote['error']);
+				break;
+			}
+			// 只更新 fields 内的 poll，并校验版本号，避免并发下整列覆盖丢票
+			// 老数据可能没有 v，用 COALESCE 归一为空串后参与比较
+			$json = json_encode($vote['fields'], JSON_UNESCAPED_UNICODE);
+			$affected = DB::query('UPDATE %t SET fields=%s WHERE doid=%d AND COALESCE(JSON_UNQUOTE(JSON_EXTRACT(fields, %s)), %s)=%s',
+				['home_doing', $json, $doid, '$.poll.v', '', $vote['oldv']]);
+			if($affected) {
+				$out = ['message' => 'doing_poll_vote_success', 'error' => 0, 'poll' => doing_poll_format($vote['poll'], $uid)];
+				break;
+			}
+		}
+	}
+
+	echo json_encode($out);
+	exit;
+} elseif($_GET['op'] == 'debate') {
+	// 记录辩论：发起人/管理组结束辩论或裁定胜方，只改 fields.debate，不触碰评论与计数
+	header('Content-Type: application/json; charset=utf-8');
+	$doid = intval($_GET['doid']);
+	$uid = intval($_G['uid']);
+	$action = isset($_GET['action']) ? $_GET['action'] : 'close';
+	$out = ['message' => lang('message', 'doing_debate_invalid'), 'error' => 1];
+	$debate_config = doing_debate_config();
+
+	if(!$uid) {
+		$out['message'] = lang('message', 'to_login');
+		$out['login'] = 1;
+	} elseif(!checkperm('allowdoing')) {
+		$out['message'] = lang('message', 'doing_debate_nopermission');
+	} elseif(getgpc('formhash') != formhash()) {
+		$out['message'] = lang('message', 'submit_invalid');
+	} elseif(!$doid) {
+		$out['message'] = lang('message', 'doing_not_exists');
+	} elseif(empty($debate_config['allow'])) {
+		$out['message'] = lang('message', 'doing_debate_disabled');
+	} else {
+		$doing = table_home_doing::t()->fetch($doid);
+		if(!$doing || $doing['status'] != 0) {
+			$out['message'] = lang('message', 'doing_not_exists');
+		} else {
+			$fields = json_decode($doing['fields'] ?? '', true) ?: [];
+			$raw = doing_debate_raw(isset($fields['debate']) ? $fields['debate'] : []);
+			$canjudge = $uid == $doing['uid'] || (!empty($raw['judge']) && $uid == $raw['judge']) || $_G['adminid'] == 1 || checkperm('managedoing');
+			$winner = '';
+			$err = '';
+			if($action == 'winner') {
+				$winner = doing_debate_side(isset($_POST['winner']) ? $_POST['winner'] : '');
+				if($winner === '') {
+					$err = lang('message', 'doing_debate_winner_invalid');
+				}
+			}
+			if(!$raw) {
+				$out['message'] = lang('message', 'doing_debate_invalid');
+			} elseif($raw['status'] === 'closed') {
+				$out['message'] = lang('message', 'doing_debate_finished');
+			} elseif(!$canjudge) {
+				$out['message'] = lang('message', 'doing_debate_nopermission');
+			} elseif($err !== '') {
+				$out['message'] = $err;
+			} else {
+				// 用 JSON_SET 只改赛况字段，避免整列覆盖丢失同时写入的其它扩展字段
+				$affected = DB::query('UPDATE %t SET fields=JSON_SET(COALESCE(fields, JSON_OBJECT()), %s, %s, %s, %s) WHERE doid=%d AND COALESCE(JSON_UNQUOTE(JSON_EXTRACT(fields, %s)), %s)<>%s',
+					['home_doing', '$.debate.status', 'closed', '$.debate.winner', $winner, $doid, '$.debate.status', '', 'closed']);
+				if($affected) {
+					$doing = table_home_doing::t()->fetch($doid);
+					$fields = json_decode($doing['fields'] ?? '', true) ?: [];
+					$stat = table_home_docomment::t()->fetch_debate_stat_by_doids([$doid], $uid);
+					$out = [
+						'message' => 'doing_debate_close_success',
+						'error' => 0,
+						'debate' => doing_debate_format($fields['debate'], $uid, isset($stat[$doid]) ? $stat[$doid] : [], $doing['uid']),
+					];
+				} else {
+					$out['message'] = lang('message', 'doing_debate_finished');
+				}
+			}
+		}
+	}
+
+	echo json_encode($out);
+	exit;
+} elseif($_GET['op'] == 'pay') {
+	// 记录长文付费阅读：事务内锁记录行并按积分日志幂等扣款
+	header('Content-Type: application/json; charset=utf-8');
+	$doid = intval($_GET['doid']);
+	$uid = intval($_G['uid']);
+	$out = ['message' => lang('message', 'doing_article_pay_failed'), 'error' => 1];
+
+	if(!$uid) {
+		$out['message'] = lang('message', 'to_login');
+		$out['login'] = 1;
+	} elseif(getgpc('formhash') != formhash()) {
+		$out['message'] = lang('message', 'submit_invalid');
+	} elseif(!$doid) {
+		$out['message'] = lang('message', 'doing_not_exists');
+	} else {
+		$result = doing_article_pay($doid, $uid);
+		if(!empty($result['error'])) {
+			$vars = [];
+			foreach(['maxlength', 'minprice', 'maxprice', 'minbalance', 'title'] as $k) {
+				if(isset($result[$k])) {
+					$vars[$k] = $result[$k];
+				}
+			}
+			$out['message'] = lang('message', $result['error'], $vars);
+			if(!empty($result['login'])) {
+				$out['login'] = 1;
+			}
+		} else {
+			$config = doing_article_config();
+			$out = [
+				'message' => lang('message', 'doing_article_pay_success', ['creditname' => $config['creditname']]),
+				'error' => 0,
+				'paycount' => intval(isset($result['paycount']) ? $result['paycount'] : 0),
+				'paid' => 1,
+				'balance' => intval(isset($result['balance']) ? $result['balance'] : 0),
+				'creditname' => $config['creditname'],
+				'creditunit' => $config['creditunit'],
+			];
+		}
+	}
+
+	echo json_encode($out);
+	exit;
+} elseif($_GET['op'] == 'payers') {
+	// 记录长文付费名单：仅作者本人与长文管理组可见
+	header('Content-Type: application/json; charset=utf-8');
+	$doid = intval($_GET['doid']);
+	$out = ['message' => lang('message', 'doing_not_exists'), 'error' => 1];
+	$doing = $doid ? table_home_doing::t()->fetch($doid) : [];
+	if(empty($doing)) {
+		$out['message'] = lang('message', 'doing_not_exists');
+	} elseif(!$_G['uid']) {
+		$out['message'] = lang('message', 'to_login');
+		$out['login'] = 1;
+	} elseif(intval($doing['uid']) != intval($_G['uid']) && !doing_article_canmanage()) {
+		$out['message'] = lang('message', 'doing_article_nopermission');
+	} else {
+		$fields = json_decode($doing['fields'] ?? '', true) ?: [];
+		$meta = doing_article_meta($fields);
+		if(empty($meta)) {
+			$out['message'] = lang('message', 'doing_article_not_paid');
+		} else {
+			$config = doing_article_config();
+			$payers = doing_article_payers($doid, 200);
+			foreach($payers as &$payer) {
+				$payer['dateline'] = dgmdate($payer['dateline'], 'm-d H:i');
+			}
+			unset($payer);
+			$out = [
+				'message' => '',
+				'error' => 0,
+				'price' => intval($meta['price']),
+				'paycount' => count($payers),
+				'income' => intval(doing_article_income($doid)),
+				'creditname' => $config['creditname'],
+				'creditunit' => $config['creditunit'],
+				'payers' => array_values($payers),
+			];
+		}
+	}
+
+	echo json_encode($out);
 	exit;
 } elseif($_GET['op'] == 'spacenote') {
 	space_merge($space, 'field_home');
@@ -840,10 +1144,35 @@ if($_GET['op'] == 'delete') {
 			showmessage('operating_too_fast', '', ['waittime' => $waittime]);
 		}
 
+		// 投票 / 辩论 / 长文三选一：同一记录只承载一种互动，服务端与前端保持一致
+		$pollfields = $type ? [] : doing_poll_build(isset($_POST['poll']) ? $_POST['poll'] : []);
+		$debatefields = ($type || $pollfields) ? [] : doing_debate_build(isset($_POST['debate']) ? $_POST['debate'] : []);
+		// 记录长文：标题/正文/价格存入 fields.article，message 继续作为公开摘要
+		$articlefields = ($type || $pollfields || $debatefields) ? [] : doing_article_input(isset($_POST['article']) ? $_POST['article'] : []);
+		if(!empty($articlefields['error'])) {
+			$errvars = [];
+			foreach(['maxlength', 'minprice', 'maxprice'] as $k) {
+				if(isset($articlefields[$k])) {
+					$errvars[$k] = $articlefields[$k];
+				}
+			}
+			showmessage($articlefields['error'], '', $errvars);
+		}
+		if($articlefields) {
+			$check = censor($articlefields['body'], NULL, TRUE, false);
+			if(is_array($check) && $check['message']) {
+				showmessage($check['message'], dreferer(), ['message' => $check['message']]);
+			}
+		}
+
 		$message = getstr($_POST['message'], 200, 0, 0, 1);
 		$message = preg_replace('/\<br.*?\>/i', ' ', $message);
 		if(strlen($message) < 1) {
-			showmessage('should_write_that');
+			// 长文允许只填正文，摘要自动由正文生成
+			if(empty($articlefields)) {
+				showmessage('should_write_that');
+			}
+			$message = doing_article_excerpt($articlefields['body'], 200);
 		}
 
 		$message = censor($message, NULL, TRUE, false);
@@ -851,7 +1180,28 @@ if($_GET['op'] == 'delete') {
 			showmessage($message['message'], dreferer(), ['message' => $message['message']]);
 		}
 
-		if(censormod($message) || $_G['group']['allowdoingmod']) {
+		// 互动数据已在前面按互斥规则解析，这里只负责写入 fields
+		$updatefields = [];
+		if($pollfields) {
+			$updatefields['poll'] = $pollfields;
+		}
+		if($debatefields) {
+			$debatefields['judge'] = $_G['uid'];
+			$updatefields['debate'] = $debatefields;
+		}
+		// 记录长文：正文只存 fields.article，列表与摘要读取 message
+		if($articlefields) {
+			$updatefields['article'] = [
+				'enable' => 1,
+				'title' => $articlefields['title'],
+				'price' => $articlefields['price'],
+				'fansonly' => empty($articlefields['fansonly']) ? 0 : 1,
+				'body' => $articlefields['body'],
+				'updatetime' => $_G['timestamp'],
+			];
+		}
+
+		if(censormod($message) || ($articlefields && censormod($articlefields['body'])) || $_G['group']['allowdoingmod']) {
 			$doing_status = 1;
 		} else {
 			$doing_status = 0;
@@ -1198,6 +1548,13 @@ if($_GET['op'] == 'delete') {
 				$message = getstr($message, 200, 0, 0, 1);
 				$message = preg_replace('/\<br.*?\>/i', ' ', $message);
 
+				// 记录辩论：仅进行中的辩论接受一级评论的立场标记，非法值视为未表态
+				$commentdo_fields = json_decode($commentdo['fields'] ?? '', true) ?: [];
+				$debate_side = '';
+				if(doing_debate_open(isset($commentdo_fields['debate']) ? $commentdo_fields['debate'] : null)) {
+					$debate_side = doing_debate_side(isset($_POST['side']) ? $_POST['side'] : '');
+				}
+
 				$setarr = [
 					'doid' => $currentid,
 					'upid' => 0,
@@ -1207,7 +1564,8 @@ if($_GET['op'] == 'delete') {
 					'message' => $message,
 					'ip' => $_G['clientip'],
 					'port' => $_G['remoteport'],
-					'grade' => 1
+					'grade' => 1,
+					'fields' => $debate_side ? json_encode(['side' => $debate_side], JSON_UNESCAPED_UNICODE) : '{}'
 				];
 
 				$newid = table_home_docomment::t()->insert($setarr, true);
@@ -1328,7 +1686,25 @@ if($_GET['op'] == 'delete') {
 
 		$replyUid = $updo['uid'];
 		$replyUsername = $updo['username'];
-		
+
+		// 记录辩论：回复评论时继承父评论立场；父评论未表态时按记录状态接受提交立场
+		$updo_fields = json_decode($updo['fields'] ?? '', true) ?: [];
+		$debate_side = '';
+		if($docid) {
+			$debate_side = doing_debate_side(isset($updo_fields['side']) ? $updo_fields['side'] : '');
+			if($debate_side === '') {
+				$parent_doing = table_home_doing::t()->fetch(intval($updo['doid']));
+				if($parent_doing) {
+					$parent_doing_fields = json_decode($parent_doing['fields'] ?? '', true) ?: [];
+					if(doing_debate_open(isset($parent_doing_fields['debate']) ? $parent_doing_fields['debate'] : null)) {
+						$debate_side = doing_debate_side(isset($_POST['side']) ? $_POST['side'] : '');
+					}
+				}
+			}
+		} elseif(doing_debate_open(isset($updo_fields['debate']) ? $updo_fields['debate'] : null)) {
+			$debate_side = doing_debate_side(isset($_POST['side']) ? $_POST['side'] : '');
+		}
+
 		$setarr = [
 			'doid' => $updo['doid'],
 			'upid' => $updo['id'],
@@ -1338,7 +1714,8 @@ if($_GET['op'] == 'delete') {
 			'message' => $message,
 			'ip' => $_G['clientip'],
 			'port' => $_G['remoteport'],
-			'grade' => $updo['upid'] == 0 ? 2 : 2
+			'grade' => $updo['upid'] == 0 ? 2 : 2,
+			'fields' => $debate_side ? json_encode(['side' => $debate_side], JSON_UNESCAPED_UNICODE) : '{}'
 		];
 
 		$newid = table_home_docomment::t()->insert($setarr, true);

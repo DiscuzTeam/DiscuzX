@@ -47,6 +47,7 @@ $lang =
 	'menu_setting_access' => '注册与访问控制',
 	'menu_setting_customnav' => '导航设置',
 	'menu_setting_styles' => '界面设置',
+	'menu_setting_modes' => '站点模式',
 	'menu_setting_optimize' => '性能优化',
 	'menu_setting_seo' => 'SEO设置',
 	'menu_setting_functions' => '站点功能',

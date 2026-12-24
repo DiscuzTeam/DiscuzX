@@ -1,0 +1,257 @@
+<!--{template common/header}-->
+<!--[name]{lang portalcategory_viewtplname}[/name]-->
+
+<script type="text/javascript" src="{$_G['setting']['jspath']}forum_viewthread.js?{VERHASH}"></script>
+<script type="text/javascript">zoomstatus = parseInt($_G['setting']['zoomstatus']), imagemaxwidth = '{$_G['setting']['imagemaxwidth']}', aimgcount = new Array();</script>
+
+<!--{hook/view_article_top}-->
+<!--{ad/text/wp a_t}-->
+
+<div class="pt-article">
+	<div class="wp">
+		<nav class="pt-crumb">
+			<a href="./">{lang homepage}</a><em>/</em>
+			<a href="portal.php">{lang portal}</a>
+			<!--{loop $cat[ups] $value}--><em>/</em><a href="{echo getportalcategoryurl($value[catid])}">$value[catname]</a><!--{/loop}-->
+			<em>/</em><a href="{echo getportalcategoryurl($cat[catid])}">$cat[catname]</a>
+		</nav>
+
+		<!--[diy=diy1]--><div id="diy1" class="area"></div><!--[/diy]-->
+	</div>
+
+	<div class="wp pt-article__layout{if !$ptc['viewside']} pt-article__layout--full{/if}">
+		<main class="pt-article__main">
+			<article class="pt-article__body">
+				<header class="pt-article__head">
+					<!--{if $cat['catname']}--><a class="pt-kicker" href="{echo getportalcategoryurl($cat[catid])}">$cat[catname]</a><!--{/if}-->
+					<h1 class="pt-article__title">$article[title]<!--{if $article['status'] == 1}--><span class="pt-badge">{lang moderate_need}</span><!--{elseif $article['status'] == 2}--><span class="pt-badge">{lang ignored}</span><!--{/if}--></h1>
+
+					<!--{if $ptc['viewmeta']}-->
+					<div class="pt-meta pt-article__meta">
+						<span>$article[dateline]</span>
+						<span class="pipe">/</span>
+						<span><a href="home.php?mod=space&uid=$article[uid]">$article[username]</a></span>
+						<span class="pipe">/</span>
+						<span><em id="_viewnum"><!--{if $article[viewnum] > 0}-->$article[viewnum]<!--{else}-->0<!--{/if}--></em> {lang view_views}</span>
+						<span class="pipe">/</span>
+						<span><!--{if $article[commentnum] > 0}--><a href="$common_url" title="{lang view_all_comments}"><em id="_commentnum">$article[commentnum]</em></a> {lang view_comments}<!--{else}-->0 {lang view_comments}<!--{/if}--></span>
+						<!--{if $article[author]}--><span class="pipe">/</span><span>{lang view_author_original}: $article[author]</span><!--{/if}-->
+						<!--{if $article[from]}--><span class="pipe">/</span><span>{lang from}: <!--{if $article[fromurl]}--><a href="$article[fromurl]" target="_blank" rel="nofollow">$article[from]</a><!--{else}-->$article[from]<!--{/if}--></span><!--{/if}-->
+						<!--{hook/view_article_subtitle}-->
+					</div>
+					<!--{/if}-->
+
+					<!--{if $_G['group']['allowmanagearticle'] || ($_G['group']['allowpostarticle'] && $article['uid'] == $_G['uid'] && (empty($_G['group']['allowpostarticlemod']) || $_G['group']['allowpostarticlemod'] && $article['status'] == 1)) || $categoryperm[$article['catid']]['allowmanage']}-->
+					<div class="pt-article__admin">
+						<a class="pt-btn pt-btn--ghost pt-btn--sm" href="portal.php?mod=portalcp&ac=article&op=edit&aid=$article[aid]">{lang edit}</a>
+						<!--{if $article[status]>0 && ($_G['group']['allowmanagearticle'] || $categoryperm[$article['catid']]['allowmanage'])}-->
+						<a class="pt-btn pt-btn--ghost pt-btn--sm" href="portal.php?mod=portalcp&ac=article&op=verify&aid=$article[aid]" id="article_verify_$article[aid]" onclick="showWindow(this.id, this.href, 'get', 0);">{lang moderate}</a>
+						<!--{else}-->
+						<a class="pt-btn pt-btn--ghost pt-btn--sm" href="portal.php?mod=portalcp&ac=article&op=delete&aid=$article[aid]" id="article_delete_$article[aid]" onclick="showWindow(this.id, this.href, 'get', 0);">{lang delete}</a>
+						<!--{/if}-->
+					</div>
+					<!--{/if}-->
+				</header>
+
+				<!--{if ($ptc['pic'] && $article['pic']) || ($article[summary] && empty($cat[notshowarticlesummay]))}-->
+				<div class="pt-article__lead{if !$ptc['pic'] || !$article['pic']} pt-article__lead--text{/if}">
+					<!--{if $ptc['pic'] && $article['pic']}-->
+					<figure class="pt-article__cover"><img src="{$article['pic']}" alt="{$article['title']}" /></figure>
+					<!--{/if}-->
+					<!--{if $article[summary] && empty($cat[notshowarticlesummay])}-->
+					<div class="pt-article__summary">
+						<p>$article[summary]</p>
+						<!--{hook/view_article_summary}-->
+					</div>
+					<!--{/if}-->
+				</div>
+				<!--{/if}-->
+
+				<!--[diy=diysummarytop]--><div id="diysummarytop" class="area"></div><!--[/diy]-->
+				<!--[diy=diysummarybottom]--><div id="diysummarybottom" class="area"></div><!--[/diy]-->
+				<!--[diy=diycontenttop]--><div id="diycontenttop" class="area"></div><!--[/diy]-->
+
+				<div id="article_content" class="pt-content">
+					<!--{ad/article/a_af/1}-->
+					<!--{if $content['title']}--><h2 class="pt-content__sub">$content['title']</h2><!--{/if}-->
+					$content['content']
+				</div>
+				<!--{hook/view_article_content}-->
+
+				<!--{if $multi}--><div class="pt-pager cl">$multi</div><!--{/if}-->
+
+				<!--{if $ptc['tags'] && $article['tags']}-->
+				<div class="pt-article__tags">
+					<span class="pt-article__tags-label">{lang post_tag}</span>
+					<!--{eval $tagi = 0;}-->
+					<!--{loop $article['tags'] $var}-->
+					<a href="misc.php?mod=tag&id=$var[0]" target="_blank">$var[1]</a>
+					<!--{eval $tagi++;}-->
+					<!--{/loop}-->
+				</div>
+				<!--{/if}-->
+
+				<!--[diy=diycontentbottom]--><div id="diycontentbottom" class="area"></div><!--[/diy]-->
+
+				<script type="text/javascript" src="{$_G[setting][jspath]}home.js?{VERHASH}"></script>
+				<div id="click_div" class="pt-article__click">
+					<!--{template home/space_click}-->
+				</div>
+
+				<!--{if !empty($contents)}-->
+				<nav id="inner_nav" class="pt-article__toc">
+					<h3>文章目录</h3>
+					<ol>
+						<!--{loop $contents $key $value}-->
+						<!--{eval $curpage = $key+1;}-->
+						<!--{eval $inner_view_url = helper_page::mpurl($viewurl, '&page=', $curpage);}-->
+						<li{if $key === $start} class="a"{/if}><a href="$inner_view_url">$curpage. $value[title]</a></li>
+						<!--{/loop}-->
+					</ol>
+				</nav>
+				<!--{/if}-->
+
+				<!--[diy=diycontentclickbottom]--><div id="diycontentclickbottom" class="area"></div><!--[/diy]-->
+
+				<!--{if !empty($_G['setting']['pluginhooks']['view_share_method'])}-->
+				<div class="pt-article__share">
+					<strong>{lang viewthread_share_to}</strong>
+					<!--{hook/view_share_method}-->
+				</div>
+				<!--{/if}-->
+
+				<!--{if $ptc['share']}-->
+				<div class="pt-article__ops">
+					<!--{if helper_access::check_module('favorite')}-->
+					<a class="pt-btn pt-btn--ghost pt-btn--sm" href="home.php?mod=spacecp&ac=favorite&type=article&id=$article[aid]&handlekey=favoritearticlehk_{$article[aid]}" id="a_favorite" onclick="showWindow(this.id, this.href, 'get', 0);">{lang favorite}</a>
+					<!--{/if}-->
+					<!--{if helper_access::check_module('doing')}-->
+					<a class="pt-btn pt-btn--ghost pt-btn--sm" href="home.php?mod=spacecp&ac=doing&type=article&id=$article[aid]&handlekey=sharearticlehk_{$article[aid]}" id="a_share" onclick="showWindow(this.id, this.href, 'get', 0);">{lang share}</a>
+					<!--{/if}-->
+					<!--{if helper_access::check_module('friend')}-->
+					<a class="pt-btn pt-btn--ghost pt-btn--sm" href="misc.php?mod=invite&action=article&id=$article[aid]" id="a_invite" onclick="showWindow('invite', this.href, 'get', 0);">{lang invite}</a>
+					<!--{/if}-->
+					<!--{hook/view_article_op_extra}-->
+					<!--{if $_G['group']['allowmanagearticle'] || ($_G['group']['allowpostarticle'] && $article['uid'] == $_G['uid'] && (empty($_G['group']['allowpostarticlemod']) || $_G['group']['allowpostarticlemod'] && $article['status'] == 1)) || $categoryperm[$article['catid']]['allowmanage']}-->
+					<a class="pt-btn pt-btn--ghost pt-btn--sm" id="related_article" href="portal.php?mod=portalcp&ac=related&aid=$article[aid]&catid=$article[catid]&update=1" onclick="showWindow(this.id, this.href, 'get', 0);return false;">{lang article_related}</a>
+					<!--{/if}-->
+					<!--{if $article[status]==0 && ($_G['group']['allowdiy'] || getstatus($_G['member']['allowadmincp'], 4) || getstatus($_G['member']['allowadmincp'], 5) || getstatus($_G['member']['allowadmincp'], 6))}-->
+					<a class="pt-btn pt-btn--ghost pt-btn--sm" href="portal.php?mod=portalcp&ac=portalblock&op=recommend&idtype=aid&id=$article[aid]" onclick="showWindow('recommend', this.href, 'get', 0)">{lang blockdata_recommend}</a>
+					<!--{/if}-->
+				</div>
+				<!--{/if}-->
+
+				<!--{if $ptc['author'] && $article['uid']}-->
+				<aside class="pt-author">
+					<a class="pt-author__avatar" href="home.php?mod=space&uid=$article[uid]"><!--{avatar($article['uid'], 'middle')}--></a>
+					<div class="pt-author__body">
+						<strong><a href="home.php?mod=space&uid=$article[uid]">$article[username]</a></strong>
+						<p>{lang view_publisher} · <a href="home.php?mod=space&uid=$article[uid]&do=profile">查看资料</a></p>
+					</div>
+					<a class="pt-btn pt-btn--ghost pt-btn--sm" href="home.php?mod=space&uid=$article[uid]">{lang visit_my_space}</a>
+				</aside>
+				<!--{/if}-->
+
+				<!--{if $ptc['prevnext'] && ($article['preaid'] || $article['nextaid'])}-->
+				<nav class="pt-pren">
+					<!--{if $article['prearticle']}-->
+					<a class="pt-pren__item" href="{$article['prearticle']['url']}">
+						<span class="pt-pren__label">{lang pre_article}</span>
+						<span class="pt-pren__title">{$article['prearticle']['title']}</span>
+					</a>
+					<!--{/if}-->
+					<!--{if $article['nextarticle']}-->
+					<a class="pt-pren__item pt-pren__item--next" href="{$article['nextarticle']['url']}">
+						<span class="pt-pren__label">{lang next_article}</span>
+						<span class="pt-pren__title">{$article['nextarticle']['title']}</span>
+					</a>
+					<!--{/if}-->
+				</nav>
+				<!--{/if}-->
+			</article>
+
+			<!--[diy=diycontentrelatetop]--><div id="diycontentrelatetop" class="area"></div><!--[/diy]-->
+			<!--{ad/article/mbm hm/2}--><!--{ad/article/mbm hm/3}-->
+
+			<!--{if $ptc['related'] && $article['related']}-->
+			<section id="related_article" class="pt-related">
+				<h2 class="pt-related__title">{lang view_related}</h2>
+				<ul class="pt-related__list">
+					<!--{loop $article['related'] $raid $rvalue}-->
+					<li><a href="{$rvalue[uri]}">{$rvalue[title]}</a></li>
+					<!--{/loop}-->
+				</ul>
+			</section>
+			<!--{/if}-->
+
+			<!--[diy=diycontentrelate]--><div id="diycontentrelate" class="area"></div><!--[/diy]-->
+
+			<!--{if $ptc['comment'] && $article['allowcomment'] == 1}-->
+			<!--{eval $data = &$article}-->
+			<!--{subtemplate portal/portal_comment}-->
+			<!--{/if}-->
+
+			<!--[diy=diycontentcomment]--><div id="diycontentcomment" class="area"></div><!--[/diy]-->
+		</main>
+
+		<!--{if $ptc['viewside']}-->
+		<aside class="pt-article__side">
+			<!--{hook/view_article_side_top}-->
+
+			<div class="drag">
+				<!--[diy=diyrighttop]--><div id="diyrighttop" class="area"></div><!--[/diy]-->
+			</div>
+
+			<!--{if $cat['subs']}-->
+			<div class="pt-side__box">
+				<h2 class="pt-side__title">{lang sub_category}</h2>
+				<ul class="pt-side__links">
+					<!--{loop $cat['subs'] $value}-->
+					<li><a href="{echo getportalcategoryurl($value[catid])}">$value[catname]</a></li>
+					<!--{/loop}-->
+				</ul>
+			</div>
+			<!--{/if}-->
+
+			<!--{if $cat['others']}-->
+			<div class="pt-side__box">
+				<h2 class="pt-side__title">{lang category_related}</h2>
+				<ul class="pt-side__links">
+					<!--{loop $cat['others'] $value}-->
+					<!--{if empty($value['closed'])}--><li><a href="{echo getportalcategoryurl($value[catid])}">$value[catname]</a></li><!--{/if}-->
+					<!--{/loop}-->
+				</ul>
+			</div>
+			<!--{/if}-->
+
+			<div class="drag">
+				<!--[diy=diy2]--><div id="diy2" class="area"></div><!--[/diy]-->
+			</div>
+
+			<!--{hook/view_article_side_bottom}-->
+		</aside>
+		<!--{/if}-->
+	</div>
+
+	<div class="wp mtn">
+		<!--[diy=diy3]--><div id="diy3" class="area"></div><!--[/diy]-->
+	</div>
+</div>
+
+<!--{if !empty($aimgs[$content[pid]])}-->
+<script type="text/javascript" reload="1">aimgcount[{$content[pid]}] = [<!--{echo implode(',', $aimgs[$content[pid]]);}-->];attachimgshow($content[pid]);</script>
+<!--{/if}-->
+
+<!--{if $_G['relatedlinks']}-->
+<script type="text/javascript">
+	var relatedlink = [];
+	<!--{loop $_G['relatedlinks'] $key $link}-->
+	relatedlink.push({'sname':'$link[name]', 'surl':'$link[url]'});
+	<!--{/loop}-->
+	relatedlinks('article_content');
+</script>
+<!--{/if}-->
+
+<input type="hidden" id="portalview" value="1">
+
+<!--{template common/footer}-->

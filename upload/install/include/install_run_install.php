@@ -363,9 +363,19 @@ if($method == 'show_license') {
 	} else {
 		show_header();
 		echo '</div><div class="main inst_success"><div class="success_icon"></div><h2>'.$lang['install_finish'].'</h2><p>'.$lang['install_finish_next'].'</p>';
+		$modeCards = '';
+		foreach((array)glob(ROOT_PATH.'./mode/*/mode.json') as $modeFile) {
+			$modeData = json_decode((string)file_get_contents($modeFile), true);
+			if(!is_array($modeData) || empty($modeData['id'])) {
+				continue;
+			}
+			$modeId = preg_replace('/[^a-z0-9_]/i', '', $modeData['id']);
+			$modeName = !empty($modeData['name']) ? $modeData['name'] : $modeId;
+			$modeCards .= '<a href="'.$default_appurl.'/admin.php?action=modes&operation=preview&id='.$modeId.'" class="btn finishbtn"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h16v11H9l-5 3v-14Z"/><path d="M8 9h8M8 13h5"/></svg>'.dhtmlspecialchars($modeName).'</a>';
+		}
 		echo '<div class="success_btn"><p class="btng btng_three">';
 		echo '<a href="'.$default_appurl.'/admin.php?action=styles&operation=import&dir=discuzx5&default=1" class="btn finishbtn"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h16v11H9l-5 3v-14Z"/><path d="M8 9h8M8 13h5"/></svg>'.$lang['finish_btn_install_style_x5'].'</a>';
-		echo '<a href="'.$default_appurl.'/admin.php?action=styles&operation=import&dir=discuz_blog&default=1" class="btn finishbtn"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.5c-2-1.5-4.7-2-8-1.5v13c3.3-.5 6-.0 8 1.5M12 6.5c2-1.5 4.7-2 8-1.5v13c-3.3-.5-6-.0-8 1.5M12 6.5v13"/></svg>'.$lang['finish_btn_install_style_blog'].'</a>';
+		echo $modeCards;
 		echo '<a href="'.$default_appurl.'" class="btn finishbtn"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5.5 9v11h13V9M9 20v-7h6v7"/></svg>'.$lang['finish_btn_direct'].'</a>';
 		echo '</p>';
 
@@ -490,6 +500,8 @@ if($method == 'show_license') {
 		$v = addslashes(serialize($v));
 		$db->query("REPLACE INTO {$tablepre}common_setting VALUES ('$k', '$v')");
 	}
+
+	install_mode_baseline();
 
 	$query = $db->query("SELECT COUNT(*) FROM {$tablepre}common_member");
 	$totalmembers = $db->result($query, 0);

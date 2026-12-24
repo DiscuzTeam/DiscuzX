@@ -11,64 +11,128 @@ if(!defined('IN_DISCUZ')) {
 }
 
 include_once libfile('class/member');
-if($_G['setting']['darkroom']) {
-	if(getgpc('username')) {
-		$username = trim(dhtmlspecialchars(getgpc('username')));
-		$user = table_common_member::t()->fetch_by_username($username);
-		$crimelist = [];
-		$search_no_result = 0;
 
-		if($user && ($user['groupid'] == 4 || $user['groupid'] == 5)) {
-			$uid = $user['uid'];
-			foreach(table_common_member_crime::t()->fetch_all_by_uid_action($uid, [4, 5]) as $crime) {
-				$crime['action'] = lang('forum/template', crime_action_ctl::$actions[$crime['action']]);
-				$crime['dateline'] = dgmdate($crime['dateline'], 'u');
-				$crime['username'] = $user['username'];
-				$crime['groupexpiry'] = $user['groupexpiry'] ? dgmdate($user['groupexpiry'], 'u') : lang('forum/misc', 'never_expired');
-				$crimelist[] = $crime;
+if(empty($_G['setting']['darkroom'])) {
+	showmessage('undefined_action');
+}
+
+$navtitle = lang('template', 'darkroom');
+$metadescription = lang('template', 'darkroom_desc');
+
+$limit = intval($_G['tpp']) ? intval($_G['tpp']) : 20;
+$username = getgpc('username');
+$username = is_string($username) ? trim(strip_tags($username)) : '';
+$usernamehtml = dhtmlspecialchars($username);
+
+$actionclassmap = [4 => 'banspeak', 5 => 'banvisit'];
+
+$formatcrime = function($crime, $user) use ($actionclassmap) {
+	$uid = intval($crime['uid']);
+	$actionid = intval($crime['action']);
+	$dateline = intval($crime['dateline']);
+	$groupexpiry = intval($user['groupexpiry']);
+	$reason = (string)$crime['reason'];
+	$actionname = isset(crime_action_ctl::$actions[$actionid]) ? lang('forum/template', crime_action_ctl::$actions[$actionid]) : lang('forum/template', 'crime_action');
+	$datelintext = dhtmlspecialchars(html_entity_decode(strip_tags(dgmdate($dateline, 'u')), ENT_QUOTES, 'UTF-8'));
+
+	$item = [
+		'uid' => $uid,
+		'cid' => intval($crime['cid']),
+		'domid' => 'darkroomuid_'.$uid,
+		'profileurl' => 'home.php?mod=space&uid='.$uid,
+		'username' => dhtmlspecialchars($user['username']),
+		'action' => $actionname,
+		'actionclass' => isset($actionclassmap[$actionid]) ? $actionclassmap[$actionid] : 'other',
+		'dateline' => $datelintext,
+		'datetimetext' => dgmdate($dateline, 'dt'),
+		'datetimeiso' => dgmdate($dateline, 'Y-m-d\TH:i:s'),
+		'reason' => $reason === '' ? lang('template', 'darkroom_reason_empty') : cutstr(dhtmlspecialchars($reason), 120),
+		'avatar' => avatar($uid, 'middle', 1),
+		'groupexpiry' => $groupexpiry ? dgmdate($groupexpiry, 'dt') : lang('forum/misc', 'never_expired'),
+		'remaintext' => '',
+		'expired' => 0,
+	];
+	if($groupexpiry) {
+		$remain = $groupexpiry - TIMESTAMP;
+		if($remain > 0) {
+			$item['remaintext'] = lang('template', 'darkroom_remain', ['days' => intval(ceil($remain / 86400))]);
+		} else {
+			$item['remaintext'] = lang('template', 'darkroom_expired');
+			$item['expired'] = 1;
+		}
+	}
+
+	return $item;
+};
+
+$crimelist = [];
+$hasmore = 0;
+$next = 0;
+
+if($username !== '') {
+	$user = table_common_member::t()->fetch_by_username($username, 1);
+	if($user && in_array(intval($user['groupid']), [4, 5], true)) {
+		$crimes = table_common_member_crime::t()->fetch_all_by_uid_action($user['uid'], [4, 5]);
+		$crimes = array_slice(array_reverse($crimes), 0, 100);
+		foreach($crimes as $crime) {
+			$item = $formatcrime($crime, $user);
+			$item['domid'] = 'darkroomcid_'.$item['cid'];
+			$crimelist[] = $item;
+		}
+	}
+} else {
+	$cid = max(0, intval(getgpc('cid')));
+	$cursor = $cid;
+	$next = $cid;
+	$seen = [];
+	$need = $limit;
+	$guard = 0;
+	while($need > 0 && $guard < 5) {
+		$guard++;
+		$rows = table_common_member_crime::t()->fetch_uid_cursor_by_cid($cursor, [4, 5], $need);
+		if(!$rows) {
+			$hasmore = 0;
+			break;
+		}
+		$cursor = intval($rows[count($rows) - 1]['cid']);
+		$next = $cursor;
+		$hasmore = count($rows) >= $need ? 1 : 0;
+		$cids = $uids = [];
+		foreach($rows as $row) {
+			$cids[] = intval($row['cid']);
+			if(!isset($seen[intval($row['uid'])])) {
+				$uids[] = intval($row['uid']);
 			}
 		}
-
-		if(empty($crimelist)) {
-			$search_no_result = 1;
+		$crimes = table_common_member_crime::t()->fetch_all($cids);
+		$members = table_common_member::t()->fetch_all($uids);
+		foreach($rows as $row) {
+			$uid = intval($row['uid']);
+			$cidrow = intval($row['cid']);
+			if(isset($seen[$uid]) || empty($crimes[$cidrow]) || empty($members[$uid])) {
+				continue;
+			}
+			if(!in_array(intval($members[$uid]['groupid']), [4, 5], true)) {
+				continue;
+			}
+			$seen[$uid] = 1;
+			$crimelist[] = $formatcrime($crimes[$cidrow], $members[$uid]);
 		}
-
-		// 加载模板并显示结果
-		include_once template('misc/darkroom');
-		exit;
-	}
-	$limit = $_G['tpp'];
-	$cid = getgpc('cid') ? dintval($_GET['cid']) : 0;
-	$crimelist = [];
-	$i = 0;
-	foreach(table_common_member_crime::t()->fetch_all_by_cid($cid, [4, 5], $limit) as $crime) {
-		$i++;
-		$cid = $crime['cid'];
-		if(isset($crimelist[$crime['uid']])) {
-			continue;
+		if(!$hasmore) {
+			break;
 		}
-		$crime['action'] = lang('forum/template', crime_action_ctl::$actions[$crime['action']]);
-		$crime['dateline'] = dgmdate($crime['dateline'], 'u');
-		$crimelist[$crime['uid']] = $crime;
+		$need = $limit - count($crimelist);
 	}
-	if($crimelist && $i == $limit) {
-		$dataexist = 1;
-	} else {
-		$dataexist = 0;
+	if(!$crimelist) {
+		$hasmore = 0;
 	}
-	foreach(table_common_member::t()->fetch_all(array_keys($crimelist)) as $uid => $user) {
-		if($user['groupid'] == 4 || $user['groupid'] == 5) {
-			$crimelist[$uid]['username'] = $user['username'];
-			$crimelist[$uid]['groupexpiry'] = $user['groupexpiry'] ? dgmdate($user['groupexpiry'], 'u') : lang('forum/misc', 'never_expired');
-		} else {
-			unset($crimelist[$uid]);
-		}
-	}
-	if(getgpc('ajaxdata') === 'json') {
-		showmessage($dataexist.'|'.$cid, '', array_values($crimelist));
-	} else {
-		include_once template('misc/darkroom');
-	}
-	exit;
 }
-showmessage('undefined_action');
+
+if(getgpc('ajaxdata') === 'json') {
+	showmessage('ok', '', ['list' => array_values($crimelist), 'hasmore' => $hasmore, 'next' => $next]);
+}
+
+$cid = $next;
+
+include_once template('misc/darkroom');
+exit;

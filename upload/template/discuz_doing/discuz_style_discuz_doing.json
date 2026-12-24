@@ -1,0 +1,993 @@
+{
+    "Title": "Discuz! Style",
+    "Version": "X5.0",
+    "Time": "2026-11-24 00:00",
+    "From": "Discuz!",
+    "Data": {
+        "styleid": "0",
+        "name": "X5轻社区模版",
+        "desc": "纸感轻社区皮肤：支持后台配置配色、字体、内容宽度、发布弹窗/内嵌发布框、页头页脚模块开关与文案，围绕记录发布、信息流、热评与评论重构，桌面与移动端一致。",
+        "available": "1",
+        "templateid": "0",
+        "extstyle": "",
+        "version": "X5.0",
+        "tplname": "X5轻社区模版",
+        "directory": ".\/template\/discuz_doing",
+        "copyright": "Discuz!",
+        "style": {
+            "menuhoverbgcolor": "#2e6b56",
+            "menucurbgcolor": "#2e6b56",
+            "lightlink": "#79847d",
+            "floatbgcolor": "#fffefb",
+            "dropmenubgcolor": "#fffefb",
+            "floatmaskbgcolor": "#161a18",
+            "dropmenuborder": "#e6e2d8",
+            "specialbg": "#e8f0ea",
+            "specialborder": "#d9e6dd",
+            "commonbg": "#fffefb",
+            "commonborder": "#e6e2d8",
+            "inputbg": "#fffefb",
+            "stypeid": "1",
+            "inputborderdarkcolor": "#d9d4c7",
+            "headerbgcolor": "",
+            "headerborder": "0",
+            "sidebgcolor": "#f0eee7",
+            "msgfontsize": "15px",
+            "bgcolor": "#f5f3ed",
+            "noticetext": "#2e6b56",
+            "highlightlink": "#1c4738",
+            "link": "#161a18",
+            "lighttext": "#79847d",
+            "midtext": "#5c6a62",
+            "tabletext": "#161a18",
+            "smfontsize": "12px",
+            "threadtitlefont": "\"Noto Serif SC\",\"Songti SC\",Georgia,'Microsoft Yahei',serif",
+            "threadtitlefontsize": "18px",
+            "smfont": "Tahoma,Helvetica,'Microsoft Yahei',sans-serif",
+            "titlebgcolor": "#f0eee7",
+            "fontsize": "15px\/1.75",
+            "font": "-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft Yahei',sans-serif",
+            "styleimgdir": "template\/discuz_doing\/static\/",
+            "imgdir": "",
+            "boardimg": "logo.svg",
+            "searchimg": "",
+            "touchimg": "",
+            "available": "",
+            "headertext": "#161a18",
+            "footertext": "#79847d",
+            "menubgcolor": "#161a18",
+            "menutext": "#f5f3ed",
+            "menuhovertext": "#ffffff",
+            "wrapbg": "#fffefb",
+            "wrapbordercolor": "#e6e2d8",
+            "contentwidth": "1240px",
+            "contentseparate": "#f0eee7",
+            "inputborder": "#d9d4c7",
+            "btnbg": "#2e6b56",
+            "btntxt": "#ffffff",
+            "btnbga": "#1c4738",
+            "btntxta": "#ffffff"
+        },
+        "var": {
+            "template": {
+                "displayorder": "0",
+                "title": "基础设置",
+                "description": "",
+                "variable": "template",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "basic_color": {
+                "displayorder": "1",
+                "title": "配色",
+                "description": "",
+                "variable": "basic_color",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "color_accent": {
+                "displayorder": "2",
+                "title": "主题强调色",
+                "description": "按钮、链接、选中态使用的主色",
+                "variable": "color_accent",
+                "type": "color",
+                "value": "#2e6b56",
+                "extra": ""
+            },
+            "color_accent_strong": {
+                "displayorder": "3",
+                "title": "强调色深色",
+                "description": "悬停、标题强调使用",
+                "variable": "color_accent_strong",
+                "type": "color",
+                "value": "#1c4738",
+                "extra": ""
+            },
+            "color_accent_soft": {
+                "displayorder": "4",
+                "title": "强调色浅底",
+                "description": "标签、提示块、浅色按钮背景",
+                "variable": "color_accent_soft",
+                "type": "color",
+                "value": "#e8f0ea",
+                "extra": ""
+            },
+            "color_bg": {
+                "displayorder": "5",
+                "title": "页面背景色",
+                "description": "",
+                "variable": "color_bg",
+                "type": "color",
+                "value": "#f5f3ed",
+                "extra": ""
+            },
+            "color_bg_deep": {
+                "displayorder": "6",
+                "title": "页面深背景色",
+                "description": "悬停底色、分隔区域",
+                "variable": "color_bg_deep",
+                "type": "color",
+                "value": "#eeece4",
+                "extra": ""
+            },
+            "color_surface": {
+                "displayorder": "7",
+                "title": "卡片背景色",
+                "description": "",
+                "variable": "color_surface",
+                "type": "color",
+                "value": "#fffefb",
+                "extra": ""
+            },
+            "color_surface_2": {
+                "displayorder": "8",
+                "title": "卡片内浅底",
+                "description": "输入框、工具条、次级卡片",
+                "variable": "color_surface_2",
+                "type": "color",
+                "value": "#faf8f2",
+                "extra": ""
+            },
+            "color_ink": {
+                "displayorder": "9",
+                "title": "主文字色",
+                "description": "",
+                "variable": "color_ink",
+                "type": "color",
+                "value": "#161a18",
+                "extra": ""
+            },
+            "color_muted": {
+                "displayorder": "10",
+                "title": "次要文字色",
+                "description": "",
+                "variable": "color_muted",
+                "type": "color",
+                "value": "#79847d",
+                "extra": ""
+            },
+            "color_line": {
+                "displayorder": "11",
+                "title": "描边色",
+                "description": "",
+                "variable": "color_line",
+                "type": "color",
+                "value": "#e6e2d8",
+                "extra": ""
+            },
+            "color_line_soft": {
+                "displayorder": "12",
+                "title": "浅描边色",
+                "description": "分割线、内部分隔",
+                "variable": "color_line_soft",
+                "type": "color",
+                "value": "#efede6",
+                "extra": ""
+            },
+            "color_line_strong": {
+                "displayorder": "13",
+                "title": "深描边色",
+                "description": "虚线框、强调边框",
+                "variable": "color_line_strong",
+                "type": "color",
+                "value": "#d9d4c7",
+                "extra": ""
+            },
+            "color_footer_bg": {
+                "displayorder": "14",
+                "title": "电脑端页脚背景",
+                "description": "深色页脚背景色",
+                "variable": "color_footer_bg",
+                "type": "color",
+                "value": "#141917",
+                "extra": ""
+            },
+            "color_footer_text": {
+                "displayorder": "15",
+                "title": "电脑端页脚文字",
+                "description": "深色页脚基础文字色",
+                "variable": "color_footer_text",
+                "type": "color",
+                "value": "#b6c1ba",
+                "extra": ""
+            },
+            "basic_font": {
+                "displayorder": "16",
+                "title": "字体与尺寸",
+                "description": "",
+                "variable": "basic_font",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "font_display": {
+                "displayorder": "17",
+                "title": "标题字体",
+                "description": "衬线标题使用的 font-family，留空使用默认",
+                "variable": "font_display",
+                "type": "text",
+                "value": "\"Noto Serif SC\",\"Songti SC\",\"STSong\",Georgia,\"Times New Roman\",\"SimSun\",serif",
+                "extra": ""
+            },
+            "radius_card": {
+                "displayorder": "18",
+                "title": "卡片圆角",
+                "description": "单位 px，建议 12-28",
+                "variable": "radius_card",
+                "type": "number",
+                "value": "22",
+                "extra": ""
+            },
+            "pc_content_width": {
+                "displayorder": "19",
+                "title": "电脑端内容宽度",
+                "description": "单位 px，建议 1120-1440",
+                "variable": "pc_content_width",
+                "type": "number",
+                "value": "1240",
+                "extra": ""
+            },
+            "basic_copy": {
+                "displayorder": "20",
+                "title": "通用文案",
+                "description": "",
+                "variable": "basic_copy",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "txt_site_sub": {
+                "displayorder": "21",
+                "title": "品牌副标题",
+                "description": "显示在站点名下方的英文小字",
+                "variable": "txt_site_sub",
+                "type": "text",
+                "value": "LIGHT COMMUNITY",
+                "extra": ""
+            },
+            "txt_publish_btn": {
+                "displayorder": "22",
+                "title": "发布按钮文字",
+                "description": "电脑端页头按钮",
+                "variable": "txt_publish_btn",
+                "type": "text",
+                "value": "写记录",
+                "extra": ""
+            },
+            "txt_publish_title": {
+                "displayorder": "23",
+                "title": "发布页标题",
+                "description": "弹窗、独立发布页、移动端发布页共用",
+                "variable": "txt_publish_title",
+                "type": "text",
+                "value": "写一条记录",
+                "extra": ""
+            },
+            "txt_publish_desc": {
+                "displayorder": "24",
+                "title": "发布页说明",
+                "description": "发布页标题下方的说明文字",
+                "variable": "txt_publish_desc",
+                "type": "textarea",
+                "value": "一句话、一张照片，或一段视频，都可以成为时间线上的此刻。",
+                "extra": ""
+            },
+            "txt_search_placeholder": {
+                "displayorder": "25",
+                "title": "搜索占位文字",
+                "description": "电脑端页头与移动端搜索框",
+                "variable": "txt_search_placeholder",
+                "type": "text",
+                "value": "搜索记录 / 关键词",
+                "extra": ""
+            },
+            "pc": {
+                "displayorder": "30",
+                "title": "电脑端",
+                "description": "",
+                "variable": "pc",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pc_head": {
+                "displayorder": "31",
+                "title": "头部",
+                "description": "",
+                "variable": "pc_head",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "pc_header_fixed": {
+                "displayorder": "32",
+                "title": "页头吸顶",
+                "description": "关闭后页头随页面滚动",
+                "variable": "pc_header_fixed",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_nav_show": {
+                "displayorder": "33",
+                "title": "显示主导航",
+                "description": "",
+                "variable": "pc_nav_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_search_show": {
+                "displayorder": "34",
+                "title": "显示页头搜索",
+                "description": "",
+                "variable": "pc_search_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_publish_show": {
+                "displayorder": "35",
+                "title": "显示发布按钮",
+                "description": "电脑端页头右侧发布入口",
+                "variable": "pc_publish_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_publish_popup": {
+                "displayorder": "36",
+                "title": "弹窗发布",
+                "description": "选“是”点击发布入口弹窗发布；选“否”则在记录页展示内嵌发布框，所有发布入口会聚焦到该区域，无发布框的页面跳转独立发布页",
+                "variable": "pc_publish_popup",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_notice_show": {
+                "displayorder": "37",
+                "title": "显示消息入口",
+                "description": "电脑端页头提醒图标",
+                "variable": "pc_notice_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_user_menu": {
+                "displayorder": "38",
+                "title": "用户下拉菜单",
+                "description": "关闭后只显示头像入口",
+                "variable": "pc_user_menu",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_home": {
+                "displayorder": "40",
+                "title": "记录页",
+                "description": "",
+                "variable": "pc_home",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "pc_hero_show": {
+                "displayorder": "41",
+                "title": "显示首屏 Banner",
+                "description": "记录列表顶部的标题区",
+                "variable": "pc_hero_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_hero_stats": {
+                "displayorder": "42",
+                "title": "显示 Banner 统计",
+                "description": "条记录 / 位记录者 / 今日更新",
+                "variable": "pc_hero_stats",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_hero_cta_show": {
+                "displayorder": "43",
+                "title": "显示 Banner 发布按钮",
+                "description": "",
+                "variable": "pc_hero_cta_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_hero_title": {
+                "displayorder": "44",
+                "title": "Banner 主标题",
+                "description": "不含强调词部分",
+                "variable": "pc_hero_title",
+                "type": "text",
+                "value": "记录此刻，",
+                "extra": ""
+            },
+            "pc_hero_title_em": {
+                "displayorder": "45",
+                "title": "Banner 强调词",
+                "description": "以主题色显示的后半句",
+                "variable": "pc_hero_title_em",
+                "type": "text",
+                "value": "看见彼此",
+                "extra": ""
+            },
+            "pc_hero_desc": {
+                "displayorder": "46",
+                "title": "Banner 说明",
+                "description": "",
+                "variable": "pc_hero_desc",
+                "type": "textarea",
+                "value": "一句话、一张照片，或者一段视频。把日常留在这里，也顺手看看别人正在经历的此刻。",
+                "extra": ""
+            },
+            "pc_hero_cta_text": {
+                "displayorder": "47",
+                "title": "Banner 按钮文字",
+                "description": "",
+                "variable": "pc_hero_cta_text",
+                "type": "text",
+                "value": "写一条记录",
+                "extra": ""
+            },
+            "pc_hero_cta_sub": {
+                "displayorder": "48",
+                "title": "Banner 按钮说明",
+                "description": "",
+                "variable": "pc_hero_cta_sub",
+                "type": "text",
+                "value": "支持图片与视频",
+                "extra": ""
+            },
+            "pc_composer_title": {
+                "displayorder": "49",
+                "title": "内嵌发布框标题",
+                "description": "关闭弹窗发布时使用",
+                "variable": "pc_composer_title",
+                "type": "text",
+                "value": "写点什么",
+                "extra": ""
+            },
+            "pc_composer_desc": {
+                "displayorder": "50",
+                "title": "内嵌发布框说明",
+                "description": "",
+                "variable": "pc_composer_desc",
+                "type": "textarea",
+                "value": "一句话、一张照片，或一段视频，都可以成为一条记录。",
+                "extra": ""
+            },
+            "pc_toolbar_show": {
+                "displayorder": "51",
+                "title": "显示筛选条",
+                "description": "记录页粘性筛选栏",
+                "variable": "pc_toolbar_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_tabs_show": {
+                "displayorder": "52",
+                "title": "显示筛选标签",
+                "description": "关闭后仅保留条数统计",
+                "variable": "pc_tabs_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_rail_show": {
+                "displayorder": "53",
+                "title": "显示右侧栏",
+                "description": "关闭后信息流占满宽度",
+                "variable": "pc_rail_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_rail_stats": {
+                "displayorder": "54",
+                "title": "侧栏：社区速览",
+                "description": "",
+                "variable": "pc_rail_stats",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_rail_people": {
+                "displayorder": "55",
+                "title": "侧栏：活跃记录者",
+                "description": "",
+                "variable": "pc_rail_people",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_rail_quick": {
+                "displayorder": "56",
+                "title": "侧栏：快速入口",
+                "description": "",
+                "variable": "pc_rail_quick",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_rail_promo": {
+                "displayorder": "57",
+                "title": "侧栏：推广卡片",
+                "description": "",
+                "variable": "pc_rail_promo",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_rail_promo_title": {
+                "displayorder": "58",
+                "title": "推广卡片标题",
+                "description": "",
+                "variable": "pc_rail_promo_title",
+                "type": "text",
+                "value": "把日常留在这里",
+                "extra": ""
+            },
+            "pc_rail_promo_desc": {
+                "displayorder": "59",
+                "title": "推广卡片说明",
+                "description": "",
+                "variable": "pc_rail_promo_desc",
+                "type": "textarea",
+                "value": "不追热点，不赶节奏。写一句此刻的心情，拍一张路边的光，记录本身就是意义。",
+                "extra": ""
+            },
+            "pc_rail_promo_btn": {
+                "displayorder": "60",
+                "title": "推广卡片按钮文字",
+                "description": "",
+                "variable": "pc_rail_promo_btn",
+                "type": "text",
+                "value": "发布记录",
+                "extra": ""
+            },
+            "pc_feed_hot": {
+                "displayorder": "61",
+                "title": "显示热评",
+                "description": "记录卡片中的热评摘要",
+                "variable": "pc_feed_hot",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_feed_like": {
+                "displayorder": "62",
+                "title": "显示点赞",
+                "description": "",
+                "variable": "pc_feed_like",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_feed_share": {
+                "displayorder": "63",
+                "title": "显示分享",
+                "description": "",
+                "variable": "pc_feed_share",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_feed_delete": {
+                "displayorder": "64",
+                "title": "显示删除",
+                "description": "仅作者与管理组可见",
+                "variable": "pc_feed_delete",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "txt_empty_title": {
+                "displayorder": "65",
+                "title": "空状态标题",
+                "description": "",
+                "variable": "txt_empty_title",
+                "type": "text",
+                "value": "还没有记录",
+                "extra": ""
+            },
+            "txt_empty_desc": {
+                "displayorder": "66",
+                "title": "空状态说明",
+                "description": "",
+                "variable": "txt_empty_desc",
+                "type": "textarea",
+                "value": "这里的日常还在等第一条记录。成为第一个留下此刻的人。",
+                "extra": ""
+            },
+            "pc_footer": {
+                "displayorder": "70",
+                "title": "底部",
+                "description": "",
+                "variable": "pc_footer",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "pc_footer_show": {
+                "displayorder": "71",
+                "title": "显示页脚",
+                "description": "",
+                "variable": "pc_footer_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_footer_dark": {
+                "displayorder": "72",
+                "title": "深色页脚",
+                "description": "关闭后使用浅色页脚",
+                "variable": "pc_footer_dark",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_footer_cols": {
+                "displayorder": "73",
+                "title": "显示页脚链接列",
+                "description": "记录 / 参与 / 站点三列",
+                "variable": "pc_footer_cols",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_footer_legal": {
+                "displayorder": "74",
+                "title": "显示版权与备案",
+                "description": "",
+                "variable": "pc_footer_legal",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_footer_debug": {
+                "displayorder": "75",
+                "title": "显示调试信息",
+                "description": "Processed in / queries",
+                "variable": "pc_footer_debug",
+                "type": "radio",
+                "value": "0",
+                "extra": ""
+            },
+            "txt_footer_desc": {
+                "displayorder": "76",
+                "title": "页脚站点说明",
+                "description": "支持 {bbname} 占位符",
+                "variable": "txt_footer_desc",
+                "type": "textarea",
+                "value": "记录此刻，也看见彼此。这里是 {bbname} 的轻社区，用最短的文字、最日常的图片，把生活留在同一条时间线上。",
+                "extra": ""
+            },
+            "txt_footer_quote": {
+                "displayorder": "77",
+                "title": "页脚引言",
+                "description": "留空则不显示",
+                "variable": "txt_footer_quote",
+                "type": "text",
+                "value": "“ 把日常写下来，它就不再只是日常。 ”",
+                "extra": ""
+            },
+            "mobile": {
+                "displayorder": "80",
+                "title": "移动端",
+                "description": "",
+                "variable": "mobile",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "m_page": {
+                "displayorder": "81",
+                "title": "页面",
+                "description": "",
+                "variable": "m_page",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "m_title": {
+                "displayorder": "82",
+                "title": "页面标题",
+                "description": "记录列表顶栏标题",
+                "variable": "m_title",
+                "type": "text",
+                "value": "记录",
+                "extra": ""
+            },
+            "m_title_sub": {
+                "displayorder": "83",
+                "title": "页面副标题",
+                "description": "",
+                "variable": "m_title_sub",
+                "type": "text",
+                "value": "此刻的日常与灵感",
+                "extra": ""
+            },
+            "m_detail_title": {
+                "displayorder": "84",
+                "title": "详情页标题",
+                "description": "",
+                "variable": "m_detail_title",
+                "type": "text",
+                "value": "记录详情",
+                "extra": ""
+            },
+            "m_search_show": {
+                "displayorder": "85",
+                "title": "显示搜索",
+                "description": "顶栏搜索按钮与抽屉",
+                "variable": "m_search_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_notice_show": {
+                "displayorder": "86",
+                "title": "显示消息入口",
+                "description": "顶栏消息图标",
+                "variable": "m_notice_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_hero_show": {
+                "displayorder": "87",
+                "title": "显示首屏区",
+                "description": "",
+                "variable": "m_hero_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_hero_stats": {
+                "displayorder": "88",
+                "title": "显示首屏统计",
+                "description": "",
+                "variable": "m_hero_stats",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_hero_title": {
+                "displayorder": "89",
+                "title": "首屏主标题",
+                "description": "",
+                "variable": "m_hero_title",
+                "type": "text",
+                "value": "记录此刻，",
+                "extra": ""
+            },
+            "m_hero_title_em": {
+                "displayorder": "90",
+                "title": "首屏强调词",
+                "description": "",
+                "variable": "m_hero_title_em",
+                "type": "text",
+                "value": "看见彼此",
+                "extra": ""
+            },
+            "m_hero_desc": {
+                "displayorder": "91",
+                "title": "首屏说明",
+                "description": "",
+                "variable": "m_hero_desc",
+                "type": "textarea",
+                "value": "一句话、一张照片，或者一段视频。把日常留在这里，也看看别人正在经历的此刻。",
+                "extra": ""
+            },
+            "m_tabs_show": {
+                "displayorder": "92",
+                "title": "显示筛选标签",
+                "description": "",
+                "variable": "m_tabs_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_tab_all": {
+                "displayorder": "93",
+                "title": "标签：全部",
+                "description": "",
+                "variable": "m_tab_all",
+                "type": "text",
+                "value": "全部",
+                "extra": ""
+            },
+            "m_tab_me": {
+                "displayorder": "94",
+                "title": "标签：我的记录",
+                "description": "",
+                "variable": "m_tab_me",
+                "type": "text",
+                "value": "我的记录",
+                "extra": ""
+            },
+            "m_tab_follow": {
+                "displayorder": "95",
+                "title": "标签：关注",
+                "description": "",
+                "variable": "m_tab_follow",
+                "type": "text",
+                "value": "我的关注",
+                "extra": ""
+            },
+            "m_tab_we": {
+                "displayorder": "96",
+                "title": "标签：好友",
+                "description": "",
+                "variable": "m_tab_we",
+                "type": "text",
+                "value": "好友记录",
+                "extra": ""
+            },
+            "m_feed": {
+                "displayorder": "100",
+                "title": "发布与信息流",
+                "description": "",
+                "variable": "m_feed",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "m_composer_show": {
+                "displayorder": "101",
+                "title": "显示内嵌发布框",
+                "description": "记录列表中的快捷发布区",
+                "variable": "m_composer_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_composer_title": {
+                "displayorder": "102",
+                "title": "内嵌发布框标题",
+                "description": "",
+                "variable": "m_composer_title",
+                "type": "text",
+                "value": "写点什么",
+                "extra": ""
+            },
+            "m_composer_desc": {
+                "displayorder": "103",
+                "title": "内嵌发布框说明",
+                "description": "",
+                "variable": "m_composer_desc",
+                "type": "text",
+                "value": "一句话、一张照片，或一段视频。",
+                "extra": ""
+            },
+            "m_fab_show": {
+                "displayorder": "104",
+                "title": "显示底栏发布按钮",
+                "description": "底部导航中间的悬浮发布按钮",
+                "variable": "m_fab_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_feed_hot": {
+                "displayorder": "105",
+                "title": "显示热评",
+                "description": "",
+                "variable": "m_feed_hot",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_feed_like": {
+                "displayorder": "106",
+                "title": "显示点赞",
+                "description": "",
+                "variable": "m_feed_like",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_feed_share": {
+                "displayorder": "107",
+                "title": "显示分享",
+                "description": "",
+                "variable": "m_feed_share",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_feed_delete": {
+                "displayorder": "108",
+                "title": "显示删除",
+                "description": "仅作者与管理组可见",
+                "variable": "m_feed_delete",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_nav": {
+                "displayorder": "110",
+                "title": "底部导航",
+                "description": "",
+                "variable": "m_nav",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "m_nav_show": {
+                "displayorder": "111",
+                "title": "显示底部导航",
+                "description": "关闭后页面不再保留底部导航",
+                "variable": "m_nav_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_nav_home": {
+                "displayorder": "112",
+                "title": "导航：记录",
+                "description": "",
+                "variable": "m_nav_home",
+                "type": "text",
+                "value": "记录",
+                "extra": ""
+            },
+            "m_nav_discover": {
+                "displayorder": "113",
+                "title": "导航：发现",
+                "description": "",
+                "variable": "m_nav_discover",
+                "type": "text",
+                "value": "发现",
+                "extra": ""
+            },
+            "m_nav_message": {
+                "displayorder": "114",
+                "title": "导航：消息",
+                "description": "",
+                "variable": "m_nav_message",
+                "type": "text",
+                "value": "消息",
+                "extra": ""
+            },
+            "m_nav_me": {
+                "displayorder": "115",
+                "title": "导航：我的",
+                "description": "",
+                "variable": "m_nav_me",
+                "type": "text",
+                "value": "我的",
+                "extra": ""
+            }
+        },
+        "diy": []
+    }
+}

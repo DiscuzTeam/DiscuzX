@@ -277,34 +277,6 @@
                 "extra": ""
             }
         },
-        "forumportal": [
-            {
-                "from": "discuz_blog",
-                "display_order": "",
-                "name": "Discuz! 博客",
-                "allow": "1",
-                "adminid": "0",
-                "group_fids": "",
-                "authorids": "",
-                "follow": "0",
-                "digest": "0",
-                "displayorder": "0",
-                "heats": "0",
-                "recommends": "0",
-                "dateline": "0",
-                "laspost": "0",
-                "order_before": "0",
-                "order": "0"
-            }
-        ],
-        "defaultindex": "forum.php?mod=forumdisplay&fid=0",
-        "setting": {
-            "close_leftinfo": "1",
-            "close_leftinfo_userctrl": "0",
-            "forumallowside": "0",
-            "allowwidthauto": "1",
-            "switchwidthauto": "0"
-        },
         "diy": [
             {
                 "filename": "forum_forumdisplay.php",

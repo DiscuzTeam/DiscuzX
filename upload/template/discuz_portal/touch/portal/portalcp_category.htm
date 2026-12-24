@@ -1,0 +1,150 @@
+<?php exit('Access Denied');?>
+<!--{template common/header}-->
+
+<div class="pt-mhead">
+	<a class="pt-mhead__back" href="portal.php?mod=portalcp"><i class="pt-mhead__caret pt-mhead__caret--left"></i></a>
+	<h2 class="pt-mhead__title">文章管理<!--{if $cate[catname]}--> · $cate[catname]<!--{/if}--></h2>
+	<!--{if empty($cate['disallowpublish'])}-->
+	<a class="pt-mhead__home" href="portal.php?mod=portalcp&ac=article&catid=$cate[catid]">写文章</a>
+	<!--{else}-->
+	<a class="pt-mhead__home" href="portal.php?mod=portalcp">创作中心</a>
+	<!--{/if}-->
+</div>
+
+<div class="pt-mcms">
+	<form method="get" action="portal.php" class="pt-mcms__search">
+		<input type="hidden" name="mod" value="portalcp" />
+		<input type="hidden" name="ac" value="category" />
+		<input type="hidden" name="type" value="$_GET[type]" />
+		<input type="hidden" value="$cate[catid]" name="catid" />
+		<input type="hidden" value="{FORMHASH}" name="formhash" />
+		<input type="text" name="searchkey" class="px" value="$_GET[searchkey]" placeholder="搜索标题或内容" />
+		<button type="submit" value="true" class="pt-btn pt-btn--sm">搜索</button>
+	</form>
+
+	<div class="pt-cms__tabs">
+		<!--{if $allowmanage || $admincp2}--><a href="portal.php?mod=portalcp&ac=category&catid=$cate[catid]&type=all" class="{if $_GET['type'] != 'me'}on{/if}">{lang all}</a><!--{/if}-->
+		<a href="portal.php?mod=portalcp&ac=category&catid=$cate[catid]&type=me" class="{if $_GET['type'] == 'me'}on{/if}">{lang me}</a>
+	</div>
+
+	<form name="articlelist" id="articlelist" action="portal.php?mod=portalcp&ac=article&op=batch" method="post" onsubmit="return checkPushSubmit(this);">
+		<input type="hidden" value="true" name="batchsubmit"/>
+		<input type="hidden" value="{FORMHASH}" name="formhash"/>
+		<input type="hidden" value="$cate[catid]" name="catid"/>
+
+		<!--{eval $showflag = false;}-->
+
+		<!--{if $list}-->
+		<ul class="pt-madm">
+			<!--{loop $list $key $value}-->
+			<li class="pt-madm__item">
+				<!--{if $allowmanage || !empty($permission[$value['catid']]['allowmanage'])}-->
+					<!--{eval $showflag = true;}-->
+					<label class="pt-madm__check" for="aid_$value[aid]"><input type="checkbox" value="$value[aid]" name="aids[]" id="aid_$value[aid]" class="pc" /></label>
+				<!--{else}-->
+					<span class="pt-madm__check pt-madm__check--none"></span>
+				<!--{/if}-->
+
+				<div class="pt-madm__body">
+					<h3 class="pt-madm__title">
+						<a href="{echo fetch_article_url($value);}" title="$value[title]" target="_blank"$value['highlight']><!--{if $value['shorttitle']}-->$value['shorttitle']<!--{else}-->$value['title']<!--{/if}--></a>
+					</h3>
+
+					<div class="pt-madm__tags">
+						<!--{if $value[status] == 1}--><span class="pt-madm__flag pt-madm__flag--wait">{lang moderate_need}</span><!--{/if}-->
+						<!--{if $value[status] == 2}--><span class="pt-madm__flag pt-madm__flag--skip">{lang ignored}</span><!--{/if}-->
+						<!--{if $category[$value[catid]][catname]}--><span class="pt-madm__cat">$category[$value[catid]][catname]</span><!--{/if}-->
+						<!--{if $value[taghtml]}--><span class="pt-madm__extra">$value[taghtml]</span><!--{/if}-->
+					</div>
+
+					<p class="pt-madm__meta">
+						<span>$value[username]</span>
+						<span>$value[dateline]</span>
+					</p>
+
+					<div class="pt-madm__ops">
+						<!--{if $value['allowmanage'] || ($value['allowpublish'] && $value['uid'] == $_G['uid'])}-->
+						<a class="pt-madm__op" href="portal.php?mod=portalcp&ac=article&op=edit&aid=$value[aid]">{lang edit}</a>
+						<!--{/if}-->
+						<!--{if $value['allowmanage']}-->
+							<!--{if $value[status]>0}-->
+						<a class="pt-madm__op" href="portal.php?mod=portalcp&ac=article&op=verify&aid=$value[aid]" onclick="showWindow('articleverify', this.href, 'get', 0);return false;" id="article_verify_$value[aid]">{lang moderate}</a>
+							<!--{else}-->
+						<a class="pt-madm__op pt-madm__op--danger" href="portal.php?mod=portalcp&ac=article&op=delete&aid=$value[aid]" onclick="showWindow('articledelete', this.href, 'get', 0);return false;" id="article_delete_$value[aid]">{lang delete}</a>
+							<!--{/if}-->
+						<!--{/if}-->
+						<!--{if $_G['group']['allowdiy'] || $admincp4 || $admincp5 || $admincp6}-->
+						<a class="pt-madm__op" href="portal.php?mod=portalcp&ac=portalblock&op=recommend&idtype=aid&id=$value[aid]" onclick="showWindow('recommend', this.href, 'get', 0);return false;">{lang blockdata_recommend}</a>
+						<!--{/if}-->
+					</div>
+				</div>
+			</li>
+			<!--{/loop}-->
+		</ul>
+		<!--{else}-->
+		<div class="pt-mcms__card">
+			<div class="pt-cms__empty">当前筛选条件下还没有文章</div>
+		</div>
+		<!--{/if}-->
+
+		<!--{if $showflag}-->
+		<div class="pt-madm__batch">
+			<div class="pt-madm__batch-h">
+				<label class="pt-check" for="chkall"><input type="checkbox" name="chkall" id="chkall" class="pc" onclick="checkall(this.form, 'aids')" />{lang select_all}</label>
+				<span class="pt-madm__count">已选 <b id="pt_aid_num">0</b> 篇</span>
+			</div>
+
+			<div class="pt-madm__batch-opts">
+				<label for="op_trash"><input type="radio" id="op_trash" class="pr" value="trash" name="optype">{lang article_delete_recyclebin}</label>
+				<label for="op_delete"><input type="radio" id="op_delete" class="pr" value="delete" name="optype">{lang article_delete_direct}</label>
+				<label for="op_move"><input type="radio" id="op_move" class="pr" value="move" name="optype">{lang article_category_move}</label>
+			</div>
+
+			<div class="pt-madm__batch-move">$categoryselect</div>
+
+			<button type="submit" value="true" class="pt-btn pt-btn--block">执行批量操作</button>
+		</div>
+		<!--{/if}-->
+	</form>
+
+	<!--{if $multi}--><div class="pgs cl" style="padding:14px 0">$multi</div><!--{/if}-->
+</div>
+
+<script type="text/javascript">
+function ptAidCount() {
+	var box = document.getElementById('articlelist'), num = document.getElementById('pt_aid_num');
+	if(!box || !num) return;
+	var items = box.getElementsByTagName('input'), n = 0;
+	for(var i = 0; i < items.length; i++) {
+		if(items[i].name == 'aids[]' && items[i].checked) n++;
+	}
+	num.innerHTML = n;
+}
+(function() {
+	var box = document.getElementById('articlelist');
+	if(!box) return;
+	box.addEventListener('change', function(e) {
+		var t = e.target || e.srcElement;
+		if(t && (t.name == 'aids[]' || t.id == 'chkall')) ptAidCount();
+	});
+	ptAidCount();
+})();
+function checkPushSubmit(form) {
+	var arr = [];
+	var checkbox = form.getElementsByTagName('input');
+	for(var i = 0; i < checkbox.length; i++) {
+		if (checkbox[i].name == 'aids[]' && checkbox[i].checked) arr.push(checkbox[i].value);
+	}
+	if (arr.length == 0) {
+		alert('{lang article_not_choose}');
+		return false;
+	}
+	if (!$('op_trash').checked && !$('op_delete').checked && !$('op_move').checked) {
+		alert('{lang action_invalid}');
+		return false;
+	}
+	return true;
+}
+</script>
+
+<!--{template common/footer}-->

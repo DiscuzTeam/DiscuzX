@@ -1,0 +1,173 @@
+<!--{template common/header}-->
+<!--[name]{lang portalcategory_listtworanktplname}[/name]-->
+<!--{eval $data = array();}-->
+<!--{eval $wheresql = category_get_wheresql($cat);}-->
+<!--{eval $data = category_get_list_more($cat, $wheresql);}-->
+<!--{eval $catid = $cat['catid'];}-->
+<style id="diy_style" type="text/css"></style>
+
+<div class="pt-channel">
+	<div class="pt-channel__top">
+		<nav class="pt-crumb">
+			<a href="./">{lang homepage}</a><em>/</em>
+			<a href="portal.php">{lang portal}</a>
+			<!--{loop $cat[ups] $value}--><em>/</em><a href="{echo getportalcategoryurl($value[catid])}">$value[catname]</a><!--{/loop}-->
+			<em>/</em><span>$cat[catname]</span>
+		</nav>
+
+		<!--[diy=diy1]--><div id="diy1" class="area"></div><!--[/diy]-->
+
+		<header class="pt-channel__head">
+			<div class="pt-channel__intro">
+				<h1 class="pt-channel__title">$cat[catname]</h1>
+				<div class="pt-channel__meta">
+					<!--{if $cat['subs']}--><span><!--{eval echo count((array)$cat['subs']);}--> 个子频道</span><span class="pipe">/</span><!--{/if}-->
+					<span>{lang article_last}</span>
+				</div>
+			</div>
+			<div class="pt-channel__actions">
+				<!--{if ($_G['group']['allowpostarticle'] || $_G['group']['allowmanagearticle'] || $categoryperm[$catid]['allowmanage'] || $categoryperm[$catid]['allowpublish']) && empty($cat['disallowpublish'])}-->
+				<a class="pt-btn" href="portal.php?mod=portalcp&ac=article&catid=$cat[catid]">{lang article_publish}</a>
+				<!--{/if}-->
+				<!--{if $_G[setting][rssstatus] && !$_GET['archiveid']}-->
+				<a class="pt-btn pt-btn--ghost" href="portal.php?mod=rss&catid=$cat[catid]" target="_blank" rel="nofollow">RSS</a>
+				<!--{/if}-->
+			</div>
+		</header>
+
+		<!--{if $cat['subs']}-->
+		<nav class="pt-channels pt-channels--sub">
+			<!--{loop $cat['subs'] $value}-->
+			<a href="{$portalcategory[$value['catid']]['caturl']}">$value[catname]</a>
+			<!--{/loop}-->
+		</nav>
+		<!--{/if}-->
+	</div>
+
+	<div class="pt-channel__layout{if !$ptc['listside']} pt-channel__layout--full{/if}">
+		<main class="pt-channel__main">
+			<!--[diy=listlooptop]--><div id="listlooptop" class="area"></div><!--[/diy]-->
+
+			<!--{if $cat[subs]}-->
+				<!--{loop $data $key $item}-->
+				<!--{eval $subcatid = intval(str_replace('subcate', '', $key));}-->
+				<!--{if $subcatid && !empty($portalcategory[$subcatid]) && $item}-->
+				<section class="pt-section">
+					<div class="pt-section__head">
+						<div>
+							<h2 class="pt-section__title"><a href="{$portalcategory[$subcatid]['caturl']}">{$portalcategory[$subcatid]['catname']}</a></h2>
+						</div>
+						<a class="pt-section__more" href="{$portalcategory[$subcatid]['caturl']}">{lang more}<span aria-hidden="true">›</span></a>
+					</div>
+					<div class="pt-sec-list">
+						<!--{loop $item $value}-->
+						<!--{eval $article_url = fetch_article_url($value);}-->
+						<article class="pt-sec-item">
+							<a href="$article_url" target="_blank">$value[title]</a>
+							<em><!--{eval echo dgmdate($value['timestamp'], 'm-d');}--></em>
+						</article>
+						<!--{/loop}-->
+					</div>
+				</section>
+				<!--{/if}-->
+				<!--{/loop}-->
+			<!--{else}-->
+				<!--{if $data['portalnewarticle']}-->
+				<section class="pt-section">
+					<div class="pt-section__head">
+						<div><h2 class="pt-section__title">{lang article_last}</h2></div>
+					</div>
+					<div class="pt-sec-list">
+						<!--{loop $data['portalnewarticle'] $value}-->
+						<!--{eval $article_url = fetch_article_url($value);}-->
+						<article class="pt-sec-item">
+							<a href="$article_url" target="_blank">$value[title]</a>
+							<em><!--{eval echo dgmdate($value['timestamp'], 'm-d');}--></em>
+						</article>
+						<!--{/loop}-->
+					</div>
+				</section>
+				<!--{else}-->
+				<div class="pt-empty">
+					<h3>该频道还没有文章</h3>
+					<p>发布内容后，这里会按子频道聚合展示最新文章。</p>
+				</div>
+				<!--{/if}-->
+			<!--{/if}-->
+
+			<!--[diy=listloopbottom]--><div id="listloopbottom" class="area"></div><!--[/diy]-->
+		</main>
+
+		<!--{if $ptc['listside']}-->
+		<aside class="pt-channel__side">
+			<div class="drag">
+				<!--[diy=diyrighttop]--><div id="diyrighttop" class="area"></div><!--[/diy]-->
+			</div>
+
+			<!--{if $cat['others']}-->
+			<div class="pt-side__box">
+				<h2 class="pt-side__title">{lang category_related}</h2>
+				<ul class="pt-side__links">
+					<!--{loop $cat['others'] $value}-->
+					<!--{if empty($value['closed'])}--><li><a href="{echo getportalcategoryurl($value[catid])}">$value[catname]</a></li><!--{/if}-->
+					<!--{/loop}-->
+				</ul>
+			</div>
+			<!--{/if}-->
+
+			<!--{if $cat['subs']}-->
+			<div class="pt-side__box">
+				<h2 class="pt-side__title">{lang sub_category}</h2>
+				<ul class="pt-side__links">
+					<!--{loop $cat['subs'] $value}-->
+					<li><a href="{$portalcategory[$value['catid']]['caturl']}">$value[catname]</a></li>
+					<!--{/loop}-->
+				</ul>
+			</div>
+			<!--{/if}-->
+
+			<div class="drag">
+				<!--[diy=newarticletop]--><div id="newarticletop" class="area"></div><!--[/diy]-->
+			</div>
+
+			<!--{if $data['portalnewarticle']}-->
+			<div class="pt-side__box">
+				<h2 class="pt-side__title">{lang article_last}</h2>
+				<ol class="pt-side__ranks">
+					<!--{loop $data['portalnewarticle'] $value}-->
+					<!--{eval $article_url = fetch_article_url($value);}-->
+					<li><a href="$article_url">$value[title]</a></li>
+					<!--{/loop}-->
+				</ol>
+			</div>
+			<!--{/if}-->
+
+			<div class="drag">
+				<!--[diy=hotarticletop]--><div id="hotarticletop" class="area"></div><!--[/diy]-->
+			</div>
+
+			<!--{if $data['portalhotarticle']}-->
+			<div class="pt-side__box">
+				<h2 class="pt-side__title">{lang article_hot}</h2>
+				<ol class="pt-side__ranks">
+					<!--{loop $data['portalhotarticle'] $value}-->
+					<!--{eval $article_url = fetch_article_url($value);}-->
+					<li><a href="$article_url">$value[title]</a></li>
+					<!--{/loop}-->
+				</ol>
+			</div>
+			<!--{/if}-->
+
+			<div class="drag">
+				<!--[diy=diy2]--><div id="diy2" class="area"></div><!--[/diy]-->
+			</div>
+		</aside>
+		<!--{/if}-->
+	</div>
+
+	<div class="pt-channel__bottom mtn">
+		<!--[diy=diy3]--><div id="diy3" class="area"></div><!--[/diy]-->
+	</div>
+</div>
+
+<!--{template common/footer}-->

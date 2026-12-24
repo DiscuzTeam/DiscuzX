@@ -30,4 +30,11 @@ class table_common_member_profile_history extends discuz_table {
 	public function fetch_all_by_uid($uid) {
 		return DB::fetch_all('SELECT * FROM %t WHERE uid=%d ORDER BY dateline', [$this->_table, $uid], $this->_pk);
 	}
+
+	public function insert($data, $return_insert_id = false, $replace = false, $silent = false) {
+		if(is_array($data) && !array_key_exists('fields', $data)) {
+			$data['fields'] = '{}';
+		}
+		return parent::insert($data, $return_insert_id, $replace, $silent);
+	}
 }

@@ -35,7 +35,7 @@ function import_smilies() {
 	return $renamed;
 }
 
-function import_styles($ignoreversion = 1, $dir = '', $restoreid = 0, $updatecache = 1, $validate = 1, $returnonly = 0, $setdefault = 0) {
+function import_styles($ignoreversion = 1, $dir = '', $restoreid = 0, $updatecache = 1, $validate = 1, $returnonly = 0, $setdefault = 0, $skinonly = 0) {
 	global $_G, $importtxt, $stylearray;
 	if(empty($dir)) {
 		$stylearrays = [getimportdata('Discuz! Style')];
@@ -177,7 +177,7 @@ function import_styles($ignoreversion = 1, $dir = '', $restoreid = 0, $updatecac
 				$stylearray['var'][$var['variable']] = $var;
 			}
 
-			if(!empty($stylearray['forumportal'])) {
+			if(!$skinonly && !empty($stylearray['forumportal'])) {
 				$forumportal = &$_G['setting']['forumportal'];
 				$froms = [];
 				foreach($forumportal['navList'] as $row) {
@@ -193,7 +193,7 @@ function import_styles($ignoreversion = 1, $dir = '', $restoreid = 0, $updatecac
 				table_common_setting::t()->update_batch(['forumportal' => $forumportal]);
 			}
 
-			if(!empty($stylearray['defaultindex'])) {
+			if(!$skinonly && !empty($stylearray['defaultindex'])) {
 				$exists = 0;
 				foreach(table_common_nav::t()->fetch_all_by_navtype(0) as $nav) {
 					if($nav['url'] == $stylearray['defaultindex']) {
@@ -239,11 +239,11 @@ function import_styles($ignoreversion = 1, $dir = '', $restoreid = 0, $updatecac
 				}
 			}
 
-			if($setdefault) {
+			if($setdefault && !$skinonly) {
 				$stylearray['setting']['styleid'] = $styleidnew;
 			}
 
-			if($dir && !empty($stylearray['setting'])) {
+			if($dir && !$skinonly && !empty($stylearray['setting'])) {
 				table_common_setting::t()->update_batch($stylearray['setting']);
 			}
 

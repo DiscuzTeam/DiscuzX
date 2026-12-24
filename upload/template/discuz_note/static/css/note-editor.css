@@ -1,0 +1,439 @@
+/* ==========================================================================
+   编辑器外观（注入 home.php?mod=editor 外层文档）
+   目标：把 Discuz 默认的蓝色系工具条改造成与日志皮肤一致的纸感工具栏
+   ========================================================================== */
+
+html, body {
+	background: transparent;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	color: #463f36;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft Yahei", sans-serif;
+}
+
+/* 工具条 ------------------------------------------------------------------ */
+.edTb {
+	background: #faf7f1 !important;
+	border-bottom: 1px solid #e5ded1 !important;
+}
+
+.toobar {
+	height: 30px !important;
+}
+
+.tble {
+	left: 4px !important;
+	top: 3px !important;
+}
+
+.tbri {
+	top: 4px !important;
+}
+
+.icons a {
+	float: left;
+	min-width: 26px;
+	height: 24px;
+	margin-right: 1px;
+	padding: 0 5px;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	background-image: none !important;
+	background-color: transparent !important;
+	color: #5f584f;
+	font-size: 0;
+	line-height: 22px;
+	text-align: center;
+	text-decoration: none;
+	transition: background-color .14s ease, color .14s ease, border-color .14s ease;
+}
+
+.icons a:hover {
+	border-color: #e5ded1;
+	background-color: #fffdf9 !important;
+	color: #b4552d;
+}
+
+.icons a::before {
+	display: inline-block;
+	font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft Yahei", sans-serif;
+	font-size: 12.5px;
+	font-style: normal;
+	font-weight: 500;
+	line-height: 22px;
+	letter-spacing: 0;
+	vertical-align: top;
+}
+
+/* 悬浮气泡提示（用 title 兜底，这里只做视觉） */
+
+/* 剪贴板三项在浏览器中已被禁用，隐藏以免误导 */
+.icons a.icoCut,
+.icons a.icoCpy,
+.icons a.icoPse {
+	display: none;
+}
+
+.tble > div.sepline:first-of-type {
+	display: none;
+}
+
+.sepline {
+	width: 1px !important;
+	height: 14px !important;
+	margin: 5px 6px 0 !important;
+	background: #e5ded1 !important;
+	background-image: none !important;
+	float: left;
+}
+
+/* 字形映射 ---------------------------------------------------------------- */
+a.icoFfm::before { content: "字"; }
+a.icoFsz::before { content: "号"; }
+a.icoWgt::before { content: "B"; font-family: Georgia, serif; font-size: 14px; font-weight: 700; }
+a.icoIta::before { content: "I"; font-family: Georgia, serif; font-size: 14px; font-style: italic; }
+a.icoUln::before { content: "U"; font-family: Georgia, serif; font-size: 14px; text-decoration: underline; }
+a.icoFcl::before { content: "A"; font-family: Georgia, serif; font-size: 14px; }
+a.icoAgL::before { content: "左"; }
+a.icoAgC::before { content: "中"; }
+a.icoAgR::before { content: "右"; }
+a.icoLst::before { content: "≡"; font-size: 15px; }
+a.icoOdt::before { content: "⇥"; font-size: 14px; }
+a.icoUrl::before { content: "链"; }
+a.icoMoveUrl::before { content: "去链"; font-size: 11px; }
+a.icoImg::before { content: "图"; }
+a.icoAttach::before { content: "附件"; font-size: 11px; }
+a.icoSwf::before { content: "影"; }
+a.icoFace::before { content: "☺"; font-size: 15px; }
+a.icoDoodle::before { content: "✎"; font-size: 14px; }
+a.icoPage::before { content: "分页"; font-size: 11px; }
+a.icoDown::before { content: "下载"; font-size: 11px; }
+a.icoRenew::before { content: "↺"; font-size: 15px; }
+
+/* 颜色按钮下缘加一条色带 */
+a.icoFcl {
+	position: relative;
+}
+
+a.icoFcl::after {
+	content: "";
+	position: absolute;
+	left: 7px;
+	right: 7px;
+	bottom: 3px;
+	height: 2px;
+	border-radius: 1px;
+	background: #b4552d;
+}
+
+/* 右侧：源码/可视切换与全屏 ---------------------------------------------- */
+.icons a.icoSwitchMdi::before { content: "源码"; font-size: 11px; }
+.icons a.icoSwitchTxt::before { content: "可视"; font-size: 11px; }
+
+.icons a.icoSwitchMdi,
+.icons a.icoSwitchTxt {
+	min-width: 34px;
+}
+
+.icons a.icoFullTxt {
+	min-width: 40px;
+	height: 24px;
+	padding: 0 10px;
+	border: 1px solid #e5ded1;
+	border-radius: 999px;
+	background-color: #fffdf9 !important;
+	color: #463f36;
+	font-size: 11.5px;
+	line-height: 22px;
+	letter-spacing: .02em;
+}
+
+.icons a.icoFullTxt:hover {
+	border-color: #b4552d;
+	color: #b4552d;
+}
+
+/* 允许 HTML 开关 */
+#switchMode {
+	float: left;
+	width: 13px;
+	height: 13px;
+	margin: 6px 0 0 6px !important;
+	accent-color: #b4552d;
+	cursor: pointer;
+}
+
+/* 弹出菜单 ---------------------------------------------------------------- */
+.eMenu {
+	padding: 6px !important;
+	border: 1px solid #e5ded1 !important;
+	border-radius: 6px !important;
+	background: #fffdf9 !important;
+	box-shadow: 0 18px 40px -24px rgba(30, 26, 22, .45) !important;
+}
+
+div a.n,
+a.n1 {
+	display: block;
+	height: auto;
+	padding: 5px 8px !important;
+	border-radius: 3px;
+	color: #463f36 !important;
+	font-size: 12.5px;
+	line-height: 1.5;
+	text-decoration: none;
+}
+
+div a.n:hover,
+a.n1:hover {
+	background: #f6ece3 !important;
+	color: #8c3f1f !important;
+}
+
+/* 字体/字号菜单改为两列 */
+#fontface {
+	width: 220px !important;
+	height: auto !important;
+}
+
+#fontface a.n {
+	float: left;
+	width: 100px;
+}
+
+#fontsize {
+	width: 200px !important;
+	height: auto !important;
+}
+
+#fontsize a.n {
+	float: left;
+	width: 90px;
+}
+
+/* 颜色菜单：两列色卡 */
+#dvForeColor {
+	width: 216px !important;
+}
+
+#dvForeColor a.n.cs {
+	float: left;
+	width: 96px;
+	padding-left: 22px !important;
+	position: relative;
+}
+
+#dvForeColor a.n.cs .cb {
+	position: absolute;
+	left: 7px;
+	top: 8px;
+	width: 8px;
+	height: 8px;
+	border-radius: 2px;
+}
+
+#dvForeColor a.n.cs span {
+	position: static;
+	color: inherit;
+	font-size: 12px;
+}
+
+/* 列表 / 缩进菜单 */
+#divList,
+#divInOut {
+	width: 116px !important;
+	height: auto !important;
+}
+
+/* 链接 / 图片 / 视频 输入面板 */
+#createUrl,
+#createImg,
+#createSwf,
+#createPage {
+	width: 320px !important;
+	padding: 12px !important;
+	color: #463f36;
+	font-size: 12.5px;
+}
+
+.t_input {
+	height: 28px;
+	padding: 3px 8px !important;
+	border: 1px solid #e5ded1 !important;
+	border-radius: 4px;
+	background: #fffdf9;
+	color: #1e1a16;
+	font-size: 12.5px;
+	outline: none;
+}
+
+.t_input:focus {
+	border-color: #b4552d !important;
+}
+
+.submit {
+	height: 28px;
+	padding: 0 12px;
+	border: 0;
+	border-radius: 4px;
+	background: #b4552d !important;
+	color: #fff;
+	font-size: 12.5px;
+	letter-spacing: 0;
+	cursor: pointer;
+}
+
+.submit:hover {
+	background: #8c3f1f !important;
+}
+
+select {
+	height: 28px;
+	padding: 0 6px;
+	border: 1px solid #e5ded1;
+	border-radius: 4px;
+	background: #fffdf9;
+	color: #1e1a16;
+	font-size: 12.5px;
+	outline: none;
+}
+
+/* 表情面板 */
+#editFaceBox {
+	padding: 8px !important;
+}
+
+#editFaceBox li {
+	width: 26px !important;
+	height: 26px !important;
+}
+
+/* 编辑区 ------------------------------------------------------------------ */
+#divEditor {
+	background: #fffdf9 !important;
+	padding-left: 0 !important;
+}
+
+#dvtext,
+#sourceEditor {
+	padding: 20px 26px !important;
+	border: 0;
+	color: #322c25;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 14px !important;
+	line-height: 1.9 !important;
+	outline: none;
+}
+
+/* ==========================================================================
+   布局修正：工具条改为弹性布局，按钮放不下时自动换行
+   高度由 note.js 量测后同步给正文容器（原来的 31px 是写死的）
+   ========================================================================== */
+.edTb td {
+	height: auto !important;
+	padding: 5px 4px !important;
+}
+
+.toobar {
+	position: relative !important;
+	display: flex;
+	align-items: flex-start;
+	flex-wrap: nowrap;
+	height: auto !important;
+	overflow: visible !important;
+}
+
+.tble {
+	position: static !important;
+	top: auto !important;
+	left: auto !important;
+	display: flex;
+	flex: 1 1 auto;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px;
+	min-width: 0;
+	height: auto !important;
+}
+
+.tbri {
+	position: static !important;
+	top: auto !important;
+	right: auto !important;
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 4px;
+	min-width: 0 !important;
+	margin-left: 8px;
+	height: auto !important;
+}
+
+.icons a {
+	float: none !important;
+	flex: 0 0 auto;
+	margin-right: 0 !important;
+	height: 24px !important;
+	line-height: 22px !important;
+	white-space: nowrap;
+}
+
+.icons a::before {
+	line-height: 22px;
+}
+
+.sepline {
+	flex: 0 0 1px !important;
+	width: 1px !important;
+	height: 14px !important;
+	margin: 0 5px !important;
+	align-self: center;
+	background: #e5ded1 !important;
+}
+
+#switchMode {
+	float: none !important;
+	margin: 0 0 0 6px !important;
+}
+
+/* 去掉多行时右侧按钮组的吸附，避免压住换行后的按钮 */
+.tbri a {
+	white-space: nowrap;
+}
+
+/* ==========================================================================
+   结构修正：工具条容器脱离绝对定位，回到文档流
+   这样工具条换行变高时，下面的 HtmlEditor 会自然下移，无需 JS 量测
+   ========================================================================== */
+body > div:first-of-type {
+	display: flex !important;
+	flex-direction: column !important;
+	height: 100% !important;
+}
+
+body > div:first-of-type > div:first-of-type {
+	position: relative !important;
+	top: auto !important;
+	left: auto !important;
+	width: 100% !important;
+	height: auto !important;
+	flex: 0 0 auto;
+}
+
+body > div:first-of-type > div:nth-of-type(2) {
+	position: relative !important;
+	height: auto !important;
+	flex: 1 1 0%;
+	min-height: 0;
+	padding-top: 0 !important;
+	overflow: hidden;
+}
+
+/* 弹出层紧贴工具条底部（原来的 35px 是按单行工具条写死的） */
+.eMenu {
+	top: 100% !important;
+	margin-top: 2px !important;
+}

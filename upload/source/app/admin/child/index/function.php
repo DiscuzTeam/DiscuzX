@@ -510,7 +510,7 @@ function show_sysinfo() {
 	require_once DISCUZ_ROOT.'./source/mitframe_version.php';
 	showboxrow('', $dc, [
 		cplang('home_mitframe_version'),
-		'<i class="mitframe_gray"></i> '.MITFRAME_VERSION_NAME.' '.MITFRAME_VERSION,
+		'<i class="mitframe_gray"></i> '.MITFRAME_VERSION_NAME.' Core '.MITFRAME_VERSION,
 	]);
 	showboxrow('', $dc, [
 		cplang('home_sys_lang'),

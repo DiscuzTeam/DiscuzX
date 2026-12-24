@@ -25,6 +25,15 @@
 					<div class="moodfm_text task_viewnr">
 						<textarea name="message" id="{$_GET['key']}_form_{$doid}_{$docid}_t" rows="3" class="pts" placeholder="{lang spacecp_doing_message1} 200 {lang spacecp_doing_message2}"></textarea>
 					</div>
+					<!--{if $debate_allowed}-->
+					<div class="doing_debate_pick">
+						<span class="doing_debate_pick_label">{lang doing_debate_side_tip}</span>
+						<label class="doing_debate_pick_item"><input type="radio" name="side" value="pro" /> <span>{$debate_info['pro']['title']}</span></label>
+						<label class="doing_debate_pick_item"><input type="radio" name="side" value="con" /> <span>{$debate_info['con']['title']}</span></label>
+					</div>
+					<!--{elseif $debate_side}-->
+					<input type="hidden" name="side" value="{$debate_side}" />
+					<!--{/if}-->
 					<dd><button type="submit" name="do_button" id="{$_GET['key']}_replybtn_{$doid}_{$docid}" value="true" class="button z">{lang reply}</button><a href="javascript:;" onclick="popup.close();" class="button y">{lang cancel}</a></dd>
 				</form>
 				<span id="return_$_GET['handlekey']"></span>

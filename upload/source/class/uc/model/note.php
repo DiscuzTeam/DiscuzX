@@ -86,7 +86,7 @@ class notemodel {
 		$postdata = addslashes($postdata);
 		$this->db->query('INSERT INTO '.UC_DBTABLEPRE."notelist SET getdata='$getdata', operation='$operation', pri='$pri', postdata='$postdata'$extra");
 		$insert_id = $this->db->insert_id();
-		$insert_id && $this->db->query('REPLACE INTO '.UC_DBTABLEPRE."vars (name, value) VALUES ('noteexists', '1')$varextra");
+		$insert_id && $this->db->query('REPLACE INTO '.UC_DBTABLEPRE."vars (name, `value`) VALUES ('noteexists', '1')$varextra");
 		return $insert_id;
 	}
 
@@ -102,7 +102,7 @@ class notemodel {
 
 		$note = $this->_get_note();
 		if(empty($note)) {
-			$this->db->query('REPLACE INTO '.UC_DBTABLEPRE."vars SET name='noteexists".UC_APPID."', value='0'");
+			$this->db->query('REPLACE INTO '.UC_DBTABLEPRE."vars SET name='noteexists".UC_APPID."', `value`='0'");
 			return NULL;
 		}
 

@@ -1,0 +1,654 @@
+/* ==========================================================================
+   移动端：个人资料 / 设置 / 提醒 / 弹窗
+   ========================================================================== */
+
+/* 个人主页 -------------------------------------------------------------- */
+.lc-mprof {
+	padding: 12px 12px 32px;
+}
+
+.lc-mprof-hero {
+	position: relative;
+	overflow: hidden;
+	padding: 22px 18px 18px;
+	border: 1px solid var(--lc-line);
+	border-radius: 20px;
+	background:
+		radial-gradient(circle at 100% 0, var(--lc-accent-soft), transparent 55%),
+		var(--lc-surface);
+	box-shadow: var(--lc-shadow-sm);
+}
+
+.lc-mprof-avatar {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.lc-mprof-avatar img {
+	display: block;
+	width: 68px;
+	height: 68px;
+	border-radius: 50%;
+	object-fit: cover;
+	background: var(--lc-bg-deep);
+}
+
+.lc-mprof-id {
+	min-width: 0;
+}
+
+.lc-mprof-name {
+	margin: 0;
+	color: var(--lc-ink);
+	font-family: var(--lc-font-display);
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.lc-mprof-sub {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin-top: 6px;
+	color: var(--lc-muted);
+	font-size: 11px;
+}
+
+.lc-mprof-sub .lc-dot {
+	width: 3px;
+	height: 3px;
+	border-radius: 50%;
+	background: var(--lc-line-strong);
+}
+
+.lc-mprof-stats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+	margin-top: 16px;
+	padding-top: 14px;
+	border-top: 1px solid var(--lc-line-soft);
+}
+
+.lc-mprof-stat {
+	text-align: center;
+}
+
+.lc-mprof-stat strong {
+	display: block;
+	color: var(--lc-ink);
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.lc-mprof-stat span {
+	display: block;
+	margin-top: 3px;
+	color: var(--lc-muted);
+	font-size: 10.5px;
+}
+
+.lc-mprof-actions {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 2px;
+	margin-top: 8px;
+	padding: 8px 4px;
+	border: 1px solid var(--lc-line);
+	border-radius: 18px;
+	background: var(--lc-surface);
+	box-shadow: var(--lc-shadow-sm);
+}
+
+.lc-mprof-action {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 2px;
+	border-radius: 12px;
+	color: var(--lc-ink-2);
+	font-size: 11px;
+	text-decoration: none;
+}
+
+.lc-mprof-action:active {
+	background: var(--lc-accent-soft);
+	color: var(--lc-accent);
+}
+
+.lc-mprof-action i {
+	color: var(--lc-accent);
+	font-size: 19px;
+}
+
+.lc-mprof-action em {
+	position: absolute;
+	transform: translate(16px, -8px);
+	padding: 0 4px;
+	border-radius: 999px;
+	background: #c2553f;
+	color: #fff;
+	font-size: 9px;
+	font-style: normal;
+	line-height: 14px;
+}
+
+.lc-mcard {
+	margin-top: 10px;
+	padding: 16px;
+	border: 1px solid var(--lc-line);
+	border-radius: 18px;
+	background: var(--lc-surface);
+	box-shadow: var(--lc-shadow-sm);
+}
+
+.lc-mcard-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 8px;
+}
+
+.lc-mcard-head strong {
+	color: var(--lc-ink);
+	font-size: 13.5px;
+	font-weight: 600;
+}
+
+.lc-mcard-head a {
+	color: var(--lc-accent);
+	font-size: 11px;
+	text-decoration: none;
+}
+
+.lc-mrows {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+}
+
+.lc-mrow {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 14px;
+	padding: 10px 0;
+	border-bottom: 1px dashed var(--lc-line-soft);
+	font-size: 12.5px;
+	line-height: 1.7;
+}
+
+.lc-mrow:last-child {
+	border-bottom: 0;
+}
+
+.lc-mrow span {
+	flex: 0 0 auto;
+	color: var(--lc-muted);
+}
+
+.lc-mrow strong,
+.lc-mrow em {
+	max-width: 64%;
+	color: var(--lc-ink-2);
+	font-style: normal;
+	font-weight: 400;
+	text-align: right;
+	word-break: break-word;
+}
+
+.lc-mrow a {
+	color: var(--lc-accent);
+	text-decoration: none;
+}
+
+.lc-mprof-btns {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.lc-mprof-btns a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 40px;
+	border: 1px solid var(--lc-line);
+	border-radius: 12px;
+	background: var(--lc-surface);
+	color: var(--lc-ink-2);
+	font-size: 12.5px;
+	text-decoration: none;
+}
+
+.lc-mprof-btns a.is-primary {
+	border-color: var(--lc-accent);
+	background: var(--lc-accent);
+	color: #fff;
+}
+
+/* 设置页 ---------------------------------------------------------------- */
+.lc-msetnav {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: 100%;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 12px 12px 6px;
+	overflow-x: auto;
+	overflow-y: hidden;
+	background: transparent;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+}
+
+.lc-msetnav::-webkit-scrollbar {
+	display: none;
+}
+
+/* 移动端基础样式里的 a:link 会改写文字颜色，这里提权并锁定尺寸 */
+.lc-msetnav a.lc-msetnav-item,
+.lc-msetnav .lc-msetnav-item {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	height: 32px;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0 14px;
+	border: 1px solid var(--lc-line);
+	border-radius: 999px;
+	background: var(--lc-surface);
+	color: var(--lc-muted) !important;
+	font-size: 12px;
+	line-height: 1;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.lc-msetnav a.lc-msetnav-item.is-active,
+.lc-msetnav .lc-msetnav-item.is-active {
+	border-color: var(--lc-accent);
+	background: var(--lc-accent);
+	color: #fff !important;
+}
+
+.lc-msetnav .lc-msetnav-item em {
+	color: inherit;
+	font-size: 11px;
+	font-style: normal;
+	opacity: .8;
+}
+
+.lc-mset {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 6px 12px 32px;
+}
+
+.lc-mset .bodybox,
+.lc-mset .bodybox.p10 {
+	padding: 0 !important;
+	border: 0;
+	background: none;
+}
+
+.lc-mset .m15 {
+	margin: 0;
+}
+
+.lc-mset .dzcell-group,
+.lc-mset .dzcell-group-inset {
+	margin: 10px 0;
+	border: 1px solid var(--lc-line);
+	border-radius: 16px;
+	background: var(--lc-surface);
+	overflow: hidden;
+}
+
+.lc-mset .dzcell-item,
+.lc-mset .dzcell {
+	background: var(--lc-surface);
+}
+
+.lc-mset .dzcell-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 13px 14px;
+	border-bottom: 1px solid var(--lc-line-soft);
+}
+
+.lc-mset .dzcell-item:last-child {
+	border-bottom: 0;
+}
+
+.lc-mset .bm,
+.lc-mset .bm_c {
+	border: 0;
+	background: none;
+}
+
+.lc-mset .bm_c {
+	padding: 0;
+}
+
+.lc-mset table.tfm {
+	display: block;
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.lc-mset table.tfm th,
+.lc-mset table.tfm td {
+	display: block;
+	width: auto;
+	padding: 10px 0;
+	border: 0;
+	border-bottom: 1px dashed var(--lc-line-soft);
+	background: none;
+	color: var(--lc-ink-2);
+	font-size: 12.5px;
+	line-height: 1.7;
+	text-align: left;
+}
+
+.lc-mset table.tfm th {
+	color: var(--lc-muted);
+	font-weight: 400;
+}
+
+.lc-mset table.tfm tr:last-child th,
+.lc-mset table.tfm tr:last-child td {
+	border-bottom: 0;
+}
+
+/* 输入控件：默认的 .profile-form .form-field .px 是三段选择器，
+   仅用 .lc-mset .px 压不住，需要同级或更高 */
+.lc-mset .px,
+.lc-mset .form-field .px,
+.lc-mset .profile-form .form-field .px,
+.lc-mset .profile-form .form-field select,
+.lc-mset textarea,
+.lc-mset select {
+	display: block;
+	width: 100%;
+	max-width: none;
+	box-sizing: border-box;
+	height: 40px;
+	padding: 0 12px;
+	border: 1px solid var(--lc-line);
+	border-radius: 10px;
+	background: var(--lc-surface-2);
+	color: var(--lc-ink);
+	font-family: inherit;
+	font-size: 15px;
+	line-height: 40px;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.lc-mset .px:focus,
+.lc-mset textarea:focus,
+.lc-mset select:focus {
+	border-color: var(--lc-accent);
+	background-color: #fff;
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(46, 107, 86, .09);
+}
+
+.lc-mset textarea {
+	height: auto;
+	min-height: 90px;
+	padding: 10px 12px;
+	line-height: 1.7;
+}
+
+.lc-mset select {
+	padding-right: 32px;
+	background-image:
+		linear-gradient(45deg, transparent 50%, var(--lc-muted) 50%),
+		linear-gradient(135deg, var(--lc-muted) 50%, transparent 50%);
+	background-position: calc(100% - 18px) 18px, calc(100% - 13px) 18px;
+	background-size: 5px 5px, 5px 5px;
+	background-repeat: no-repeat;
+}
+
+.lc-mset .button,
+.lc-mset .pn,
+.lc-mset .pnc,
+.lc-mset .profile-form .button,
+.lc-mset .profile-form .pn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 40px;
+	box-sizing: border-box;
+	padding: 0 20px;
+	border: 1px solid var(--lc-line);
+	border-radius: 999px;
+	background: var(--lc-surface);
+	color: var(--lc-ink);
+	font-size: 13.5px;
+	font-weight: 500;
+	line-height: 1;
+	text-decoration: none;
+}
+
+.lc-mset .button.z,
+.lc-mset .pnc,
+.lc-mset .profile-form .button.z {
+	border-color: var(--lc-accent);
+	background: var(--lc-accent);
+	color: #fff !important;
+}
+
+/* 个人资料/隐私等设置页的表单块 */
+.lc-mset .profile-form {
+	background: none;
+}
+
+.lc-mset .dhnavs_box {
+	margin: 0 -12px 10px;
+}
+
+.lc-mset .form-tip {
+	margin: 10px 0 0;
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: var(--lc-accent-soft);
+	color: var(--lc-accent-strong);
+	font-size: 12px;
+	line-height: 1.7;
+}
+
+.lc-mset .form-section,
+.lc-mset .profile-form .form-section {
+	margin: 10px 0 0;
+	padding: 4px 14px 14px;
+	border: 1px solid var(--lc-line);
+	border-radius: 16px;
+	background: var(--lc-surface);
+	box-shadow: var(--lc-shadow-sm);
+	overflow: hidden;
+}
+
+/* 默认是「label 90px + field 自适应」的行布局，这里改为上下排列；
+   必须同时清掉 label 的固定宽度、nowrap、overflow，否则文字会被截断 */
+.lc-mset .form-row,
+.lc-mset .profile-form .form-row {
+	display: block;
+	padding: 11px 0;
+	border-bottom: 1px dashed var(--lc-line-soft);
+}
+
+.lc-mset .form-row:last-child,
+.lc-mset .profile-form .form-row:last-child {
+	border-bottom: 0;
+}
+
+.lc-mset .form-label,
+.lc-mset .profile-form .form-label {
+	display: block;
+	flex: none;
+	width: auto;
+	max-width: none;
+	margin: 0 0 6px;
+	padding: 0;
+	overflow: visible;
+	color: var(--lc-muted);
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.6;
+	text-align: left;
+	text-overflow: clip;
+	white-space: normal;
+}
+
+.lc-mset .form-label .rq {
+	color: #b4402d;
+}
+
+.lc-mset .form-field,
+.lc-mset .profile-form .form-field {
+	display: block;
+	flex: none;
+	width: auto;
+	max-width: none;
+	min-width: 0;
+	color: var(--lc-ink-2);
+	font-size: 13px;
+	line-height: 1.7;
+}
+
+.lc-mset .form-submit,
+.lc-mset .profile-form .form-submit {
+	margin-top: 12px;
+	padding: 12px 0 0;
+	border-top: 1px solid var(--lc-line-soft);
+	text-align: right;
+}
+
+.lc-mset .form-submit .button,
+.lc-mset .form-submit .pn {
+	min-width: 108px;
+}
+
+/* 提醒 ------------------------------------------------------------------ */
+/* .lc-mnotice 是信息流里的提示条（定义在 extend_module.css），
+   提醒页根容器不能复用同名类，否则会被 flex + accent 背景打乱宽度 */
+.lc-mnotice-page {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 8px 12px 32px;
+}
+
+.lc-mnotice-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lc-mnotice-page .lc-mempty {
+	margin: 6px 0 0;
+}
+
+.lc-mnotice-item {
+	display: flex;
+	width: 100%;
+	box-sizing: border-box;
+	gap: 11px;
+	margin-top: 8px;
+	padding: 14px;
+	border: 1px solid var(--lc-line);
+	border-radius: 16px;
+	background: var(--lc-surface);
+	box-shadow: var(--lc-shadow-sm);
+}
+
+.lc-mnotice-avatar img {
+	display: block;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.lc-mnotice-main {
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+.lc-mnotice-body {
+	color: var(--lc-ink-2);
+	font-size: 13px;
+	line-height: 1.8;
+	word-break: break-word;
+}
+
+.lc-mnotice-body a {
+	color: var(--lc-accent-strong);
+}
+
+.lc-mnotice-hint {
+	margin: 5px 0 0;
+	color: var(--lc-muted);
+	font-size: 10.5px;
+}
+
+.lc-mnotice-meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-top: 6px;
+	color: var(--lc-muted);
+	font-size: 10.5px;
+}
+
+.lc-mnotice-meta a {
+	color: var(--lc-muted);
+	text-decoration: none;
+}
+
+.lc-mnotice-more {
+	display: block;
+	margin-top: 12px;
+	padding: 11px;
+	border: 1px solid var(--lc-line);
+	border-radius: 999px;
+	background: var(--lc-surface);
+	color: var(--lc-accent);
+	font-size: 12px;
+	text-align: center;
+	text-decoration: none;
+}
+
+/* 空状态统一使用 extend_module.css 里的 .lc-mempty 组件，此处不再重复定义 */
+
+/* 移动端弹窗（dialog / tip） -------------------------------------------- */
+.lc-touch .dialogbox,
+.lc-touch .tip {
+	border-radius: 18px;
+}
+
+.lc-touch .dialogbox .flb {
+	font-family: var(--lc-font-display);
+}
+
+.lc-touch .dialogbox .button,
+.lc-touch .tip .button {
+	border-radius: 999px;
+}

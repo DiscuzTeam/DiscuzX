@@ -1,0 +1,52 @@
+<!--{template common/header}-->
+<link id="style_css" rel="stylesheet" type="text/css" href="{STATICURL}topic/t1/style.css?{VERHASH}">
+<style id="diy_style" type="text/css"></style>
+
+<div class="pt-topic">
+	<div class="wp">
+		<nav class="pt-crumb">
+			<a href="./">{lang homepage}</a><em>/</em>
+			<a href="portal.php">{lang portal}</a><em>/</em>
+			<span>$topic[title]</span>
+		</nav>
+	</div>
+
+	<header class="pt-topic__hero{if $topic['pic']} pt-topic__hero--cover{/if}"{if $topic['pic']} style="background-image:url({$topic['pic']})"{/if}>
+		<div class="wp pt-topic__hero-in">
+			<span class="pt-kicker pt-kicker--light">专题</span>
+			<h1 class="pt-topic__title">$topic[title]</h1>
+			<!--{if $topic['summary']}--><p class="pt-topic__desc">$topic[summary]</p><!--{/if}-->
+			<div class="pt-meta pt-meta--light">
+				<!--{if $topic['viewnum']}--><span>$topic[viewnum] {lang view_views}</span><!--{/if}-->
+				<!--{if $topic['dateline']}--><span class="pipe">/</span><span><!--{date($topic['dateline'], 'Y-m-d')}--></span><!--{/if}-->
+			</div>
+		</div>
+	</header>
+
+	<div id="widgets"></div>
+
+	<div class="wp pt-topic__body">
+		<!--[diy=diypage]-->
+		<div id="diypage" class="area">
+			<div id="frame1" class="frame move-span frame-1 cl">
+				<div class="frame-title title" id="frame1"><span class="titletext">{lang frame}</span></div>
+				<div id="frame1_left" class="column frame-1-c"></div>
+			</div>
+		</div>
+		<!--[/diy]-->
+
+		<!--{if $topic['allowcomment']==1}-->
+		<div class="pt-topic__comment">
+			{eval
+				$data = &$topic;
+				$common_url = "portal.php?mod=comment&id=$topicid&idtype=topicid";
+				$form_url = "portal.php?mod=portalcp&ac=comment";
+				$commentlist = portaltopicgetcomment($topicid);	}
+			<!--{template portal/portal_comment}-->
+		</div>
+		<!--{/if}-->
+	</div>
+</div>
+
+<script src="misc.php?mod=diyhelp&action=get&type=topic&diy=yes&topicid=$topicid&r={echo random(4)}" type="text/javascript"></script>
+<!--{template common/footer}-->

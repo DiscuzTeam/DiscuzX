@@ -59,6 +59,10 @@ EOT;
 		}
 
 		// 先将所有导航项的identifier设为空
+		$navlist = [];
+		foreach(table_common_nav::t()->fetch_all_by_navtype(6) as $nav) {
+			$navlist[$nav['id']] = $nav;
+		}
 		foreach($navlist as $nav) {
 			table_common_nav::t()->update($nav['id'], ['identifier' => '']);
 		}

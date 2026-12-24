@@ -1,0 +1,12 @@
+<?php exit('Access Denied');?>
+<nav class="pt-mcmsnav">
+	<!--{if $admincp2 || $admincp3 || $_G['group']['allowpostarticle'] || $_G['group']['allowmanagearticle']}-->
+	<a href="portal.php?mod=portalcp&ac=article"{if $ac == 'article'} class="a"{/if}>写文章</a>
+	<a href="portal.php?mod=portalcp&ac=category"{if $ac == 'category'} class="a"{/if}>文章管理</a>
+	<!--{/if}-->
+	<!--{if $admincp4 || $_G['group']['allowdiy']}-->
+	<a href="portal.php?mod=portalcp&ac=portalblock"{if $ac == 'portalblock' || $ac == 'block'} class="a"{/if}>模块管理</a>
+	<!--{/if}-->
+	<a href="portal.php?mod=portalcp"{if !$ac} class="a"{/if}>创作中心</a>
+	<a href="home.php?mod=spacecp">个人中心</a>
+</nav>

@@ -157,3 +157,43 @@
 		.cm-replying .cm-replying-x {flex:none;margin-left:auto;width:20px;height:20px;line-height:19px;text-align:center;border-radius:50%;color:var(--dz-FC-999);font-size:14px;text-decoration:none;}
 			.cm-replying .cm-replying-x:active {background:var(--dz-BG-6);color:var(--dz-FC-fff);}
 /** end **/
+/** misc::darkroom **/
+/*
+	Explain:		小黑屋（违规处罚公示）移动端单列卡片样式，配色跟随 touch 主题变量
+	Last Modify:	2026-11-23
+*/
+.dr-page{--dr-accent:var(--dz-BG-color,#2b7acd);--dr-line:var(--dz-BOR-ed,#ededed);--dr-text:var(--dz-FC-333,#333);--dr-sub:var(--dz-FC-888,#888);--dr-mute:var(--dz-FC-aaa,#aaa);--dr-card:var(--dz-BG-0,#fff);--dr-bg:var(--dz-BG-5,#f3f3f3);color:var(--dr-text);font-size:15px;line-height:1.6}
+.dr-search{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.dr-input{flex:1 1 auto;min-width:0;height:38px;padding:0 12px;border:1px solid var(--dr-line);border-radius:6px;background:var(--dr-card);font-size:14px;color:var(--dr-text);outline:none}
+.dr-input:focus{border-color:var(--dr-accent)}
+.dr-btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 14px;border:1px solid transparent;border-radius:6px;font-size:14px;line-height:1;cursor:pointer;white-space:nowrap}
+.dr-btn--primary{background:var(--dr-accent);border-color:var(--dr-accent);color:#fff}
+.dr-btn--ghost{background:var(--dr-card);border-color:var(--dr-line);color:var(--dr-sub)}
+.dr-btn--more{width:100%;background:var(--dr-card);border-color:var(--dr-line);color:var(--dr-text)}
+.dr-btn:disabled{opacity:.6;cursor:default}
+.dr-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.dr-tip{margin:0 0 10px;padding:0 2px;font-size:12px;color:var(--dr-mute)}
+.dr-list{display:flex;flex-direction:column;gap:8px}
+.dr-item{display:flex;gap:10px;background:var(--dr-card);border:1px solid var(--dr-line);border-radius:8px;padding:12px}
+.dr-av{flex:0 0 40px;width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--dr-bg)}
+.dr-av img{display:block;width:40px;height:40px;object-fit:cover;border-radius:50%}
+.dr-main{flex:1;min-width:0}
+.dr-line1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dr-name{font-size:15px;font-weight:600;color:var(--dr-text);text-decoration:none;word-break:break-all}
+.dr-badge{display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:999px;font-size:11px;line-height:1}
+.dr-badge--banspeak{color:#b45309;background:#fef3c7}
+.dr-badge--banvisit{color:#b91c1c;background:#fee2e2}
+.dr-badge--other{color:#4b5563;background:#f3f4f6}
+.dr-reason{margin:5px 0 0;font-size:13px;color:var(--dr-sub);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.dr-meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:12px;color:var(--dr-sub)}
+.dr-meta__i{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.dr-meta__k{color:var(--dr-mute)}
+.dr-days{padding:0 5px;border-radius:4px;background:rgba(43,122,205,.1);color:var(--dr-accent)}
+.dr-days--off{background:var(--dr-bg);color:var(--dr-mute)}
+.dr-empty{padding:44px 16px;text-align:center;background:var(--dr-card);border:1px solid var(--dr-line);border-radius:8px;color:var(--dr-sub)}
+.dr-empty svg{display:block;width:36px;height:36px;margin:0 auto 10px;color:var(--dr-mute)}
+.dr-empty__t{margin:0;font-size:13px}
+.dr-empty .dr-btn{margin-top:14px}
+.dr-foot{padding:14px 0 4px}
+.dr-foot__end{margin:0;text-align:center;font-size:12px;color:var(--dr-mute)}
+/** end **/

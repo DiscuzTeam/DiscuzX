@@ -14,4 +14,8 @@ $_GET['diy'] = 'yes';
 
 $url = $_GET['url'];
 
+if(empty($_G['group']['allowdiy'])) {
+	showmessage('group_nopermission', NULL, ['grouptitle' => $_G['group']['grouptitle']], ['login' => 1]);
+}
+
 include template('diy:portal/mobile_diy');

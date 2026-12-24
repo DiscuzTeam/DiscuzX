@@ -676,7 +676,7 @@ function transfer_ucinfo(&$post) {
 
 function createtable($sql, $dbver) {
 	$type = strtoupper(preg_replace("/^\s*CREATE TABLE\s+.+\s+\(.+?\).*(ENGINE|TYPE)\s*=\s*([a-z]+?).*$/isU", "\\2", $sql));
-	$type = in_array($type, array('INNODB', 'MYISAM', 'HEAP', 'MEMORY')) ? $type : 'INNODB';
+	$type = in_array($type, array('INNODB', 'MYISAM', 'HEAP', 'MEMORY', 'ARIA', 'CSV', 'SEQUENCE', 'PERFORMANCE_SCHEMA', 'VIEW')) ? $type : 'INNODB';
 	return preg_replace("/^\s*(CREATE TABLE\s+.+\s+\(.+?\)).*$/isU", "\\1", $sql).
 		" ENGINE=$type DEFAULT CHARSET=".DBCHARSET.
 		(DBCHARSET === 'utf8mb4' ? " COLLATE=utf8mb4_unicode_ci" : "");
@@ -795,7 +795,7 @@ function show_header() {
 		<h1>$titlehtml</h1>
 		<div>
 		<p>$version_name $version $install_lang</p>
-		<p><em>$version$subversion $reldisp / $mitframehtml <b>$mversion</b></em></p>
+		<p><em>$version$subversion $reldisp / $mitframehtml Core <b>$mversion</b></em></p>
 		</div>
 EOT;
 
@@ -2241,6 +2241,53 @@ function install_extra_setting() {
 	foreach($settings as $key => $val) {
 		$db->query("REPLACE INTO {$tablepre}common_setting SET skey='$key', svalue='".addslashes(serialize($val))."'");
 	}
+}
+
+/**
+ * 写入安装基线（site_baseline）
+ *
+ * 与 source/class/mode/mode_baseline.php::SETTING_KEYS 保持一致。
+ * 安装阶段没有加载模式引擎，因此直接使用 $db 读写。
+ */
+function install_mode_baseline() {
+	global $db, $tablepre;
+	$keys = [
+		'defaultindex', 'styleid', 'styleid1', 'styleid2', 'styleid3',
+		'close_leftinfo', 'close_leftinfo_userctrl', 'forumallowside',
+		'allowwidthauto', 'switchwidthauto', 'blogstatus', 'doingstatus',
+		'feedstatus', 'groupstatus', 'portalstatus', 'homestatus',
+		'forumportal', 'mobile',
+	];
+	$settings = [];
+	foreach($keys as $key) {
+		$settings[$key] = ['exists' => false, 'value' => null];
+	}
+	$query = $db->query("SELECT skey, svalue FROM {$tablepre}common_setting WHERE skey IN ('".implode("','", $keys)."')");
+	while($row = $db->fetch_array($query)) {
+		$value = $row['svalue'];
+		$decoded = @unserialize($value);
+		if($decoded === false && $value !== 'b:0;') {
+			$decoded = $value;
+		}
+		$settings[$row['skey']] = ['exists' => true, 'value' => $decoded];
+	}
+	$navs = [];
+	$query = $db->query("SELECT * FROM {$tablepre}common_nav ORDER BY id");
+	while($row = $db->fetch_array($query)) {
+		$navs[(int)$row['id']] = $row;
+	}
+	$snapshot = [
+		'version' => 1,
+		'dateline' => time(),
+		'settings' => $settings,
+		'navs' => $navs,
+		'navs_complete' => true,
+		'styles' => [],
+		'styles_complete' => false,
+		'portalcategories' => [],
+		'portalcategories_complete' => true,
+	];
+	$db->query("REPLACE INTO {$tablepre}common_setting (skey, svalue) VALUES ('site_baseline', '".addslashes(serialize($snapshot))."')");
 }
 
 function format_space($space) {
