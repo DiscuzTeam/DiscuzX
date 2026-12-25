@@ -1,0 +1,84 @@
+{
+    "id": "blog",
+    "name": "论坛博客模式",
+    "description": "以论坛主题为内容源的博客形态：聚合首页展示，帖子页与列表页博客化排版，首页导航自动创建。",
+    "version": "1.0.0",
+    "compat": {
+        "discuz": ">=X5.0"
+    },
+    "scope": "site",
+    "front": {
+        "type": "app",
+        "target": "forum.php?mod=forumdisplay&fid=0",
+        "title": "Index"
+    },
+    "skin": {
+        "dir": "discuz_blog",
+        "assign": true,
+        "mobile": false,
+        "optional": false
+    },
+    "modules": {
+        "forum": 1
+    },
+    "nav": {
+        "enable": [
+            { "id": 2 }
+        ],
+        "upsert": [
+            {
+                "key": "home",
+                "name": "首页",
+                "title": "Index",
+                "url": "forum.php?mod=forumdisplay&fid=0",
+                "navtype": 0,
+                "type": 1,
+                "available": 1,
+                "displayorder": 0
+            }
+        ]
+    },
+    "settings": {
+        "close_leftinfo": "1",
+        "close_leftinfo_userctrl": "0",
+        "forumallowside": "0",
+        "allowwidthauto": "1",
+        "switchwidthauto": "0",
+        "forumportal": {
+            "navList": {
+                "discuz_blog": {
+                    "from": "discuz_blog",
+                    "display_order": "",
+                    "name": "Discuz! 博客",
+                    "allow": "1",
+                    "adminid": "0",
+                    "group_fids": "",
+                    "authorids": "",
+                    "follow": "0",
+                    "digest": "0",
+                    "displayorder": "0",
+                    "heats": "0",
+                    "recommends": "0",
+                    "dateline": "0",
+                    "laspost": "0",
+                    "order_before": "0",
+                    "order": "0"
+                }
+            }
+        }
+    },
+    "data": [],
+    "requires": {
+        "modules": [
+            "forum"
+        ]
+    },
+    "teardown": {
+        "data": "keep",
+        "nav": "restore",
+        "skin": "keep"
+    },
+    "mobile": {
+        "strategy": "desktop"
+    }
+}

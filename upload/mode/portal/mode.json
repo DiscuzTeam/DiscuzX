@@ -1,0 +1,83 @@
+{
+    "id": "portal",
+    "name": "门户模式",
+    "description": "以门户文章为核心的内容站点：聚合首页展示最新文章，自动创建「资讯」频道与频道导航，桌面与移动端使用门户皮肤。",
+    "version": "1.0.0",
+    "compat": {
+        "discuz": ">=X5.0"
+    },
+    "scope": "site",
+    "front": {
+        "type": "app",
+        "target": "portal.php",
+        "title": "Portal"
+    },
+    "skin": {
+        "dir": "discuz_portal",
+        "assign": true,
+        "mobile": true,
+        "optional": false
+    },
+    "modules": {
+        "portal": 1,
+        "forum": 1
+    },
+    "nav": {
+        "enable": [
+            { "id": 1 },
+            { "id": 2 }
+        ],
+        "upsert": [
+            {
+                "key": "portal-news-channel",
+                "name": "资讯",
+                "title": "News",
+                "url": "portal.php?mod=list&catid={catid:资讯}",
+                "identifier": "{catid:资讯}",
+                "navtype": 0,
+                "type": 4,
+                "available": 1,
+                "displayorder": 2
+            }
+        ]
+    },
+    "settings": {
+        "portalstatus": "1",
+        "mobile": {
+            "portal": {
+                "catnav": 1,
+                "wzpicture": 1,
+                "wzlist": 1
+            }
+        }
+    },
+    "data": [
+        {
+            "type": "portalcategory",
+            "match": { "catname": "资讯" },
+            "attrs": {
+                "catname": "资讯",
+                "upid": 0,
+                "shownav": 1,
+                "closed": 0,
+                "allowcomment": 1,
+                "displayorder": 0,
+                "primaltplname": "./template/default:portal/list",
+                "articleprimaltplname": "./template/default:portal/view"
+            }
+        }
+    ],
+    "requires": {
+        "modules": [
+            "portal"
+        ]
+    },
+    "teardown": {
+        "data": "keep",
+        "nav": "restore",
+        "skin": "keep"
+    },
+    "mobile": {
+        "strategy": "touch"
+    }
+}
