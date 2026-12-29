@@ -31,7 +31,8 @@ $formatcrime = function($crime, $user) use ($actionclassmap) {
 	$actionid = intval($crime['action']);
 	$dateline = intval($crime['dateline']);
 	$groupexpiry = intval($user['groupexpiry']);
-	$reason = (string)$crime['reason'];
+	// The moderator panel stores the reason already escaped, the admin panel stores it as typed
+	$reason = htmlspecialchars_decode((string)$crime['reason'], ENT_QUOTES);
 	$actionname = isset(crime_action_ctl::$actions[$actionid]) ? lang('forum/template', crime_action_ctl::$actions[$actionid]) : lang('forum/template', 'crime_action');
 	$datelintext = dhtmlspecialchars(html_entity_decode(strip_tags(dgmdate($dateline, 'u')), ENT_QUOTES, 'UTF-8'));
 
@@ -40,13 +41,13 @@ $formatcrime = function($crime, $user) use ($actionclassmap) {
 		'cid' => intval($crime['cid']),
 		'domid' => 'darkroomuid_'.$uid,
 		'profileurl' => 'home.php?mod=space&uid='.$uid,
-		'username' => dhtmlspecialchars($user['username']),
+		'username' => $user['username'],
 		'action' => $actionname,
 		'actionclass' => isset($actionclassmap[$actionid]) ? $actionclassmap[$actionid] : 'other',
 		'dateline' => $datelintext,
 		'datetimetext' => dgmdate($dateline, 'dt'),
 		'datetimeiso' => dgmdate($dateline, 'Y-m-d\TH:i:s'),
-		'reason' => $reason === '' ? lang('template', 'darkroom_reason_empty') : cutstr(dhtmlspecialchars($reason), 120),
+		'reason' => $reason === '' ? lang('template', 'darkroom_reason_empty') : cutstr($reason, 120),
 		'avatar' => avatar($uid, 'middle', 1),
 		'groupexpiry' => $groupexpiry ? dgmdate($groupexpiry, 'dt') : lang('forum/misc', 'never_expired'),
 		'remaintext' => '',
@@ -89,7 +90,7 @@ if($username !== '') {
 	$guard = 0;
 	while($need > 0 && $guard < 5) {
 		$guard++;
-		$rows = table_common_member_crime::t()->fetch_uid_cursor_by_cid($cursor, [4, 5], $need);
+		$rows = table_common_member_crime::t()->fetch_uid_cursor_by_cid($cursor, [4, 5], $need, [4, 5]);
 		if(!$rows) {
 			$hasmore = 0;
 			break;
@@ -131,6 +132,13 @@ if($username !== '') {
 if(getgpc('ajaxdata') === 'json') {
 	showmessage('ok', '', ['list' => array_values($crimelist), 'hasmore' => $hasmore, 'next' => $next]);
 }
+
+// Plain text above for the JSON client, escaped here for the template
+foreach($crimelist as &$crime) {
+	$crime['username'] = dhtmlspecialchars($crime['username']);
+	$crime['reason'] = dhtmlspecialchars($crime['reason']);
+}
+unset($crime);
 
 $cid = $next;
 
