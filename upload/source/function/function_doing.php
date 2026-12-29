@@ -640,7 +640,8 @@ function doing_article_input($input): array {
 	// 长度已在上方按字符数校验，这里不再传 cutstr 长度，避免中文按 2 计数被二次截断
 	$body = getstr($rawbody, 0, 0, 0, 2);
 	// 编辑器插入的 [url=地址]文字[/url] 家庭端解析器不识别，这里补成链接并校验协议
-	$body = preg_replace_callback('/\[url=([^\r\n\[\]]+?)\](.+?)\[\/url\]/is', function($matches) {
+	// 此时正文已含 bbcode2html 生成的标签，地址中不允许出现空白、引号和尖括号，否则会拼坏 href 属性
+	$body = preg_replace_callback('/\[url=([^\s\[\]"\'<>]+)\](.+?)\[\/url\]/is', function($matches) {
 		if(!preg_match('/^(https?|ftp|mailto|tel):/i', $matches[1])) {
 			return $matches[2];
 		}
