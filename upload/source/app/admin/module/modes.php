@@ -10,6 +10,8 @@ if(!defined('IN_DISCUZ') || !defined('IN_ADMINCP')) {
 	exit('Access Denied');
 }
 
+if(!isfounder()) cpmsg('noaccess_isfounder', '', 'error');
+
 require_once libfile('function/mode');
 
 $operation = !empty($operation) ? $operation : 'list';

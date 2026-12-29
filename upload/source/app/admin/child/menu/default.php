@@ -66,7 +66,7 @@ class menu_default {
 		$menu['style'] = [
 			['menu_setting_customnav', 'nav'],
 			['menu_setting_styles', 'setting_styles', 0, '', '', ['setting_threadprofile']],
-			['menu_setting_modes', 'modes'],
+			['menu_setting_modes', 'modes', 0, 'isfounder'],
 			['menu_posting_smilies', 'smilies'],
 			['menu_click', 'click'],
 			['menu_thread_stamp', 'misc_stamp'],
