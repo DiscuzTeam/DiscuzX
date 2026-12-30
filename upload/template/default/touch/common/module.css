@@ -197,3 +197,35 @@
 .dr-foot{padding:14px 0 4px}
 .dr-foot__end{margin:0;text-align:center;font-size:12px;color:var(--dr-mute)}
 /** end **/
+/** misc::faq **/
+/*
+	Explain:		帮助中心移动端样式，配色跟随 touch 主题变量
+	Last Modify:	2026-12-30
+*/
+.faq-page{min-height:calc(100vh - 100px);padding-bottom:15px;color:var(--dz-FC-333);font-size:14px}
+.faq-search{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--dz-BG-0);border-bottom:1px solid var(--dz-BOR-ed)}
+.faq-search-input{flex:1 1 auto;min-width:0;height:36px;padding:0 12px;border:1px solid var(--dz-BOR-ed);border-radius:var(--dz-radius-md);background:var(--dz-BG-0);color:var(--dz-FC-333);font-size:14px;outline:none;-webkit-appearance:none}
+.faq-search-input:focus{border-color:var(--dz-BG-color)}
+.faq-search-btn{flex:0 0 auto;height:36px;padding:0 16px;border:none;border-radius:var(--dz-radius-md);background:var(--dz-BG-color);color:var(--dz-FC-fff);font-size:14px;line-height:1;cursor:pointer;white-space:nowrap}
+.faq-search-btn:active{opacity:.85}
+.faq-section-title{margin:0;padding:12px 15px 8px;font-size:15px;font-weight:600;color:var(--dz-FC-333)}
+.faq-group{margin-bottom:10px;background:var(--dz-BG-0);border-top:1px solid var(--dz-BOR-ed);border-bottom:1px solid var(--dz-BOR-ed)}
+.faq-group-title{display:flex;align-items:center;margin:0;padding:12px 15px;font-size:15px;font-weight:500;color:var(--dz-FC-333);border-bottom:1px solid var(--dz-BOR-ed)}
+.faq-group-title a{flex:1;min-width:0;color:var(--dz-FC-333);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.faq-group-title i{flex:0 0 auto;margin-left:8px;font-size:16px;color:var(--dz-FC-ccc)}
+.faq-group-list{margin:0;padding:0;list-style:none}
+.faq-group-list li{border-bottom:1px solid var(--dz-BOR-ed)}
+.faq-group-list li:last-child{border-bottom:none}
+.faq-group-list li a{display:block;padding:0 15px 0 32px;line-height:44px;font-size:14px;color:var(--dz-FC-666);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.faq-group-list li:active{background-color:var(--dz-BG-5)}
+.faq-list{background:var(--dz-BG-0);border-top:1px solid var(--dz-BOR-ed)}
+.faq-item{border-bottom:1px solid var(--dz-BOR-ed)}
+.faq-item-title{display:flex;align-items:center;gap:8px;margin:0;padding:12px 15px;font-size:15px;font-weight:500;line-height:1.5;color:var(--dz-FC-333);cursor:pointer}
+.faq-item-title:active{background-color:var(--dz-BG-5)}
+.faq-item-title--static{cursor:default}
+.faq-item-title i{flex:0 0 auto;font-size:16px;color:var(--dz-FC-ccc)}
+.faq-item-body{padding:0 15px 12px 39px;font-size:14px;line-height:1.7;color:var(--dz-FC-666);word-break:break-word}
+.faq-item-body a{color:var(--dz-BG-color)}
+.faq-item-body img{max-width:100%}
+.faq-page .emp{text-align:center;color:var(--dz-FC-999);font-size:14px}
+/** end **/
