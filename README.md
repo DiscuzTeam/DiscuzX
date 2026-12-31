@@ -10,6 +10,8 @@
 ### Introduction
 Discuz! X5 Official International Edition Git Repository - https://github.com/DiscuzTeam/DiscuzX
 
+The release installation packages will be published at [https://gitee.com/Discuz/DiscuzX/attach_files](https://gitee.com/Discuz/DiscuzX/attach_files). No further updates will be provided on this site.
+
 ### About X5
 - Starting from X5.0, Discuz! no longer includes UCenter server by default. If you need multi-site deployment, please download [UCenter](https://gitee.com/Discuz/UCenter) separately
 - Starting from X5.0, the installer includes an upgrade program by default. Please upgrade to X3.5 version first
