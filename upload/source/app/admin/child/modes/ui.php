@@ -149,6 +149,45 @@ CSS;
 		return '<code class="mode-ui-code" title="'.dhtmlspecialchars((string)$value).'">'.dhtmlspecialchars((string)$value).'</code>';
 	}
 
+	public static function change_type_label($type) {
+		$type = strtolower(trim((string)$type));
+		$aliases = [
+			'settings' => 'setting',
+			'config' => 'setting',
+			'navigation' => 'nav',
+			'modules' => 'module',
+			'blocks' => 'block',
+			'skin' => 'style',
+			'plugins' => 'plugin',
+		];
+		if(isset($aliases[$type])) {
+			$type = $aliases[$type];
+		}
+		$known = ['setting', 'nav', 'module', 'diy', 'block', 'style', 'template', 'plugin', 'forum', 'usergroup', 'portal'];
+		if(!in_array($type, $known, true)) {
+			$type = 'other';
+		}
+		return cplang('modes_change_type_'.$type);
+	}
+
+	public static function message($row) {
+		if(!is_array($row)) {
+			return (string)$row;
+		}
+		$code = isset($row['code']) ? (string)$row['code'] : '';
+		$message = isset($row['message']) ? (string)$row['message'] : '';
+		if($code !== '') {
+			$translated = cplang('modes_code_'.$code, false);
+			if($translated !== '') {
+				if(strpos($translated, '{detail}') !== false) {
+					$translated = cplang('modes_code_'.$code, ['detail' => $message], false);
+				}
+				return $translated;
+			}
+		}
+		return $message !== '' ? $message : $code;
+	}
+
 	public static function report($rows, $tone = 'red') {
 		if(empty($rows)) {
 			return '';
@@ -156,7 +195,7 @@ CSS;
 		$html = '<ul class="mode-ui-report">';
 		foreach((array)$rows as $row) {
 			$code = is_array($row) ? ($row['code'] ?? '') : '';
-			$text = is_array($row) ? ($row['message'] ?? '') : (string)$row;
+			$text = is_array($row) ? self::message($row) : (string)$row;
 			$context = is_array($row) && !empty($row['context']) ? json_encode($row['context'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : '';
 			$html .= '<li>';
 			if($code !== '') {

@@ -1,7 +1,7 @@
 {
     "id": "blog",
-    "name": "论坛博客模式",
-    "description": "以论坛主题为内容源的博客形态：聚合首页展示，帖子页与列表页博客化排版，首页导航自动创建。",
+    "name": "Forum Blog Mode",
+    "description": "A blog layout powered by forum threads: an aggregated homepage, blog-style thread and list pages, with homepage navigation created automatically.",
     "version": "1.0.0",
     "compat": {
         "discuz": ">=X5.0"
@@ -28,7 +28,7 @@
         "upsert": [
             {
                 "key": "home",
-                "name": "首页",
+                "name": "Home",
                 "title": "Index",
                 "url": "forum.php?mod=forumdisplay&fid=0",
                 "navtype": 0,
@@ -49,7 +49,7 @@
                 "discuz_blog": {
                     "from": "discuz_blog",
                     "display_order": "",
-                    "name": "Discuz! 博客",
+                    "name": "Discuz! Blog",
                     "allow": "1",
                     "adminid": "0",
                     "group_fids": "",

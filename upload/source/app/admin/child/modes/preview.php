@@ -224,45 +224,25 @@ foreach((array)($dry['changes'] ?? []) as $change) {
 }
 arsort($changeGroups);
 $changeTotal = count((array)($dry['changes'] ?? []));
-$typeLabels = [
-	'setting' => '站点设置',
-	'settings' => '站点设置',
-	'config' => '站点设置',
-	'nav' => '导航菜单',
-	'navigation' => '导航菜单',
-	'module' => '模块开关',
-	'modules' => '模块开关',
-	'diy' => 'DIY 页面',
-	'block' => '区块数据',
-	'blocks' => '区块数据',
-	'style' => '风格皮肤',
-	'skin' => '风格皮肤',
-	'template' => '模板',
-	'plugin' => '插件',
-	'plugins' => '插件',
-	'forum' => '版块设置',
-	'usergroup' => '用户组',
-	'portal' => '门户配置',
-];
 
 echo '<div class="mode-ui-panel">';
-echo '<div class="mode-ui-panel-head"><span>应用后会有什么变化</span><span>共 '.$changeTotal.' 项</span></div>';
+echo '<div class="mode-ui-panel-head"><span>'.cplang('modes_change_group').'</span><span>'.cplang('modes_change_total', ['num' => $changeTotal]).'</span></div>';
 echo '<div class="mode-ui-panel-body">';
 if($changeTotal === 0) {
 	echo '<div class="mode-ui-note">'.cplang('modes_no_changes').'</div>';
 } else {
-	echo '<p class="mode-ui-lead">应用后，站点会整体切换为 <strong>'.dhtmlspecialchars($manifest['name'] ?? $id).'</strong> 的配置。下面按受影响的功能分类汇总，技术细节默认收起，需要核对时再展开。</p>';
+	echo '<p class="mode-ui-lead">'.cplang('modes_change_lead', ['name' => '<strong>'.dhtmlspecialchars($manifest['name'] ?? $id).'</strong>']).'</p>';
 	if($changeGroups) {
 		echo '<div class="mode-ui-chips">';
 		foreach($changeGroups as $changeType => $changeNum) {
-			echo '<span class="mode-ui-chip"><b>'.$changeNum.'</b>'.($typeLabels[$changeType] ?? '其他配置').'</span>';
+			echo '<span class="mode-ui-chip"><b>'.$changeNum.'</b>'.modes_ui::change_type_label($changeType).'</span>';
 		}
 		echo '</div>';
 	}
-	echo '<details class="mode-ui-details"><summary>查看逐项差异（技术信息）</summary>';
+	echo '<details class="mode-ui-details"><summary>'.cplang('modes_change_detail').'</summary>';
 	echo '<table class="mode-ui-table"><thead><tr><th>'.cplang('modes_resource').'</th><th>'.cplang('modes_before').'</th><th>'.cplang('modes_after').'</th></tr></thead><tbody>';
 	foreach($dry['changes'] as $change) {
-		$changeLabel = $typeLabels[$change['type'] ?? ''] ?? '其他配置';
+		$changeLabel = modes_ui::change_type_label($change['type'] ?? '');
 		echo '<tr>';
 		echo '<td><div class="mode-ui-sub">'.modes_ui::badge($changeLabel, 'gray').'</div><div class="mode-ui-sub"><span class="mode-ui-code">'.dhtmlspecialchars($change['key'] ?? '').'</span></div></td>';
 		echo '<td>'.modes_ui::code($change['before'] ?? null).'</td>';
@@ -281,7 +261,7 @@ if($blocked) {
 	echo '<div class="mode-ui-note mode-ui-note-error">'.cplang('modes_blocked_tips').'</div>';
 	echo '<div class="mode-ui-actions" style="margin-top:12px;">'.modes_ui::button(cplang('modes_back_list'), ADMINSCRIPT.'?action=modes', 'secondary').'</div>';
 } else {
-	echo '<p class="mode-ui-lead">确认无误后点击下方按钮完成切换。应用会自动记录变更日志，随时可以在列表中一键「回退」。</p>';
+	echo '<p class="mode-ui-lead">'.cplang('modes_change_confirm_lead').'</p>';
 	echo '<div class="mode-ui-note">'.cplang('modes_apply_tips').'</div>';
 	showformheader('modes&operation=apply&id='.urlencode($id));
 	echo '<div class="mode-ui-form" style="margin-top:12px;">';

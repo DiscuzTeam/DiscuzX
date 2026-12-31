@@ -1,7 +1,7 @@
 {
     "id": "note",
-    "name": "日志博客模式",
-    "description": "以个人日志为内容源的博客形态：站点首页为全站日志流，提供日志列表、详情与评论，桌面与移动端使用笔记风皮肤。",
+    "name": "Journal Blog Mode",
+    "description": "A blog layout powered by personal journals: the site homepage shows a site-wide journal stream with lists, detail pages, and comments, using the Notes-style skin on desktop and mobile.",
     "version": "1.0.0",
     "compat": {
         "discuz": ">=X5.0"
@@ -10,7 +10,7 @@
     "front": {
         "type": "app",
         "target": "home.php?mod=space&do=blog&view=all",
-        "title": "日志"
+        "title": "Blog"
     },
     "skin": {
         "dir": "discuz_note",
@@ -25,7 +25,7 @@
         "upsert": [
             {
                 "key": "blog-home",
-                "name": "日志",
+                "name": "Blog",
                 "title": "Blog",
                 "url": "home.php?mod=space&do=blog&view=all",
                 "navtype": 0,

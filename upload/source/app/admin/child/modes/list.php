@@ -86,7 +86,7 @@ foreach($items as $id => $item) {
 		$pluginInstallUrl = '';
 		$precheck = mode_precheck::from_environment()->check($manifest, $item['path']);
 		if(!$precheck->ok() && !empty($precheck->errors)) {
-			$dependencyError = $precheck->errors[0]['message'] ?? '';
+			$dependencyError = modes_ui::message($precheck->errors[0]);
 			$status[] = '<span title="'.dhtmlspecialchars($dependencyError).'">'.modes_ui::badge(cplang('modes_status_dependency'), 'red').'</span>';
 			foreach($precheck->errors as $dependencyIssue) {
 				if(($dependencyIssue['code'] ?? '') === 'precheck_plugin_missing') {

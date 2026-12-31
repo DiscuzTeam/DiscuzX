@@ -1,7 +1,7 @@
 {
     "id": "portal",
-    "name": "门户模式",
-    "description": "以门户文章为核心的内容站点：聚合首页展示最新文章，自动创建「资讯」频道与频道导航，桌面与移动端使用门户皮肤。",
+    "name": "Portal Mode",
+    "description": "A content site powered by portal articles: an aggregated homepage shows the latest articles, with a \"News\" channel and channel navigation created automatically, using the Portal skin on desktop and mobile.",
     "version": "1.0.0",
     "compat": {
         "discuz": ">=X5.0"
@@ -30,10 +30,10 @@
         "upsert": [
             {
                 "key": "portal-news-channel",
-                "name": "资讯",
+                "name": "News",
                 "title": "News",
-                "url": "portal.php?mod=list&catid={catid:资讯}",
-                "identifier": "{catid:资讯}",
+                "url": "portal.php?mod=list&catid={catid:News}",
+                "identifier": "{catid:News}",
                 "navtype": 0,
                 "type": 4,
                 "available": 1,
@@ -54,9 +54,9 @@
     "data": [
         {
             "type": "portalcategory",
-            "match": { "catname": "资讯" },
+            "match": { "catname": "News" },
             "attrs": {
-                "catname": "资讯",
+                "catname": "News",
                 "upid": 0,
                 "shownav": 1,
                 "closed": 0,
