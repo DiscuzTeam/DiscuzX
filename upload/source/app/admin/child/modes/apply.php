@@ -42,6 +42,10 @@ if(is_array($skin) && !empty($skin['optional'])) {
 $result = $state->apply($manifest, $options);
 if(!$result['report']->ok()) {
 	$reason = !empty($result['report']->errors[0]['code']) ? $result['report']->errors[0]['code'] : '';
+	$translated = $reason !== '' ? cplang('modes_code_'.$reason, false) : '';
+	if($translated !== '') {
+		$reason = $translated;
+	}
 	cpmsg('modes_apply_failed', 'action=modes', 'error', ['reason' => $reason]);
 }
 
