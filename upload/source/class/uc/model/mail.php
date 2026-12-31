@@ -65,7 +65,7 @@ class mailmodel {
 			$sql .= implode(',', $values_arr);
 			$this->db->query($sql);
 			$insert_id = $this->db->insert_id();
-			$insert_id && $this->db->query('REPLACE INTO '.UC_DBTABLEPRE."vars SET name='mailexists', value='1'");
+			$insert_id && $this->db->query('REPLACE INTO '.UC_DBTABLEPRE."vars SET name='mailexists', `value`='1'");
 			return $insert_id;
 		} else {
 			$mail['email_to'] = [];
@@ -96,7 +96,7 @@ class mailmodel {
 
 		$mail = $this->_get_mail();
 		if(empty($mail)) {
-			$this->db->query('REPLACE INTO '.UC_DBTABLEPRE."vars SET name='mailexists', value='0'");
+			$this->db->query('REPLACE INTO '.UC_DBTABLEPRE."vars SET name='mailexists', `value`='0'");
 			return NULL;
 		} else {
 			$mail['email_to'] = $mail['tomail'] ? $mail['tomail'] : $mail['username'].'<'.$mail['email'].'>';

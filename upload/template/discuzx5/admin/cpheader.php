@@ -24,7 +24,7 @@
 	<!--{/if}-->
 	$pagecss
 </head>
-<body>
+<body{if in_array($_G['cookie']['darkmode'] ?? '', ['d', 'da'], true)} class="st-d"{/if}>
 <script type="text/JavaScript">
 	var admincpfilename = '$basescript', IMGDIR = '$IMGDIR', STYLEID = '$STYLEID', VERHASH = '$VERHASH', IN_ADMINCP = true, ISFRAME = $frame, STATICURL='static/', SITEURL = '{$_G['siteurl']}', JSCACHEPATH = '{$_G['setting']['jscachepath']}', JSPATH = '{$_G['setting']['jspath']}', cookiepre = '{$_G['config']['cookie']['cookiepre']}', cookiedomain = '{$_G['config']['cookie']['cookiedomain']}', cookiepath = '{$_G['config']['cookie']['cookiepath']}';
 </script>

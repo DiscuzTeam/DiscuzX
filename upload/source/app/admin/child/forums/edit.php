@@ -727,9 +727,9 @@ EOT;
 			]], intval($forum['viewtype']), 'mradio');
 			showsetting('forums_edit_perm_passwd', 'passwordnew', $forum['password'], 'text');
 			showsetting('forums_edit_perm_users', 'formulapermusersnew', $forum['formulapermusers'], 'textarea');
+			loadcache('medals');
 			if($_G['cache']['medals']) {
 				$colums = [];
-				loadcache('medals');
 				foreach($_G['cache']['medals'] as $medalid => $medal) {
 					$colums[] = [$medalid, $medal['name']];
 				}

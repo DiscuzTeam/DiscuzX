@@ -28,7 +28,6 @@ showsubmenu('nav_plugins', [
 	['plugins_hooklist', 'plugins&operation=hooklist', 1],
 	['plugins_validator', 'plugins&operation=upgradecheck', 0],
 	['cloudaddons_plugin_link', 'cloudaddons&frame=no&operation=plugins&from=more', 0, 1],
-	['cloudaddons_witframe_link', 'cloudaddons&frame=no&operation=witframe&from=more', 0, 1],
 ]);
 
 echo '<style>'.

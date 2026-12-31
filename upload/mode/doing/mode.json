@@ -1,0 +1,55 @@
+{
+    "id": "doing",
+    "name": "轻社区模式",
+    "description": "以记录（短内容）为核心的轻社区形态：站点首页为全站记录流，支持文字、图片、点赞与评论，桌面与移动端使用轻社区皮肤。",
+    "version": "1.0.0",
+    "compat": {
+        "discuz": ">=X5.0"
+    },
+    "scope": "site",
+    "front": {
+        "type": "app",
+        "target": "home.php?mod=space&do=doing&view=all",
+        "title": "记录"
+    },
+    "skin": {
+        "dir": "discuz_doing",
+        "assign": true,
+        "mobile": true,
+        "optional": false
+    },
+    "modules": {
+        "doing": 1
+    },
+    "nav": {
+        "upsert": [
+            {
+                "key": "doing-home",
+                "name": "记录",
+                "title": "Doing",
+                "url": "home.php?mod=space&do=doing&view=all",
+                "navtype": 0,
+                "type": 1,
+                "available": 1,
+                "displayorder": 3
+            }
+        ]
+    },
+    "settings": {
+        "doingstatus": "1"
+    },
+    "data": [],
+    "requires": {
+        "modules": [
+            "doing"
+        ]
+    },
+    "teardown": {
+        "data": "keep",
+        "nav": "restore",
+        "skin": "keep"
+    },
+    "mobile": {
+        "strategy": "touch"
+    }
+}

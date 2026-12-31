@@ -11,7 +11,7 @@ if(!defined('IN_DISCUZ') || !defined('IN_ADMINCP')) {
 }
 
 include_once libfile('function/credit');
-$operationlist = ['TRC', 'RTC', 'RAC', 'MRC', 'TFR', 'RCV', 'CEC', 'ECU', 'SAC', 'BAC', 'PRC', 'RSC', 'STC', 'BTC', 'AFD', 'UGP', 'RPC', 'ACC', 'RCT', 'RCA', 'RCB', 'CDC', 'RKC', 'BME', 'RPR', 'RPZ', 'CHU', 'RUL', 'INV', 'ERR'];
+$operationlist = ['TRC', 'RTC', 'RAC', 'MRC', 'TFR', 'RCV', 'CEC', 'ECU', 'SAC', 'BAC', 'PRC', 'RSC', 'STC', 'BTC', 'AFD', 'UGP', 'RPC', 'ACC', 'RCT', 'RCA', 'RCB', 'CDC', 'RKC', 'BME', 'RPR', 'RPZ', 'CHU', 'BDO', 'SDO', 'RDO', 'RUL', 'INV', 'ERR'];
 
 $rdata = [
 	'task' => ['TRC'],
@@ -23,6 +23,7 @@ $rdata = [
 	'post' => ['PRC', 'RSC'],
 	'usergroup' => ['UGP'],
 	'report' => ['RPC'],
+	'doing' => ['BDO', 'SDO', 'RDO'],
 ];
 
 $perpage = max(50, empty($_GET['perpage']) ? 50 : intval($_GET['perpage']));
@@ -243,6 +244,9 @@ foreach($logs as $log) {
 	} elseif(in_array($log['operation'], $rdata['report'])) {
 		$rtype = 'report';
 		$related = cplang('logs_report_id').':'.$log['relatedid'];
+	} elseif(in_array($log['operation'], $rdata['doing'])) {
+		$rtype = 'doing';
+		$related = '<a href="home.php?mod=space&do=doing&doid='.$log['relatedid'].'" target="_blank">'.cplang('logs_doing_id').':'.$log['relatedid'].'</a>';
 	}
 	$log = makecreditlog($log, $otherinfo);
 	showtablerow('', ['class="bold"'], [

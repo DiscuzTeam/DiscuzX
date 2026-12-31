@@ -1,0 +1,55 @@
+{
+    "id": "note",
+    "name": "日志博客模式",
+    "description": "以个人日志为内容源的博客形态：站点首页为全站日志流，提供日志列表、详情与评论，桌面与移动端使用笔记风皮肤。",
+    "version": "1.0.0",
+    "compat": {
+        "discuz": ">=X5.0"
+    },
+    "scope": "site",
+    "front": {
+        "type": "app",
+        "target": "home.php?mod=space&do=blog&view=all",
+        "title": "日志"
+    },
+    "skin": {
+        "dir": "discuz_note",
+        "assign": true,
+        "mobile": true,
+        "optional": false
+    },
+    "modules": {
+        "blog": 1
+    },
+    "nav": {
+        "upsert": [
+            {
+                "key": "blog-home",
+                "name": "日志",
+                "title": "Blog",
+                "url": "home.php?mod=space&do=blog&view=all",
+                "navtype": 0,
+                "type": 1,
+                "available": 1,
+                "displayorder": 2
+            }
+        ]
+    },
+    "settings": {
+        "blogstatus": "1"
+    },
+    "data": [],
+    "requires": {
+        "modules": [
+            "blog"
+        ]
+    },
+    "teardown": {
+        "data": "keep",
+        "nav": "restore",
+        "skin": "keep"
+    },
+    "mobile": {
+        "strategy": "touch"
+    }
+}

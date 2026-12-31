@@ -75,6 +75,10 @@ class table_home_docomment extends discuz_table {
 		return DB::fetch_all("SELECT * FROM %t WHERE doid=%d AND upid=0 AND uid>0 AND message!='' ORDER BY dateline DESC ".DB::limit($start, $limit), [$this->_table, $doid]);
 	}
 	
+	public function update_recommendnum_by_id($docid, $recommends) {
+		return DB::query('UPDATE %t SET recomends=%d WHERE id=%d', [$this->_table, intval($recommends), intval($docid)]);
+	}
+
 	public function fetch_all_child_by_doid($doid) {
 		if(empty($doid)) {
 			return [];
@@ -107,6 +111,37 @@ class table_home_docomment extends discuz_table {
 		}
 		$w = DB::field('doid', $doids);
 		return DB::fetch_all("SELECT doid, COUNT(*) AS cnt FROM %t WHERE $w AND upid=0 AND uid>0 AND message!='' GROUP BY doid", [$this->_table]);
+	}
+
+	// 记录辩论：批量聚合各记录正反论点的点赞得分与条数，并取当前用户的已有立场
+	// 立场保存在 fields.side，无法作为索引条件，故按 doid 取一级评论后在 PHP 侧汇总
+	public function fetch_debate_stat_by_doids($doids, $uid = 0) {
+		$doids = array_filter(array_map('intval', (array)$doids));
+		if(empty($doids)) {
+			return [];
+		}
+		$uid = intval($uid);
+		$rows = DB::fetch_all('SELECT doid, uid, recomends, fields FROM %t WHERE '.DB::field('doid', $doids)
+			." AND upid=0 AND uid>0 AND message!='' ORDER BY dateline DESC", [$this->_table]);
+		$stat = [];
+		foreach($rows as $row) {
+			$fields = json_decode($row['fields'] ?? '', true) ?: [];
+			$side = isset($fields['side']) && in_array($fields['side'], ['pro', 'con'], true) ? $fields['side'] : '';
+			if($side === '') {
+				continue;
+			}
+			$doid = intval($row['doid']);
+			if(!isset($stat[$doid])) {
+				$stat[$doid] = ['pro' => ['score' => 0, 'count' => 0], 'con' => ['score' => 0, 'count' => 0], 'mystance' => ''];
+			}
+			$stat[$doid][$side]['score'] += max(0, intval($row['recomends']));
+			$stat[$doid][$side]['count']++;
+			// 按 dateline 倒序读取，保留该用户最近一次表态
+			if($uid && intval($row['uid']) === $uid && $stat[$doid]['mystance'] === '') {
+				$stat[$doid]['mystance'] = $side;
+			}
+		}
+		return $stat;
 	}
 
 }

@@ -810,6 +810,71 @@ function docomment_form_close(doid, id, key) {
 	}
 }
 
+function toggle_child_comments(root_id, trigger) {
+	var btn = trigger || document.querySelector('.toggle-comment-btn[data-root-id="' + root_id + '"]');
+	if(!btn) {
+		return;
+	}
+	var expanded = btn.getAttribute('data-expanded') === '1';
+	var count = parseInt(btn.getAttribute('data-count'), 10) || 0;
+	var items = document.querySelectorAll('.hidden-comment[data-root-id="' + root_id + '"]');
+	for(var i = 0; i < items.length; i++) {
+		items[i].classList.toggle('comment-shown', !expanded);
+	}
+	btn.setAttribute('data-expanded', expanded ? '0' : '1');
+	btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+	var text = btn.querySelector('.toggle-text');
+	if(!text) {
+		return;
+	}
+	if(expanded) {
+		text.textContent = (btn.getAttribute('data-text-more') || '').replace('@num@', count);
+	} else {
+		text.textContent = btn.getAttribute('data-text-less') || '';
+	}
+}
+
+function docomment_recommend(docid, obj) {
+	if(!obj || obj.classList.contains('disabled')) {
+		return;
+	}
+	if(!parseInt(discuz_uid)) {
+		showWindow('login', 'member.php?mod=logging&action=login&guestmessage=yes&referer=' + encodeURIComponent(location.href));
+		return;
+	}
+	var formhash = obj.getAttribute('data-formhash') || '';
+	var countElem = obj.querySelector('span');
+	var iconElem = obj.querySelector('i');
+	obj.classList.add('disabled');
+	fetch('home.php?mod=spacecp&ac=doing&op=recommendcomment&docid=' + docid + '&docrecommend=1&formhash=' + encodeURIComponent(formhash))
+		.then(function(response) {
+			return response.json();
+		})
+		.then(function(data) {
+			obj.classList.remove('disabled');
+			if(data && data.message === 'docomment_recommend_success') {
+				obj.setAttribute('data-status', data.status);
+				if(countElem) {
+					countElem.innerHTML = data.count > 0 ? data.count : (obj.getAttribute('data-label') || '');
+				}
+				if(iconElem) {
+					iconElem.className = data.status ? 'fico-thumbup fc-i' : 'fico-thumbup fc-s';
+				}
+				obj.classList.add('like-bump');
+				setTimeout(function() {
+					obj.classList.remove('like-bump');
+				}, 360);
+				// 记录辩论：论点点赞变化后同步刷新正反得分
+				if(data.debate && data.doid && typeof doingDebateRender === 'function') {
+					doingDebateRender(data.doid, data.debate);
+				}
+			}
+		})
+		.catch(function() {
+			obj.classList.remove('disabled');
+		});
+}
+
 function feedcomment_get(feedid) {
 	var showid = 'feedcomment_'+feedid;
 	var opid = 'feedcomment_a_op_'+feedid;

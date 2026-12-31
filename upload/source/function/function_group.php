@@ -239,7 +239,7 @@ function getgroupcache($fid, $typearray = [], $timestamp = 0, $num = 10, $privac
 				$groupcache[$type]['data'] = getgroupranking($fid, $groupcache[$type]['data']['today']);
 			} elseif(in_array($type, ['activityuser', 'newuserlist'])) {
 				$num = $type == 'activityuser' ? 50 : 8;
-				$groupcache[$type]['data'] = table_forum_groupuser::t()->groupuserlist($fid, $userdataarray[$type], $num, '', "AND level>'0'");
+				$groupcache[$type]['data'] = table_forum_groupuser::t()->groupuserlist($fid, $userdataarray[$type], $num, '', "AND `level`>'0'");
 			} else {
 				$groupcache[$type]['data'] = getgroupthread($fid, $type, $timestamp, $num);
 			}

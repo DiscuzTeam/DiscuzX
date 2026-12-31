@@ -207,7 +207,7 @@ if($action == 'index') {
 	$adminlist = $groupmanagers && $page < 2 ? $groupmanagers : [];
 
 	if($op == 'alluser') {
-		$alluserlist = table_forum_groupuser::t()->groupuserlist($_G['fid'], 'lastupdate', $perpage, $start, "AND level='4'", '', $onlinemember['list']);
+		$alluserlist = table_forum_groupuser::t()->groupuserlist($_G['fid'], 'lastupdate', $perpage, $start, "AND `level`='4'", '', $onlinemember['list']);
 		$multipage = multi($_G['forum']['membernum'], $perpage, $page, 'forum.php?mod=group&action=memberlist&op=alluser&fid='.$_G['fid']);
 
 		if($adminlist) {
@@ -562,7 +562,7 @@ if($action == 'index') {
 			} else {
 				$start = 0;
 			}
-			$userlist = table_forum_groupuser::t()->groupuserlist($_G['fid'], '', $perpage, $start, $_GET['srchuser'] ? "AND username like '".addslashes($_GET['srchuser'])."%'" : "AND level='4'");
+			$userlist = table_forum_groupuser::t()->groupuserlist($_G['fid'], '', $perpage, $start, $_GET['srchuser'] ? "AND username like '".addslashes($_GET['srchuser'])."%'" : "AND `level`='4'");
 		} else {
 			$muser = getgpc('muid');
 			$targetlevel = $_GET['targetlevel'];

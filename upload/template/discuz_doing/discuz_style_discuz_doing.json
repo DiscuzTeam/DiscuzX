@@ -1,0 +1,993 @@
+{
+    "Title": "Discuz! Style",
+    "Version": "X5.0",
+    "Time": "2026-11-24 00:00",
+    "From": "Discuz!",
+    "Data": {
+        "styleid": "0",
+        "name": "X5 Light Community Template",
+        "desc": "Paper-textured light community skin: configurable colors, fonts, content width, popup\/inline composer, header\/footer modules and copy in the admin panel; built around record publishing, feeds, top comments, and comments, consistent across desktop and mobile.",
+        "available": "1",
+        "templateid": "0",
+        "extstyle": "",
+        "version": "X5.0",
+        "tplname": "X5 Light Community Template",
+        "directory": ".\/template\/discuz_doing",
+        "copyright": "Discuz!",
+        "style": {
+            "menuhoverbgcolor": "#2e6b56",
+            "menucurbgcolor": "#2e6b56",
+            "lightlink": "#79847d",
+            "floatbgcolor": "#fffefb",
+            "dropmenubgcolor": "#fffefb",
+            "floatmaskbgcolor": "#161a18",
+            "dropmenuborder": "#e6e2d8",
+            "specialbg": "#e8f0ea",
+            "specialborder": "#d9e6dd",
+            "commonbg": "#fffefb",
+            "commonborder": "#e6e2d8",
+            "inputbg": "#fffefb",
+            "stypeid": "1",
+            "inputborderdarkcolor": "#d9d4c7",
+            "headerbgcolor": "",
+            "headerborder": "0",
+            "sidebgcolor": "#f0eee7",
+            "msgfontsize": "15px",
+            "bgcolor": "#f5f3ed",
+            "noticetext": "#2e6b56",
+            "highlightlink": "#1c4738",
+            "link": "#161a18",
+            "lighttext": "#79847d",
+            "midtext": "#5c6a62",
+            "tabletext": "#161a18",
+            "smfontsize": "12px",
+            "threadtitlefont": "\"Noto Serif SC\",\"Songti SC\",Georgia,'Microsoft Yahei',serif",
+            "threadtitlefontsize": "18px",
+            "smfont": "Tahoma,Helvetica,'Microsoft Yahei',sans-serif",
+            "titlebgcolor": "#f0eee7",
+            "fontsize": "15px\/1.75",
+            "font": "-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft Yahei',sans-serif",
+            "styleimgdir": "template\/discuz_doing\/static\/",
+            "imgdir": "",
+            "boardimg": "logo.svg",
+            "searchimg": "",
+            "touchimg": "",
+            "available": "",
+            "headertext": "#161a18",
+            "footertext": "#79847d",
+            "menubgcolor": "#161a18",
+            "menutext": "#f5f3ed",
+            "menuhovertext": "#ffffff",
+            "wrapbg": "#fffefb",
+            "wrapbordercolor": "#e6e2d8",
+            "contentwidth": "1240px",
+            "contentseparate": "#f0eee7",
+            "inputborder": "#d9d4c7",
+            "btnbg": "#2e6b56",
+            "btntxt": "#ffffff",
+            "btnbga": "#1c4738",
+            "btntxta": "#ffffff"
+        },
+        "var": {
+            "template": {
+                "displayorder": "0",
+                "title": "Basic Settings",
+                "description": "",
+                "variable": "template",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "basic_color": {
+                "displayorder": "1",
+                "title": "Colors",
+                "description": "",
+                "variable": "basic_color",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "color_accent": {
+                "displayorder": "2",
+                "title": "Primary Accent Color",
+                "description": "Main color for buttons, links, and active states",
+                "variable": "color_accent",
+                "type": "color",
+                "value": "#2e6b56",
+                "extra": ""
+            },
+            "color_accent_strong": {
+                "displayorder": "3",
+                "title": "Darker Accent Color",
+                "description": "Used for hover and heading emphasis",
+                "variable": "color_accent_strong",
+                "type": "color",
+                "value": "#1c4738",
+                "extra": ""
+            },
+            "color_accent_soft": {
+                "displayorder": "4",
+                "title": "Light Accent Background",
+                "description": "Background for tags, callouts, and light buttons",
+                "variable": "color_accent_soft",
+                "type": "color",
+                "value": "#e8f0ea",
+                "extra": ""
+            },
+            "color_bg": {
+                "displayorder": "5",
+                "title": "Page Background Color",
+                "description": "",
+                "variable": "color_bg",
+                "type": "color",
+                "value": "#f5f3ed",
+                "extra": ""
+            },
+            "color_bg_deep": {
+                "displayorder": "6",
+                "title": "Darker Page Background",
+                "description": "Hover background and separated sections",
+                "variable": "color_bg_deep",
+                "type": "color",
+                "value": "#eeece4",
+                "extra": ""
+            },
+            "color_surface": {
+                "displayorder": "7",
+                "title": "Card Background Color",
+                "description": "",
+                "variable": "color_surface",
+                "type": "color",
+                "value": "#fffefb",
+                "extra": ""
+            },
+            "color_surface_2": {
+                "displayorder": "8",
+                "title": "Inner Card Background",
+                "description": "Input fields, toolbars, and secondary cards",
+                "variable": "color_surface_2",
+                "type": "color",
+                "value": "#faf8f2",
+                "extra": ""
+            },
+            "color_ink": {
+                "displayorder": "9",
+                "title": "Primary Text Color",
+                "description": "",
+                "variable": "color_ink",
+                "type": "color",
+                "value": "#161a18",
+                "extra": ""
+            },
+            "color_muted": {
+                "displayorder": "10",
+                "title": "Secondary Text Color",
+                "description": "",
+                "variable": "color_muted",
+                "type": "color",
+                "value": "#79847d",
+                "extra": ""
+            },
+            "color_line": {
+                "displayorder": "11",
+                "title": "Border Color",
+                "description": "",
+                "variable": "color_line",
+                "type": "color",
+                "value": "#e6e2d8",
+                "extra": ""
+            },
+            "color_line_soft": {
+                "displayorder": "12",
+                "title": "Light Border Color",
+                "description": "Dividers and internal separators",
+                "variable": "color_line_soft",
+                "type": "color",
+                "value": "#efede6",
+                "extra": ""
+            },
+            "color_line_strong": {
+                "displayorder": "13",
+                "title": "Dark Border Color",
+                "description": "Dashed boxes and emphasized borders",
+                "variable": "color_line_strong",
+                "type": "color",
+                "value": "#d9d4c7",
+                "extra": ""
+            },
+            "color_footer_bg": {
+                "displayorder": "14",
+                "title": "Desktop Footer Background",
+                "description": "Dark footer background color",
+                "variable": "color_footer_bg",
+                "type": "color",
+                "value": "#141917",
+                "extra": ""
+            },
+            "color_footer_text": {
+                "displayorder": "15",
+                "title": "Desktop Footer Text",
+                "description": "Base text color for the dark footer",
+                "variable": "color_footer_text",
+                "type": "color",
+                "value": "#b6c1ba",
+                "extra": ""
+            },
+            "basic_font": {
+                "displayorder": "16",
+                "title": "Fonts & Sizes",
+                "description": "",
+                "variable": "basic_font",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "font_display": {
+                "displayorder": "17",
+                "title": "Heading Font",
+                "description": "font-family for serif headings; leave blank to use the default",
+                "variable": "font_display",
+                "type": "text",
+                "value": "\"Noto Serif SC\",\"Songti SC\",\"STSong\",Georgia,\"Times New Roman\",\"SimSun\",serif",
+                "extra": ""
+            },
+            "radius_card": {
+                "displayorder": "18",
+                "title": "Card Corner Radius",
+                "description": "In px; recommended 12-28",
+                "variable": "radius_card",
+                "type": "number",
+                "value": "22",
+                "extra": ""
+            },
+            "pc_content_width": {
+                "displayorder": "19",
+                "title": "Desktop Content Width",
+                "description": "In px; recommended 1120-1440",
+                "variable": "pc_content_width",
+                "type": "number",
+                "value": "1240",
+                "extra": ""
+            },
+            "basic_copy": {
+                "displayorder": "20",
+                "title": "Common Copy",
+                "description": "",
+                "variable": "basic_copy",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "txt_site_sub": {
+                "displayorder": "21",
+                "title": "Brand Subtitle",
+                "description": "Small English text shown below the site name",
+                "variable": "txt_site_sub",
+                "type": "text",
+                "value": "LIGHT COMMUNITY",
+                "extra": ""
+            },
+            "txt_publish_btn": {
+                "displayorder": "22",
+                "title": "Publish Button Text",
+                "description": "Desktop header button",
+                "variable": "txt_publish_btn",
+                "type": "text",
+                "value": "Write a Record",
+                "extra": ""
+            },
+            "txt_publish_title": {
+                "displayorder": "23",
+                "title": "Composer Title",
+                "description": "Shared by the popup, standalone composer, and mobile composer",
+                "variable": "txt_publish_title",
+                "type": "text",
+                "value": "Write a Record",
+                "extra": ""
+            },
+            "txt_publish_desc": {
+                "displayorder": "24",
+                "title": "Composer Description",
+                "description": "Description below the composer title",
+                "variable": "txt_publish_desc",
+                "type": "textarea",
+                "value": "A sentence, a photo, or a video can become a moment on your timeline.",
+                "extra": ""
+            },
+            "txt_search_placeholder": {
+                "displayorder": "25",
+                "title": "Search Placeholder",
+                "description": "Desktop header and mobile search box",
+                "variable": "txt_search_placeholder",
+                "type": "text",
+                "value": "Search records \/ keywords",
+                "extra": ""
+            },
+            "pc": {
+                "displayorder": "30",
+                "title": "Desktop",
+                "description": "",
+                "variable": "pc",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pc_head": {
+                "displayorder": "31",
+                "title": "Header",
+                "description": "",
+                "variable": "pc_head",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "pc_header_fixed": {
+                "displayorder": "32",
+                "title": "Sticky Header",
+                "description": "When disabled, the header scrolls with the page",
+                "variable": "pc_header_fixed",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_nav_show": {
+                "displayorder": "33",
+                "title": "Show Main Navigation",
+                "description": "",
+                "variable": "pc_nav_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_search_show": {
+                "displayorder": "34",
+                "title": "Show Header Search",
+                "description": "",
+                "variable": "pc_search_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_publish_show": {
+                "displayorder": "35",
+                "title": "Show Publish Button",
+                "description": "Publish entry on the right side of the desktop header",
+                "variable": "pc_publish_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_publish_popup": {
+                "displayorder": "36",
+                "title": "Popup Composer",
+                "description": "Select Yes to open a popup from the publish entry; select No to show an inline composer on the record page, where all publish entries focus, and redirect to the standalone composer on pages without one",
+                "variable": "pc_publish_popup",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_notice_show": {
+                "displayorder": "37",
+                "title": "Show Messages Entry",
+                "description": "Notification icon in the desktop header",
+                "variable": "pc_notice_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_user_menu": {
+                "displayorder": "38",
+                "title": "User Dropdown Menu",
+                "description": "When disabled, only the avatar entry is shown",
+                "variable": "pc_user_menu",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_home": {
+                "displayorder": "40",
+                "title": "Record Page",
+                "description": "",
+                "variable": "pc_home",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "pc_hero_show": {
+                "displayorder": "41",
+                "title": "Show Hero Banner",
+                "description": "Title area at the top of the record list",
+                "variable": "pc_hero_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_hero_stats": {
+                "displayorder": "42",
+                "title": "Show Banner Stats",
+                "description": "records \/ recorders \/ updates today",
+                "variable": "pc_hero_stats",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_hero_cta_show": {
+                "displayorder": "43",
+                "title": "Show Banner Publish Button",
+                "description": "",
+                "variable": "pc_hero_cta_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_hero_title": {
+                "displayorder": "44",
+                "title": "Banner Main Title",
+                "description": "Part without the emphasized phrase",
+                "variable": "pc_hero_title",
+                "type": "text",
+                "value": "Capture this moment,",
+                "extra": ""
+            },
+            "pc_hero_title_em": {
+                "displayorder": "45",
+                "title": "Banner Emphasis",
+                "description": "Second half displayed in the accent color",
+                "variable": "pc_hero_title_em",
+                "type": "text",
+                "value": "See each other",
+                "extra": ""
+            },
+            "pc_hero_desc": {
+                "displayorder": "46",
+                "title": "Banner Description",
+                "description": "",
+                "variable": "pc_hero_desc",
+                "type": "textarea",
+                "value": "A sentence, a photo, or a video. Keep your daily life here and see what others are experiencing right now.",
+                "extra": ""
+            },
+            "pc_hero_cta_text": {
+                "displayorder": "47",
+                "title": "Banner Button Text",
+                "description": "",
+                "variable": "pc_hero_cta_text",
+                "type": "text",
+                "value": "Write a Record",
+                "extra": ""
+            },
+            "pc_hero_cta_sub": {
+                "displayorder": "48",
+                "title": "Banner Button Caption",
+                "description": "",
+                "variable": "pc_hero_cta_sub",
+                "type": "text",
+                "value": "Supports images and videos",
+                "extra": ""
+            },
+            "pc_composer_title": {
+                "displayorder": "49",
+                "title": "Inline Composer Title",
+                "description": "Used when the popup composer is disabled",
+                "variable": "pc_composer_title",
+                "type": "text",
+                "value": "Write something",
+                "extra": ""
+            },
+            "pc_composer_desc": {
+                "displayorder": "50",
+                "title": "Inline Composer Description",
+                "description": "",
+                "variable": "pc_composer_desc",
+                "type": "textarea",
+                "value": "A sentence, a photo, or a video can become a record.",
+                "extra": ""
+            },
+            "pc_toolbar_show": {
+                "displayorder": "51",
+                "title": "Show Filter Bar",
+                "description": "Sticky filter bar on the record page",
+                "variable": "pc_toolbar_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_tabs_show": {
+                "displayorder": "52",
+                "title": "Show Filter Tags",
+                "description": "When disabled, only the entry count is kept",
+                "variable": "pc_tabs_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_rail_show": {
+                "displayorder": "53",
+                "title": "Show Right Sidebar",
+                "description": "When disabled, the feed spans the full width",
+                "variable": "pc_rail_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_rail_stats": {
+                "displayorder": "54",
+                "title": "Sidebar: Community Overview",
+                "description": "",
+                "variable": "pc_rail_stats",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_rail_people": {
+                "displayorder": "55",
+                "title": "Sidebar: Active Recorders",
+                "description": "",
+                "variable": "pc_rail_people",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_rail_quick": {
+                "displayorder": "56",
+                "title": "Sidebar: Quick Links",
+                "description": "",
+                "variable": "pc_rail_quick",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_rail_promo": {
+                "displayorder": "57",
+                "title": "Sidebar: Promo Card",
+                "description": "",
+                "variable": "pc_rail_promo",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_rail_promo_title": {
+                "displayorder": "58",
+                "title": "Promo Card Title",
+                "description": "",
+                "variable": "pc_rail_promo_title",
+                "type": "text",
+                "value": "Keep your daily life here",
+                "extra": ""
+            },
+            "pc_rail_promo_desc": {
+                "displayorder": "59",
+                "title": "Promo Card Description",
+                "description": "",
+                "variable": "pc_rail_promo_desc",
+                "type": "textarea",
+                "value": "No chasing trends, no rushing. Write how you feel right now, capture the light on the street — recording itself is the point.",
+                "extra": ""
+            },
+            "pc_rail_promo_btn": {
+                "displayorder": "60",
+                "title": "Promo Card Button Text",
+                "description": "",
+                "variable": "pc_rail_promo_btn",
+                "type": "text",
+                "value": "Post a Record",
+                "extra": ""
+            },
+            "pc_feed_hot": {
+                "displayorder": "61",
+                "title": "Show Top Comments",
+                "description": "Top comment summary in record cards",
+                "variable": "pc_feed_hot",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_feed_like": {
+                "displayorder": "62",
+                "title": "Show Likes",
+                "description": "",
+                "variable": "pc_feed_like",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_feed_share": {
+                "displayorder": "63",
+                "title": "Show Share",
+                "description": "",
+                "variable": "pc_feed_share",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_feed_delete": {
+                "displayorder": "64",
+                "title": "Show Delete",
+                "description": "Visible only to the author and management group",
+                "variable": "pc_feed_delete",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "txt_empty_title": {
+                "displayorder": "65",
+                "title": "Empty State Title",
+                "description": "",
+                "variable": "txt_empty_title",
+                "type": "text",
+                "value": "No records yet",
+                "extra": ""
+            },
+            "txt_empty_desc": {
+                "displayorder": "66",
+                "title": "Empty State Description",
+                "description": "",
+                "variable": "txt_empty_desc",
+                "type": "textarea",
+                "value": "Everyday moments here are waiting for the first record. Be the first to capture this moment.",
+                "extra": ""
+            },
+            "pc_footer": {
+                "displayorder": "70",
+                "title": "Footer",
+                "description": "",
+                "variable": "pc_footer",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "pc_footer_show": {
+                "displayorder": "71",
+                "title": "Show Footer",
+                "description": "",
+                "variable": "pc_footer_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_footer_dark": {
+                "displayorder": "72",
+                "title": "Dark Footer",
+                "description": "When disabled, a light footer is used",
+                "variable": "pc_footer_dark",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_footer_cols": {
+                "displayorder": "73",
+                "title": "Show Footer Link Columns",
+                "description": "Three columns: Records \/ Join \/ Site",
+                "variable": "pc_footer_cols",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_footer_legal": {
+                "displayorder": "74",
+                "title": "Show Copyright & ICP Info",
+                "description": "",
+                "variable": "pc_footer_legal",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pc_footer_debug": {
+                "displayorder": "75",
+                "title": "Show Debug Info",
+                "description": "Processed in \/ queries",
+                "variable": "pc_footer_debug",
+                "type": "radio",
+                "value": "0",
+                "extra": ""
+            },
+            "txt_footer_desc": {
+                "displayorder": "76",
+                "title": "Footer Site Description",
+                "description": "Supports the {bbname} placeholder",
+                "variable": "txt_footer_desc",
+                "type": "textarea",
+                "value": "Capture this moment and see each other. {bbname} is a light community where short words and everyday photos keep life on one timeline.",
+                "extra": ""
+            },
+            "txt_footer_quote": {
+                "displayorder": "77",
+                "title": "Footer Quote",
+                "description": "Leave blank to hide",
+                "variable": "txt_footer_quote",
+                "type": "text",
+                "value": "\" Write down the everyday, and it becomes more than everyday. \"",
+                "extra": ""
+            },
+            "mobile": {
+                "displayorder": "80",
+                "title": "Mobile",
+                "description": "",
+                "variable": "mobile",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "m_page": {
+                "displayorder": "81",
+                "title": "Pages",
+                "description": "",
+                "variable": "m_page",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "m_title": {
+                "displayorder": "82",
+                "title": "Page Title",
+                "description": "Record list top bar title",
+                "variable": "m_title",
+                "type": "text",
+                "value": "Record",
+                "extra": ""
+            },
+            "m_title_sub": {
+                "displayorder": "83",
+                "title": "Page Subtitle",
+                "description": "",
+                "variable": "m_title_sub",
+                "type": "text",
+                "value": "Everyday moments and inspiration",
+                "extra": ""
+            },
+            "m_detail_title": {
+                "displayorder": "84",
+                "title": "Detail Page Title",
+                "description": "",
+                "variable": "m_detail_title",
+                "type": "text",
+                "value": "Record Details",
+                "extra": ""
+            },
+            "m_search_show": {
+                "displayorder": "85",
+                "title": "Show Search",
+                "description": "Top bar search button and drawer",
+                "variable": "m_search_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_notice_show": {
+                "displayorder": "86",
+                "title": "Show Messages Entry",
+                "description": "Top bar message icon",
+                "variable": "m_notice_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_hero_show": {
+                "displayorder": "87",
+                "title": "Show Hero Section",
+                "description": "",
+                "variable": "m_hero_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_hero_stats": {
+                "displayorder": "88",
+                "title": "Show Hero Stats",
+                "description": "",
+                "variable": "m_hero_stats",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_hero_title": {
+                "displayorder": "89",
+                "title": "Hero Main Title",
+                "description": "",
+                "variable": "m_hero_title",
+                "type": "text",
+                "value": "Capture this moment,",
+                "extra": ""
+            },
+            "m_hero_title_em": {
+                "displayorder": "90",
+                "title": "Hero Emphasis",
+                "description": "",
+                "variable": "m_hero_title_em",
+                "type": "text",
+                "value": "See each other",
+                "extra": ""
+            },
+            "m_hero_desc": {
+                "displayorder": "91",
+                "title": "Hero Description",
+                "description": "",
+                "variable": "m_hero_desc",
+                "type": "textarea",
+                "value": "A sentence, a photo, or a video. Keep your daily life here and see what others are experiencing right now.",
+                "extra": ""
+            },
+            "m_tabs_show": {
+                "displayorder": "92",
+                "title": "Show Filter Tags",
+                "description": "",
+                "variable": "m_tabs_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_tab_all": {
+                "displayorder": "93",
+                "title": "Tab: All",
+                "description": "",
+                "variable": "m_tab_all",
+                "type": "text",
+                "value": "All",
+                "extra": ""
+            },
+            "m_tab_me": {
+                "displayorder": "94",
+                "title": "Tab: My Records",
+                "description": "",
+                "variable": "m_tab_me",
+                "type": "text",
+                "value": "My Records",
+                "extra": ""
+            },
+            "m_tab_follow": {
+                "displayorder": "95",
+                "title": "Tab: Following",
+                "description": "",
+                "variable": "m_tab_follow",
+                "type": "text",
+                "value": "Following",
+                "extra": ""
+            },
+            "m_tab_we": {
+                "displayorder": "96",
+                "title": "Tab: Friends",
+                "description": "",
+                "variable": "m_tab_we",
+                "type": "text",
+                "value": "Friends' Records",
+                "extra": ""
+            },
+            "m_feed": {
+                "displayorder": "100",
+                "title": "Publishing & Feed",
+                "description": "",
+                "variable": "m_feed",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "m_composer_show": {
+                "displayorder": "101",
+                "title": "Show Inline Composer",
+                "description": "Quick publish area in the record list",
+                "variable": "m_composer_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_composer_title": {
+                "displayorder": "102",
+                "title": "Inline Composer Title",
+                "description": "",
+                "variable": "m_composer_title",
+                "type": "text",
+                "value": "Write something",
+                "extra": ""
+            },
+            "m_composer_desc": {
+                "displayorder": "103",
+                "title": "Inline Composer Description",
+                "description": "",
+                "variable": "m_composer_desc",
+                "type": "text",
+                "value": "A sentence, a photo, or a video.",
+                "extra": ""
+            },
+            "m_fab_show": {
+                "displayorder": "104",
+                "title": "Show Bottom Bar Publish Button",
+                "description": "Floating publish button in the middle of the bottom navigation",
+                "variable": "m_fab_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_feed_hot": {
+                "displayorder": "105",
+                "title": "Show Top Comments",
+                "description": "",
+                "variable": "m_feed_hot",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_feed_like": {
+                "displayorder": "106",
+                "title": "Show Likes",
+                "description": "",
+                "variable": "m_feed_like",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_feed_share": {
+                "displayorder": "107",
+                "title": "Show Share",
+                "description": "",
+                "variable": "m_feed_share",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_feed_delete": {
+                "displayorder": "108",
+                "title": "Show Delete",
+                "description": "Visible only to the author and management group",
+                "variable": "m_feed_delete",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_nav": {
+                "displayorder": "110",
+                "title": "Bottom Navigation",
+                "description": "",
+                "variable": "m_nav",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "m_nav_show": {
+                "displayorder": "111",
+                "title": "Show Bottom Navigation",
+                "description": "When disabled, the bottom navigation is removed",
+                "variable": "m_nav_show",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "m_nav_home": {
+                "displayorder": "112",
+                "title": "Nav: Records",
+                "description": "",
+                "variable": "m_nav_home",
+                "type": "text",
+                "value": "Record",
+                "extra": ""
+            },
+            "m_nav_discover": {
+                "displayorder": "113",
+                "title": "Nav: Discover",
+                "description": "",
+                "variable": "m_nav_discover",
+                "type": "text",
+                "value": "Discover",
+                "extra": ""
+            },
+            "m_nav_message": {
+                "displayorder": "114",
+                "title": "Nav: Messages",
+                "description": "",
+                "variable": "m_nav_message",
+                "type": "text",
+                "value": "Messages",
+                "extra": ""
+            },
+            "m_nav_me": {
+                "displayorder": "115",
+                "title": "Nav: Me",
+                "description": "",
+                "variable": "m_nav_me",
+                "type": "text",
+                "value": "Me",
+                "extra": ""
+            }
+        },
+        "diy": []
+    }
+}

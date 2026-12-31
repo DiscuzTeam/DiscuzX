@@ -1,0 +1,537 @@
+/* ==========================================================================
+   discuz_note · 基础层
+   纸感、发丝线、衬线标题。所有颜色与尺寸来自 common/nb_cfg.php 注入的 CSS 变量。
+   ========================================================================== */
+
+:root {
+	--nb-accent: #b4552d;
+	--nb-accent-deep: #8c3f1f;
+	--nb-accent-soft: #f6ece3;
+	--nb-paper: #f7f4ee;
+	--nb-paper-deep: #efeae0;
+	--nb-surface: #fffdf9;
+	--nb-surface-2: #faf7f1;
+	--nb-ink: #1e1a16;
+	--nb-ink-2: #463f36;
+	--nb-muted: #8a8177;
+	--nb-line: #e5ded1;
+	--nb-line-soft: #efe9de;
+	--nb-footer-bg: #1b1815;
+	--nb-footer-text: #a9a096;
+	--nb-serif: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
+	--nb-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft Yahei", sans-serif;
+	--nb-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+	--nb-width: 1180px;
+	--nb-measure: 700px;
+	--nb-radius: 3px;
+	--nb-gap: 40px;
+}
+
+body.nb-body {
+	min-width: 0;
+	margin: 0;
+	background: var(--nb-paper);
+	color: var(--nb-ink);
+	font-family: var(--nb-sans);
+	font-size: 15px;
+	line-height: 1.7;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+}
+
+body.nb-body *,
+body.nb-body *::before,
+body.nb-body *::after {
+	box-sizing: border-box;
+}
+
+body.nb-body img {
+	max-width: 100%;
+	height: auto;
+	border-style: none;
+}
+
+body.nb-body a {
+	color: var(--nb-ink-2);
+	text-decoration: none;
+	transition: color .16s ease;
+}
+
+body.nb-body a:hover {
+	color: var(--nb-accent);
+}
+
+body.nb-body ::selection {
+	background: var(--nb-accent-soft);
+	color: var(--nb-accent-deep);
+}
+
+/* 键盘焦点：去掉浏览器/默认的描边框，输入类控件改用边框色 + 柔光晕表达 */
+body.nb-body :focus-visible {
+	outline: 0 none;
+	outline-offset: 0;
+}
+
+body.nb-body a:focus-visible,
+body.nb-body button:focus-visible,
+body.nb-body .nb-btn:focus-visible,
+body.nb-body [tabindex]:focus-visible {
+	outline: 0 none;
+	box-shadow: none;
+}
+
+body.nb-body input:focus-visible,
+body.nb-body textarea:focus-visible,
+body.nb-body select:focus-visible {
+	outline: 0 none;
+	border-color: var(--nb-accent);
+	box-shadow: 0 0 0 3px rgba(180, 85, 45, .12);
+}
+
+body.nb-body input[type="checkbox"]:focus-visible,
+body.nb-body input[type="radio"]:focus-visible {
+	outline: 0 none;
+	box-shadow: 0 0 0 3px rgba(180, 85, 45, .18);
+}
+
+body.nb-body button {
+	font-family: inherit;
+}
+
+/* 页面容器 ------------------------------------------------------------- */
+.nb-shell {
+	width: 100%;
+	max-width: var(--nb-width);
+	margin: 0 auto;
+	padding: 0 32px;
+}
+
+.nb-page {
+	padding: 34px 0 96px;
+}
+
+.nb-page--tight {
+	padding-top: 22px;
+}
+
+/* #wp 由 common/footer.php 闭合，这里解除默认固定宽度 */
+#wp.nb-wp {
+	width: 100%;
+	max-width: none;
+	padding: 0;
+	background: transparent;
+}
+
+/* 排版原子 ------------------------------------------------------------- */
+.nb-serif {
+	font-family: var(--nb-serif);
+}
+
+.nb-eyebrow {
+	display: inline-block;
+	margin: 0;
+	color: var(--nb-accent);
+	font-family: var(--nb-sans);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: .18em;
+	text-transform: uppercase;
+}
+
+.nb-muted {
+	color: var(--nb-muted);
+}
+
+.nb-line-rule {
+	display: block;
+	height: 1px;
+	margin: 0;
+	border: 0;
+	background: var(--nb-line);
+}
+
+.nb-dot {
+	display: inline-block;
+	margin: 0 8px;
+	color: var(--nb-line);
+	vertical-align: 1px;
+}
+
+.nb-clamp-2,
+.nb-clamp-3 {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.nb-clamp-2 {
+	-webkit-line-clamp: 2;
+}
+
+.nb-clamp-3 {
+	-webkit-line-clamp: 3;
+}
+
+/* 按钮 ----------------------------------------------------------------- */
+.nb-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	height: 38px;
+	margin: 0;
+	padding: 0 18px;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	background: var(--nb-accent);
+	color: #fff !important;
+	font-family: var(--nb-sans);
+	font-size: 13.5px;
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: .02em;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.nb-btn:hover {
+	background: var(--nb-accent-deep);
+	color: #fff !important;
+}
+
+.nb-btn svg {
+	width: 15px;
+	height: 15px;
+	flex: 0 0 auto;
+}
+
+.nb-btn--ghost {
+	border-color: var(--nb-line);
+	background: transparent;
+	color: var(--nb-ink-2) !important;
+}
+
+.nb-btn--ghost:hover {
+	border-color: var(--nb-accent);
+	background: transparent;
+	color: var(--nb-accent) !important;
+}
+
+.nb-btn--ink {
+	background: var(--nb-ink);
+	color: var(--nb-paper) !important;
+}
+
+.nb-btn--ink:hover {
+	background: #000;
+	color: #fff !important;
+}
+
+.nb-btn--sm {
+	height: 32px;
+	padding: 0 14px;
+	font-size: 12.5px;
+}
+
+.nb-btn--block {
+	width: 100%;
+}
+
+.nb-link-more {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	color: var(--nb-muted);
+	font-size: 12.5px;
+	letter-spacing: .02em;
+}
+
+.nb-link-more::after {
+	content: "→";
+	transition: transform .18s ease;
+}
+
+.nb-link-more:hover::after {
+	transform: translateX(3px);
+}
+
+/* 标签 / 分类 chip ----------------------------------------------------- */
+.nb-chip {
+	display: inline-flex;
+	align-items: center;
+	height: 25px;
+	padding: 0 11px;
+	border: 1px solid var(--nb-line);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--nb-muted);
+	font-family: var(--nb-sans);
+	font-size: 12px;
+	line-height: 1;
+	letter-spacing: .02em;
+	white-space: nowrap;
+}
+
+.nb-chip:hover,
+.nb-chip.is-active {
+	border-color: var(--nb-accent);
+	color: var(--nb-accent);
+}
+
+.nb-chip--solid {
+	border-color: transparent;
+	background: var(--nb-paper-deep);
+	color: var(--nb-ink-2);
+}
+
+/* 头像 ----------------------------------------------------------------- */
+.nb-avatar {
+	display: block;
+	flex: 0 0 auto;
+	overflow: hidden;
+	border-radius: 50%;
+	background: var(--nb-paper-deep);
+}
+
+.nb-avatar img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.nb-avatar--xs {
+	width: 22px;
+	height: 22px;
+}
+
+.nb-avatar--sm {
+	width: 30px;
+	height: 30px;
+}
+
+.nb-avatar--md {
+	width: 42px;
+	height: 42px;
+}
+
+.nb-avatar--lg {
+	width: 76px;
+	height: 76px;
+}
+
+/* 元信息行 ------------------------------------------------------------- */
+.nb-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	color: var(--nb-muted);
+	font-size: 12.5px;
+	line-height: 1.6;
+}
+
+.nb-meta a {
+	color: var(--nb-muted);
+}
+
+.nb-meta a:hover {
+	color: var(--nb-accent);
+}
+
+.nb-meta-sep {
+	width: 3px;
+	height: 3px;
+	border-radius: 50%;
+	background: var(--nb-line);
+}
+
+/* 卡片 ----------------------------------------------------------------- */
+.nb-card {
+	border: 1px solid var(--nb-line);
+	border-radius: var(--nb-radius);
+	background: var(--nb-surface);
+}
+
+.nb-panel {
+	border: 1px solid var(--nb-line);
+	border-radius: var(--nb-radius);
+	background: var(--nb-surface);
+	padding: 22px 22px 20px;
+}
+
+.nb-panel__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0 0 14px;
+}
+
+.nb-panel__title {
+	margin: 0;
+	color: var(--nb-ink);
+	font-family: var(--nb-sans);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+}
+
+.nb-panel__title .nb-cn {
+	font-family: var(--nb-serif);
+	font-size: 15px;
+	letter-spacing: .04em;
+	text-transform: none;
+}
+
+/* 表单 ----------------------------------------------------------------- */
+.nb-field,
+body.nb-body input.nb-input,
+body.nb-body textarea.nb-input {
+	width: 100%;
+	padding: 10px 13px;
+	border: 1px solid var(--nb-line);
+	border-radius: var(--nb-radius);
+	background: var(--nb-surface);
+	color: var(--nb-ink);
+	font-family: var(--nb-sans);
+	font-size: 14px;
+	line-height: 1.7;
+	box-shadow: none;
+	outline: none;
+	transition: border-color .18s ease, background .18s ease;
+}
+
+body.nb-body textarea.nb-input {
+	min-height: 110px;
+	resize: vertical;
+}
+
+body.nb-body .nb-input:focus {
+	border-color: var(--nb-accent);
+	background: var(--nb-surface);
+	box-shadow: none;
+}
+
+body.nb-body .nb-input::placeholder {
+	color: #b3aa9f;
+}
+
+/* 分页（Discuz multi() 输出） ------------------------------------------ */
+body.nb-body .pg {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	margin: 34px 0 0;
+	padding: 0;
+	text-align: center;
+}
+
+body.nb-body .pg a,
+body.nb-body .pg strong,
+body.nb-body .pg label {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 34px;
+	height: 34px;
+	padding: 0 10px;
+	border: 1px solid var(--nb-line);
+	border-radius: var(--nb-radius);
+	background: var(--nb-surface);
+	color: var(--nb-ink-2);
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1;
+	text-decoration: none;
+}
+
+body.nb-body .pg a:hover {
+	border-color: var(--nb-accent);
+	color: var(--nb-accent);
+}
+
+body.nb-body .pg strong {
+	border-color: var(--nb-ink);
+	background: var(--nb-ink);
+	color: var(--nb-paper);
+	font-weight: 500;
+}
+
+body.nb-body .pg label {
+	gap: 4px;
+	padding: 0 8px;
+	border-color: transparent;
+	background: transparent;
+	color: var(--nb-muted);
+	font-size: 12px;
+}
+
+body.nb-body .pg label .px {
+	width: 44px;
+	height: 26px;
+	padding: 0 6px;
+	border: 1px solid var(--nb-line);
+	border-radius: var(--nb-radius);
+	background: var(--nb-surface);
+	color: var(--nb-ink);
+	font-size: 12px;
+	line-height: 1;
+	text-align: center;
+}
+
+/* 空态 ----------------------------------------------------------------- */
+.nb-empty {
+	padding: 76px 24px;
+	border: 1px dashed var(--nb-line);
+	border-radius: var(--nb-radius);
+	background: var(--nb-surface-2);
+	text-align: center;
+}
+
+.nb-empty__title {
+	margin: 0 0 10px;
+	color: var(--nb-ink);
+	font-family: var(--nb-serif);
+	font-size: 24px;
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+.nb-empty__desc {
+	margin: 0 0 22px;
+	color: var(--nb-muted);
+	font-size: 13.5px;
+}
+
+/* DIY 区域占位 --------------------------------------------------------- */
+body.nb-body .area {
+	min-height: 0;
+}
+
+body.nb-body #diy1:not(:empty),
+body.nb-body #diy3:not(:empty),
+body.nb-body #diycontenttop:not(:empty),
+body.nb-body #diycontentbottom:not(:empty) {
+	margin-bottom: 26px;
+}
+
+/* 屏幕阅读器 ----------------------------------------------------------- */
+.nb-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}

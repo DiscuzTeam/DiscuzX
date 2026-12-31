@@ -1,0 +1,570 @@
+{
+    "Title": "Discuz! Style",
+    "Version": "X5.0",
+    "Time": "2026-11-25 00:00",
+    "From": "Discuz!",
+    "Data": {
+        "styleid": "0",
+        "name": "X5 Portal Template",
+        "desc": "Magazine-style skin for portal mode: portal homepage, channel lists, article details, and topic pages, plus profile, settings, notifications, and site-wide dialogs. Unified visuals on desktop and mobile, with visual toggles and copy settings in the admin panel.",
+        "available": "1",
+        "templateid": "0",
+        "extstyle": "",
+        "version": "X5.0",
+        "tplname": "X5 Portal Template",
+        "directory": ".\/template\/discuz_portal",
+        "copyright": "Discuz!",
+        "style": {
+            "menuhoverbgcolor": "#14283f",
+            "menucurbgcolor": "#14283f",
+            "lightlink": "#78828f",
+            "floatbgcolor": "#ffffff",
+            "dropmenubgcolor": "#ffffff",
+            "floatmaskbgcolor": "#0f1720",
+            "dropmenuborder": "#e4e8ee",
+            "specialbg": "#f2f4f7",
+            "specialborder": "#e4e8ee",
+            "commonbg": "#ffffff",
+            "commonborder": "#e4e8ee",
+            "inputbg": "#ffffff",
+            "stypeid": "1",
+            "inputborderdarkcolor": "#ccd4de",
+            "headerbgcolor": "",
+            "headerborder": "0",
+            "sidebgcolor": "#f2f4f7",
+            "msgfontsize": "15px",
+            "bgcolor": "#f5f6f8",
+            "noticetext": "#b3401f",
+            "highlightlink": "#14283f",
+            "link": "#1a2430",
+            "lighttext": "#78828f",
+            "midtext": "#4e5b6a",
+            "tabletext": "#1a2430",
+            "smfontsize": "12px",
+            "threadtitlefont": "Georgia,'Songti SC','Noto Serif SC',serif",
+            "threadtitlefontsize": "22px",
+            "smfont": "-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft Yahei',sans-serif",
+            "titlebgcolor": "#f2f4f7",
+            "fontsize": "15px\/1.7",
+            "font": "-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft Yahei',sans-serif",
+            "styleimgdir": "template\/discuz_portal\/static\/",
+            "imgdir": "",
+            "boardimg": "logo.svg",
+            "searchimg": "",
+            "touchimg": "logo.svg",
+            "available": "",
+            "headertext": "#1a2430",
+            "footertext": "#78828f",
+            "menubgcolor": "#14283f",
+            "menutext": "#e8ecf2",
+            "menuhovertext": "#ffffff",
+            "wrapbg": "#ffffff",
+            "wrapbordercolor": "#e4e8ee",
+            "contentwidth": "1200px",
+            "contentseparate": "#f2f4f7",
+            "inputborder": "#ccd4de",
+            "btnbg": "#b3401f",
+            "btntxt": "#ffffff",
+            "btnbga": "#8f3115",
+            "btntxta": "#ffffff"
+        },
+        "var": {
+            "pt_ui_page": {
+                "displayorder": "0",
+                "title": "Colors & Layout",
+                "description": "Template accent color, container width, and corner radius; changes apply immediately to both desktop and mobile",
+                "variable": "pt_ui_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_accent": {
+                "displayorder": "1",
+                "title": "Accent Color",
+                "description": "Color for buttons, tags, and emphasized text; default #b3401f",
+                "variable": "pt_accent",
+                "type": "color",
+                "value": "#b3401f",
+                "extra": ""
+            },
+            "pt_ink": {
+                "displayorder": "2",
+                "title": "Body Ink Color",
+                "description": "Main color for headings and body text; default #1a2430",
+                "variable": "pt_ink",
+                "type": "color",
+                "value": "#1a2430",
+                "extra": ""
+            },
+            "pt_bg": {
+                "displayorder": "3",
+                "title": "Page Background Color",
+                "description": "Site-wide page background; default #f5f6f8",
+                "variable": "pt_bg",
+                "type": "color",
+                "value": "#f5f6f8",
+                "extra": ""
+            },
+            "pt_line": {
+                "displayorder": "4",
+                "title": "Border Color",
+                "description": "Color for cards, tables, and dividers; default #e4e8ee",
+                "variable": "pt_line",
+                "type": "color",
+                "value": "#e4e8ee",
+                "extra": ""
+            },
+            "pt_width": {
+                "displayorder": "5",
+                "title": "Container Width",
+                "description": "Maximum desktop content width in px; default 1200",
+                "variable": "pt_width",
+                "type": "number",
+                "value": "1200",
+                "extra": ""
+            },
+            "pt_radius": {
+                "displayorder": "6",
+                "title": "Corner Radius",
+                "description": "Corner radius for cards and panels in px; default 14",
+                "variable": "pt_radius",
+                "type": "number",
+                "value": "14",
+                "extra": ""
+            },
+            "pt_serif": {
+                "displayorder": "7",
+                "title": "Use Serif Headings",
+                "description": "Use a serif family for headings and article body for a magazine feel. Select No to use sans-serif throughout",
+                "variable": "pt_serif",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_brand_page": {
+                "displayorder": "10",
+                "title": "Site Header",
+                "description": "",
+                "variable": "pt_brand_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_logo_text": {
+                "displayorder": "11",
+                "title": "Logo Text",
+                "description": "Leave blank to use the logo image from style settings; enter text to show a text logo",
+                "variable": "pt_logo_text",
+                "type": "text",
+                "value": "",
+                "extra": ""
+            },
+            "pt_slogan": {
+                "displayorder": "12",
+                "title": "Logo Subtitle",
+                "description": "One-line caption below or beside the logo text; leave blank to hide",
+                "variable": "pt_slogan",
+                "type": "text",
+                "value": "Capture what deserves to be seen",
+                "extra": ""
+            },
+            "pt_header_search": {
+                "displayorder": "13",
+                "title": "Header Search Box",
+                "description": "Show site-wide search in the header",
+                "variable": "pt_header_search",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_header_sticky": {
+                "displayorder": "14",
+                "title": "Sticky Navigation",
+                "description": "Main navigation stays fixed at the top when scrolling up",
+                "variable": "pt_header_sticky",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_header_topbar": {
+                "displayorder": "15",
+                "title": "Top Toolbar",
+                "description": "Show the small top toolbar (site navigation and quick links)",
+                "variable": "pt_header_topbar",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_nav_num": {
+                "displayorder": "16",
+                "title": "Main Navigation Item Limit",
+                "description": "Maximum number of main navigation items; the rest go under \"More\"; default 8",
+                "variable": "pt_nav_num",
+                "type": "number",
+                "value": "8",
+                "extra": ""
+            },
+            "pt_publish": {
+                "displayorder": "17",
+                "title": "Header Submit Button",
+                "description": "Show the submit entry in the header",
+                "variable": "pt_publish",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_publish_text": {
+                "displayorder": "18",
+                "title": "Submit Button Text",
+                "description": "Leave blank to display \"Submit\"",
+                "variable": "pt_publish_text",
+                "type": "text",
+                "value": "Submit Article",
+                "extra": ""
+            },
+            "pt_home_page": {
+                "displayorder": "20",
+                "title": "Portal Homepage",
+                "description": "",
+                "variable": "pt_home_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_home_hero": {
+                "displayorder": "21",
+                "title": "Featured Headline",
+                "description": "Show the latest headline article at the top of the homepage",
+                "variable": "pt_home_hero",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_home_hero_style": {
+                "displayorder": "22",
+                "title": "Headline Style",
+                "description": "Choose how the headline area is displayed",
+                "variable": "pt_home_hero_style",
+                "type": "select",
+                "value": "2",
+                "extra": "1 = Full-width image\n2 = Image left, text right\n3 = Text only"
+            },
+            "pt_home_grid": {
+                "displayorder": "23",
+                "title": "Card Columns",
+                "description": "Number of article cards per row on the homepage; default 3",
+                "variable": "pt_home_grid",
+                "type": "number",
+                "value": "3",
+                "extra": ""
+            },
+            "pt_home_sections": {
+                "displayorder": "24",
+                "title": "Channel Section Count",
+                "description": "Number of channel sections on the homepage; default 3; 0 disables sections",
+                "variable": "pt_home_sections",
+                "type": "number",
+                "value": "3",
+                "extra": ""
+            },
+            "pt_home_section_num": {
+                "displayorder": "25",
+                "title": "Articles per Channel",
+                "description": "Number of articles shown in each homepage channel section; default 4",
+                "variable": "pt_home_section_num",
+                "type": "number",
+                "value": "4",
+                "extra": ""
+            },
+            "pt_home_sidebar": {
+                "displayorder": "26",
+                "title": "Homepage Sidebar",
+                "description": "Show the right sidebar on the homepage",
+                "variable": "pt_home_sidebar",
+                "type": "radio",
+                "value": "0",
+                "extra": ""
+            },
+            "pt_home_pic": {
+                "displayorder": "27",
+                "title": "Show Article Thumbnails",
+                "description": "Show article images in lists and cards",
+                "variable": "pt_home_pic",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_home_summary": {
+                "displayorder": "28",
+                "title": "Show Article Summaries",
+                "description": "Show article excerpts in lists and cards",
+                "variable": "pt_home_summary",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_more_text": {
+                "displayorder": "29",
+                "title": "\"More\" Link Text",
+                "description": "Link text to the right of channel section titles; leave blank for \"More\"",
+                "variable": "pt_more_text",
+                "type": "text",
+                "value": "View All",
+                "extra": ""
+            },
+            "pt_channel_page": {
+                "displayorder": "30",
+                "title": "Channel Page",
+                "description": "",
+                "variable": "pt_channel_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_list_style": {
+                "displayorder": "31",
+                "title": "Channel Article Layout",
+                "description": "Choose how articles are displayed on channel pages",
+                "variable": "pt_list_style",
+                "type": "select",
+                "value": "1",
+                "extra": "1 = Image & text list\n2 = Card grid"
+            },
+            "pt_list_thumb": {
+                "displayorder": "32",
+                "title": "List Thumbnails",
+                "description": "Show thumbnails in image & text lists",
+                "variable": "pt_list_thumb",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_list_sidebar": {
+                "displayorder": "33",
+                "title": "Channel Sidebar",
+                "description": "Show the right sidebar on channel pages",
+                "variable": "pt_list_sidebar",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_list_num": {
+                "displayorder": "34",
+                "title": "Sidebar Recommended Count",
+                "description": "Number of \"Latest Articles\" in the channel and article sidebars; default 8",
+                "variable": "pt_list_num",
+                "type": "number",
+                "value": "8",
+                "extra": ""
+            },
+            "pt_article_page": {
+                "displayorder": "40",
+                "title": "Article Detail Page",
+                "description": "",
+                "variable": "pt_article_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_view_width": {
+                "displayorder": "41",
+                "title": "Article Reading Width",
+                "description": "Maximum article body width in px; default 760",
+                "variable": "pt_view_width",
+                "type": "number",
+                "value": "760",
+                "extra": ""
+            },
+            "pt_view_meta": {
+                "displayorder": "42",
+                "title": "Article Info Bar",
+                "description": "Show publish time, author, views, comments, etc.",
+                "variable": "pt_view_meta",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_author": {
+                "displayorder": "43",
+                "title": "Author Card",
+                "description": "Show an author info card below the article body",
+                "variable": "pt_view_author",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_share": {
+                "displayorder": "44",
+                "title": "Bookmark & Share",
+                "description": "Show bookmark, share, invite, and other action buttons",
+                "variable": "pt_view_share",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_prevnext": {
+                "displayorder": "45",
+                "title": "Previous \/ Next",
+                "description": "Show navigation to adjacent articles",
+                "variable": "pt_view_prevnext",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_tags": {
+                "displayorder": "46",
+                "title": "Article Tags",
+                "description": "Show article tags",
+                "variable": "pt_view_tags",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_related": {
+                "displayorder": "47",
+                "title": "Related Reading",
+                "description": "Show related article recommendations",
+                "variable": "pt_view_related",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_comment": {
+                "displayorder": "48",
+                "title": "Article Comments",
+                "description": "Show the comment section (also controlled by the channel's \"Allow Comments\" setting)",
+                "variable": "pt_view_comment",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_view_sidebar": {
+                "displayorder": "49",
+                "title": "Article Sidebar",
+                "description": "Show the right sidebar on article pages",
+                "variable": "pt_view_sidebar",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_footer_page": {
+                "displayorder": "50",
+                "title": "Site Footer",
+                "description": "",
+                "variable": "pt_footer_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_footer_about": {
+                "displayorder": "51",
+                "title": "Footer Site Intro",
+                "description": "Description shown in the first footer column",
+                "variable": "pt_footer_about",
+                "type": "textarea",
+                "value": "Content on this site is maintained by the editorial team; please contact us for republishing permission.",
+                "extra": ""
+            },
+            "pt_footer_links": {
+                "displayorder": "52",
+                "title": "Footer Links",
+                "description": "One link per line in the format Name|URL, e.g. About Us|about.php",
+                "variable": "pt_footer_links",
+                "type": "textarea",
+                "value": "About Us|about.php\nContact|contact.php\nSubmission Guidelines|portal.php?mod=portalcp&ac=article",
+                "extra": ""
+            },
+            "pt_footer_qr": {
+                "displayorder": "53",
+                "title": "Footer QR Code",
+                "description": "Upload a QR code image; leave blank to hide",
+                "variable": "pt_footer_qr",
+                "type": "uploadimage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_footer_qrtext": {
+                "displayorder": "54",
+                "title": "QR Code Caption",
+                "description": "Caption below the QR code",
+                "variable": "pt_footer_qrtext",
+                "type": "text",
+                "value": "Scan to Follow",
+                "extra": ""
+            },
+            "pt_footer_copyright": {
+                "displayorder": "55",
+                "title": "Footer Copyright",
+                "description": "Leave blank to show the system default copyright",
+                "variable": "pt_footer_copyright",
+                "type": "text",
+                "value": "",
+                "extra": ""
+            },
+            "pt_footer_top": {
+                "displayorder": "56",
+                "title": "Back to Top Button",
+                "description": "Show the back-to-top button in the bottom right",
+                "variable": "pt_footer_top",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_member_page": {
+                "displayorder": "60",
+                "title": "User Center",
+                "description": "",
+                "variable": "pt_member_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_space_cover": {
+                "displayorder": "61",
+                "title": "Profile Header Banner",
+                "description": "Use a dark banner area at the top of the profile page",
+                "variable": "pt_space_cover",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_space_side": {
+                "displayorder": "62",
+                "title": "Profile Sidebar",
+                "description": "Show quick action cards on the right of the profile page",
+                "variable": "pt_space_side",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "pt_notice_style": {
+                "displayorder": "63",
+                "title": "Notification List Style",
+                "description": "How notifications are displayed on the notification page",
+                "variable": "pt_notice_style",
+                "type": "select",
+                "value": "1",
+                "extra": "1 = Card list\n2 = Compact timeline"
+            },
+            "pt_extra_page": {
+                "displayorder": "70",
+                "title": "Advanced",
+                "description": "",
+                "variable": "pt_extra_page",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "pt_custom_css": {
+                "displayorder": "71",
+                "title": "Custom CSS",
+                "description": "Custom styles appended to pages; use only for fine-tuning",
+                "variable": "pt_custom_css",
+                "type": "textarea",
+                "value": "",
+                "extra": ""
+            }
+        },
+        "diy": []
+    }
+}

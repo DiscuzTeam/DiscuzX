@@ -83,6 +83,7 @@ $actives = [$_GET['view'] => ' class="a"'];
 
 $tagid = empty($_GET['tagid']) ? 0 : intval($_GET['tagid']);
 $doid = empty($_GET['doid']) ? 0 : intval($_GET['doid']);
+$isdoingdetail = !$tagid && $doid > 0;
 $all_doids = $clist = $newdoids = [];
 $pricount = 0;
 if($doid) {
@@ -137,6 +138,8 @@ if($count) {
 			$dolist[] = $value;
 		}
 	}
+	// 记录长文：合并标题/价格/付费人数，并剥离 fields 中的正文；仅详情页携带全文
+	doing_article_attach($dolist, $_G['uid'], null, $isdoingdetail);
 }
 if($doid && is_numeric($doid)) {
 	$dovalue = empty($dolist) ? [] : $dolist[0];
@@ -166,11 +169,35 @@ foreach ($dolist as &$dv) {
 }
 unset($dv);
 
+// 记录辩论：批量聚合正反论点的点赞得分与当前用户立场，再覆盖到每条记录
+$debate_doids = [];
+foreach($dolist as $dv) {
+	if(empty($dv['status']) && !empty($dv['fields']['debate'])) {
+		$debate_doids[] = $dv['doid'];
+	}
+}
+if($debate_doids) {
+	$debate_stat = table_home_docomment::t()->fetch_debate_stat_by_doids($debate_doids, $_G['uid']);
+	foreach($dolist as &$dv) {
+		if(empty($dv['status']) && !empty($dv['fields']['debate'])) {
+			$dv['debate'] = doing_debate_format($dv['fields']['debate'], $_G['uid'], isset($debate_stat[$dv['doid']]) ? $debate_stat[$dv['doid']] : [], $dv['uid']);
+		}
+	}
+	unset($dv);
+}
+
 // 列表页外透每条记录最热门的前3条一级评论（单条详情页无需外透，本身展示完整评论）
 // 注意：列表模式下 $doid 为 0（empty 默认值），标签页为数组，单条查看为正整数
 $hotcomment_count = [];
 if (empty($doid) && !empty($all_doids)) {
 	$hotcomments = table_home_docomment::t()->fetch_hot_top_by_doids($all_doids, 3);
+	$hot_docids = array_column($hotcomments, 'id');
+	$hot_recommend_status = $_G['uid'] && $hot_docids ? table_home_docomment_recomend_log::t()->fetch_all_by_docids_uid($hot_docids, $_G['uid']) : [];
+	foreach($hotcomments as &$cm) {
+		$cm['recomends'] = intval($cm['recomends']);
+		$cm['recommendstatus'] = !empty($hot_recommend_status[$cm['id']]) ? 1 : 0;
+	}
+	unset($cm);
 	foreach ($hotcomments as $cm) {
 		$dv_hot[$cm['doid']][] = $cm;
 	}

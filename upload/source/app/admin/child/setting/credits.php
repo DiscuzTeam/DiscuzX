@@ -41,11 +41,11 @@ if(submitcheck('settingsubmit')) {
 	}
 	unset($settingnew['lowerlimit']);
 
-	if(isset($settingnew['creditsformula']) && isset($settingnew['extcredits']) && isset($settingnew['initcredits']) && isset($settingnew['creditstrans']) && isset($settingnew['creditstax'])) {
-		if(empty($settingnew['creditsformula']) || !checkformulacredits($settingnew['creditsformula'])) {
-			cpmsg('setting_creditsformula_invalid', '', 'error');
-		}
+	if(isset($settingnew['creditsformula']) && (!is_string($settingnew['creditsformula']) || empty($settingnew['creditsformula']) || !checkformulacredits($settingnew['creditsformula']))) {
+		cpmsg('setting_creditsformula_invalid', '', 'error');
+	}
 
+	if(isset($settingnew['creditsformula']) && isset($settingnew['extcredits']) && isset($settingnew['initcredits']) && isset($settingnew['creditstrans']) && isset($settingnew['creditstax'])) {
 		$extcreditsarray = [];
 		if(is_array($settingnew['extcredits'])) {
 			foreach($settingnew['extcredits'] as $key => $value) {

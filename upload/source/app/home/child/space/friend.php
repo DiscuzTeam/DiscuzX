@@ -126,6 +126,11 @@ if($_GET['view'] == 'online') {
 		$backlist = table_home_blacklist::t()->fetch_all_by_uid($space['uid'], $start, $perpage);
 		$members = table_common_member::t()->fetch_all(array_keys($backlist));
 		foreach($backlist as $buid => $value) {
+			// 之前删除用户时没有清理 home_blacklist，已有数据中可能留有已删除用户的记录；
+			// common_member 查不到时 array_merge(…, null) 在 PHP 8 会报错，整个黑名单页打不开
+			if(empty($members[$buid])) {
+				continue;
+			}
 			$value = array_merge($value, $members[$buid]);
 			$value['isfriend'] = 0;
 			$fuids[] = $value['uid'];

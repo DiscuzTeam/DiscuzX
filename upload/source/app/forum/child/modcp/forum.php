@@ -195,7 +195,7 @@ if($_G['fid'] && $_G['forum']['ismoderator']) {
 			$start = ($page - 1) * $perpage;
 			$multipage = multi($membernum, $perpage, $page, $url);
 
-			$alluserlist = table_forum_groupuser::t()->groupuserlist($_G['fid'], '', $perpage, $start, "AND level>'0'");
+			$alluserlist = table_forum_groupuser::t()->groupuserlist($_G['fid'], '', $perpage, $start, "AND `level`>'0'");
 		}
 	}
 }

@@ -55,6 +55,33 @@ class table_common_member_crime extends discuz_table {
 		}
 	}
 
+	public function fetch_uid_cursor_by_cid($cid, $action, $limit, $groupids = []) {
+		$cid = intval($cid);
+		$limit = intval($limit);
+		if($limit < 1) {
+			return [];
+		}
+		$wheresql = [];
+		if($action) {
+			$wheresql[] = DB::field('action', $action);
+		}
+		if($cid) {
+			$wheresql[] = DB::field('cid', $cid, '<');
+		}
+		$joinsql = '';
+		if($groupids) {
+			$joinsql = 'INNER JOIN '.DB::table('common_member').' m ON m.uid=c.uid ';
+			$wheresql[] = DB::field('groupid', $groupids);
+		}
+		$wheresql = $wheresql ? 'WHERE '.implode(' AND ', $wheresql) : '';
+		$query = DB::query('SELECT c.uid, MAX(c.cid) AS cid FROM %t c '.$joinsql.$wheresql.' GROUP BY c.uid ORDER BY cid DESC '.DB::limit($limit), [$this->_table]);
+		$return = [];
+		while($row = DB::fetch($query)) {
+			$return[] = ['uid' => intval($row['uid']), 'cid' => intval($row['cid'])];
+		}
+		return $return;
+	}
+
 	public function delete_by_uid($uids) {
 		if(!$uids) {
 			return null;

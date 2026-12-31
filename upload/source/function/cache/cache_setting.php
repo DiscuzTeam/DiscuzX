@@ -534,8 +534,6 @@ function build_cache_setting() {
 		}
 	}
 
-	$data['witframe_plugins'] = witframe_plugin::getSettingValue();
-
 	$data['output'] = $output;
 
 	$data['parseflv'] = get_cachedata_discuzcode_parseflv($data['mediasetting'], $data['plugins']);

@@ -346,6 +346,9 @@ EOF;
 			}
 			if(!empty($doids)) {
 				table_common_moderate::t()->delete_moderate($doids, 'doid');
+				// 记录长文：删除前按配置退还买家积分并扣回作者收入
+				require_once libfile('function/doing');
+				doing_article_refund_by_doids($doids);
 			}
 			table_home_doing::t()->delete_by_uid($member['uid']);
 			table_common_member_field_home::t()->update($member['uid'], ['recentnote' => '', 'spacenote' => '']);

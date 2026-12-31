@@ -413,10 +413,10 @@ CREATE TABLE pre_common_admincp_menu_platform
 ) ENGINE = InnoDB;
 
 ALTER TABLE `pre_common_member_profile`
-	ADD COLUMN fields json NOT NULL AFTER `field8`;
+	ADD COLUMN fields json AFTER `field8`;
 
 ALTER TABLE `pre_common_member_profile_history`
-	ADD COLUMN fields json NOT NULL AFTER `field8`;
+	ADD COLUMN fields json AFTER `field8`;
 
 DROP TABLE IF EXISTS pre_common_stylevar_extra;
 CREATE TABLE pre_common_stylevar_extra

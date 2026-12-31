@@ -13,8 +13,22 @@ if(!defined('IN_DISCUZ')) {
 @set_time_limit(0);
 
 function istpldir($dir) {
-	$tplRoot = DISCUZ_TEMPLATE();
-	return is_dir($tplRoot.$dir) && !in_array(substr($dir, -1, 1), ['/', '\\']);
+	if(!is_string($dir) || $dir === '' || str_contains($dir, "\0") || in_array(substr($dir, -1, 1), ['/', '\\'], true)) {
+		return false;
+	}
+	$tplRoot = realpath(DISCUZ_TEMPLATE());
+	$tplDir = realpath(DISCUZ_TEMPLATE($dir));
+	if($tplRoot === false || $tplDir === false || !is_dir($tplDir)) {
+		return false;
+	}
+	$tplRoot = rtrim(str_replace('\\', '/', $tplRoot), '/').'/';
+	$tplDir = str_replace('\\', '/', $tplDir);
+	return str_starts_with(strtolower($tplDir.'/'), strtolower($tplRoot));
+}
+
+function stylevar_name_is_reserved($variable) {
+	static $reserved = ['VERHASH', 'STYLEID', 'IMGDIR', 'STATICURL', 'CHARSET', 'FORMHASH', 'CURMODULE', 'TIMESTAMP', 'ADMINSCRIPT', 'LF', 'DISCUZ_VERSION'];
+	return is_string($variable) && in_array(strtoupper($variable), $reserved, true);
 }
 
 function isplugindir($dir) {

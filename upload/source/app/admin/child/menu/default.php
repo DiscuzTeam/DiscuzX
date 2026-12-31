@@ -66,6 +66,7 @@ class menu_default {
 		$menu['style'] = [
 			['menu_setting_customnav', 'nav'],
 			['menu_setting_styles', 'setting_styles', 0, '', '', ['setting_threadprofile']],
+			['menu_setting_modes', 'modes', 0, 'isfounder'],
 			['menu_posting_smilies', 'smilies'],
 			['menu_click', 'click'],
 			['menu_thread_stamp', 'misc_stamp'],
@@ -148,7 +149,6 @@ class menu_default {
 			['menu_diytemplate', 'diytemplate'],
 			['menu_block', 'block'],
 			['menu_blockstyle', 'blockstyle'],
-			['menu_blockxml', 'blockxml'],
 			['menu_portalpermission', 'portalpermission'],
 		];
 

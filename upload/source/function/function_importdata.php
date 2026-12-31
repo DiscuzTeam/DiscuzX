@@ -35,7 +35,7 @@ function import_smilies() {
 	return $renamed;
 }
 
-function import_styles($ignoreversion = 1, $dir = '', $restoreid = 0, $updatecache = 1, $validate = 1, $returnonly = 0, $setdefault = 0) {
+function import_styles($ignoreversion = 1, $dir = '', $restoreid = 0, $updatecache = 1, $validate = 1, $returnonly = 0, $setdefault = 0, $skinonly = 0) {
 	global $_G, $importtxt, $stylearray;
 	if(empty($dir)) {
 		$stylearrays = [getimportdata('Discuz! Style')];
@@ -138,6 +138,9 @@ function import_styles($ignoreversion = 1, $dir = '', $restoreid = 0, $updatecac
 			}
 			foreach($stylearray['style'] as $variable => $substitute) {
 				if(!isset($stylevars[$variable])) {
+					if(stylevar_name_is_reserved($variable) && !in_array($variable, ['imgdir', 'stypeid', 'available'], true)) {
+						cpmsg('styles_edit_variable_illegal', 'action=styles', 'error');
+					}
 					$substitute = @dhtmlspecialchars($substitute);
 					table_common_stylevar::t()->insert(['styleid' => $styleidnew, 'variable' => $variable, 'substitute' => $substitute]);
 				}
@@ -174,7 +177,7 @@ function import_styles($ignoreversion = 1, $dir = '', $restoreid = 0, $updatecac
 				$stylearray['var'][$var['variable']] = $var;
 			}
 
-			if(!empty($stylearray['forumportal'])) {
+			if(!$skinonly && !empty($stylearray['forumportal'])) {
 				$forumportal = &$_G['setting']['forumportal'];
 				$froms = [];
 				foreach($forumportal['navList'] as $row) {
@@ -190,7 +193,7 @@ function import_styles($ignoreversion = 1, $dir = '', $restoreid = 0, $updatecac
 				table_common_setting::t()->update_batch(['forumportal' => $forumportal]);
 			}
 
-			if(!empty($stylearray['defaultindex'])) {
+			if(!$skinonly && !empty($stylearray['defaultindex'])) {
 				$exists = 0;
 				foreach(table_common_nav::t()->fetch_all_by_navtype(0) as $nav) {
 					if($nav['url'] == $stylearray['defaultindex']) {
@@ -236,11 +239,11 @@ function import_styles($ignoreversion = 1, $dir = '', $restoreid = 0, $updatecac
 				}
 			}
 
-			if($setdefault) {
+			if($setdefault && !$skinonly) {
 				$stylearray['setting']['styleid'] = $styleidnew;
 			}
 
-			if(!empty($stylearray['setting'])) {
+			if($dir && !$skinonly && !empty($stylearray['setting'])) {
 				table_common_setting::t()->update_batch($stylearray['setting']);
 			}
 
@@ -316,58 +319,6 @@ function import_diy_file($tpldir, $importfile, $primaltplname, $targettplname) {
 		$arr['layoutdata'] = $diycontent['layoutdata'];
 		$arr['style'] = $diycontent['style'];
 		save_diy_data($tpldir, $primaltplname, $targettplname, $arr, true);
-	}
-}
-
-function import_block($xmlurl, $clientid, $xmlkey = '', $signtype = '', $ignoreversion = 1, $update = 0) {
-	global $_G, $importtxt;
-	$_GET['importtype'] = $_GET['importtxt'] = '';
-	$xmlurl = strip_tags($xmlurl);
-	$clientid = strip_tags($clientid);
-	$xmlkey = strip_tags($xmlkey);
-	$parse = parse_url($xmlurl);
-	if(!empty($parse['host'])) {
-		$queryarr = explode('&', $parse['query']);
-		$para = [];
-		foreach($queryarr as $value) {
-			$k = $v = '';
-			list($k, $v) = explode('=', $value);
-			if(!empty($k) && !empty($v)) {
-				$para[$k] = $v;
-			}
-		}
-		$para['clientid'] = $clientid;
-		$para['op'] = 'getconfig';
-		$para['charset'] = CHARSET;
-		$signurl = create_sign_url($para, $xmlkey, $signtype);
-		$pos = strpos($xmlurl, '?');
-		$pos = $pos === false ? strlen($xmlurl) : $pos;
-		$signurl = substr($xmlurl, 0, $pos).'?'.$signurl;
-		$importtxt = @dfsockopen($signurl);
-	} else {
-		$importtxt = @implode('', file($xmlurl));
-	}
-	$blockarrays = getimportdata('Discuz! Block', 0);
-	if(empty($blockarrays['name']) || empty($blockarrays['fields']) || empty($blockarrays['getsetting'])) {
-		cpmsg(cplang('import_data_typeinvalid').cplang($importtxt), '', 'error');
-	}
-	require_once libfile('function/cloudaddons');
-	if(empty($ignoreversion) && !versioncompatible($blockarrays['version'])) {
-		cpmsg(cplang('blockxml_import_version_invalid'), '', 'error', ['cur_version' => $blockarrays['version'], 'set_version' => $_G['setting']['version']]);
-	}
-	$data = [
-		'name' => dhtmlspecialchars($blockarrays['name']),
-		'version' => dhtmlspecialchars($blockarrays['version']),
-		'url' => $xmlurl,
-		'clientid' => $clientid,
-		'key' => $xmlkey,
-		'signtype' => !empty($signtype) ? 'MD5' : '',
-		'data' => serialize($blockarrays)
-	];
-	if(!$update) {
-		table_common_block_xml::t()->insert($data);
-	} else {
-		table_common_block_xml::t()->update($update, $data);
 	}
 }
 

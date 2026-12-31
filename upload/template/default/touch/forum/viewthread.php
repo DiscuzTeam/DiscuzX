@@ -26,6 +26,9 @@
 	<!--{loop $postlist $post}-->
 	<!--{eval $needhiddenreply = ($hiddenreplies && $_G['uid'] != $post['authorid'] && $_G['uid'] != $_G['forum_thread']['authorid'] && !$post['first'] && !$_G['forum']['ismoderator']);}-->
 	<!--{hook/viewthread_posttop_mobile $postcount}-->
+	<!--{if $post['first'] && $_G['forum_threadstamp']}-->
+	<div class="threadstamp_layer"><img src="{STATICURL}image/stamp/{$_G['forum_threadstamp']['url']}" title="{$_G['forum_threadstamp']['text']}" alt="{$_G['forum_threadstamp']['text']}" /></div>
+	<!--{/if}-->
 	<div class="plc cl" id="pid$post['pid']">
 		<div class="avatar"><!--{if !$post['authorid'] || $post['anonymous']}--><!--{avatar(0, 'small')}--><!--{else}--><!--{avatar($post['authorid'], 'small')}--><!--{/if}--></div>
 		<div class="display pi<!--{if $post['first']}--> pione<!--{/if}-->">

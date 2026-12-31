@@ -510,7 +510,7 @@ function show_sysinfo() {
 	require_once DISCUZ_ROOT.'./source/mitframe_version.php';
 	showboxrow('', $dc, [
 		cplang('home_mitframe_version'),
-		'<i class="mitframe_gray"></i> '.MITFRAME_VERSION_NAME.' '.MITFRAME_VERSION,
+		'<i class="mitframe_gray"></i> '.MITFRAME_VERSION_NAME.' Core '.MITFRAME_VERSION,
 	]);
 	showboxrow('', $dc, [
 		cplang('home_sys_lang'),
@@ -638,9 +638,9 @@ function show_hotthreads() {
 
 function show_forever_thanks() {
 	$copyRightMessage = [
-		'Copyright',
-		'China Hefei Erdao Network Technology Co., Ltd.',
-		'China Tencent Technology (Beijing) Co.',
+		'&#x7248;&#x6743;&#x6240;&#x6709;',
+		'&#x5408;&#x80A5;&#x8D30;&#x9053;&#x7F51;&#x7EDC;&#x79D1;&#x6280;&#x6709;&#x9650;&#x516C;&#x53F8;',
+		'&#x817E;&#x8BAF;&#x79D1;&#x6280;&#xFF08;&#x5317;&#x4EAC;&#xFF09;&#x6709;&#x9650;&#x516C;&#x53F8;',
 	];
 	$gitTeamStr = '';
 	$gitTeam = [

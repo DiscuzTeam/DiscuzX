@@ -34,7 +34,7 @@ class image {
 
 		$this->param = [
 			'imagelib' => $_G['setting']['imagelib'],
-			'imageimpath' => $_G['setting']['imageimpath'],
+			'imageimpath' => $_G['setting']['imageimpath'] ?? '',
 			'thumbquality' => $_G['setting']['thumbquality'],
 			'watermarkstatus' => dunserialize($_G['setting']['watermarkstatus']),
 			'watermarkminwidth' => dunserialize($_G['setting']['watermarkminwidth']),
@@ -139,7 +139,7 @@ class image {
 			$this->tmpfile = $source = tempnam($_G['setting']['attachdir'].'./temp/', 'tmpimg_');
 			$oss = null;
 			$oss_config = getglobal('setting/oss');
-			if(!$data && $source !== FALSE && $_G['setting']['ftp']['on'] == 2) { //Èç¹û¶ÁÈ¡²»ÁËÎÄ¼þÄÚÈÝ£¬²¢ÇÒÊÇµÚÈý·½ÔÆ´æ´¢,ÄÇÃ´¶Ô·½¿ÉÄÜÉèÖÃÁË·ÀµÁÁ´£¬Ö±½ÓÏÂÔØÎÄ¼þÄÚÈÝÔÙÊÔÒ»°Ñ¡£
+			if(!$data && $source !== FALSE && $_G['setting']['ftp']['on'] == 2) { //å¦‚æžœè¯»å–ä¸äº†æ–‡ä»¶å†…å®¹ï¼Œå¹¶ä¸”æ˜¯ç¬¬ä¸‰æ–¹äº‘å­˜å‚¨,é‚£ä¹ˆå¯¹æ–¹å¯èƒ½è®¾ç½®äº†é˜²ç›—é“¾ï¼Œç›´æŽ¥ä¸‹è½½æ–‡ä»¶å†…å®¹å†è¯•ä¸€æŠŠã€‚
 				$oss_config['oss_key'] = authcode($oss_config['oss_key'], 'DECODE', md5(getglobal('config/security/authkey')));
 				$oss = oss::loadOSS($oss_config);
 				$object = str_starts_with($parse['path'], '/') ? substr($parse['path'], 1) : $parse['path'];
@@ -167,6 +167,8 @@ class image {
 			return -2;
 		}
 
+		$this->imginfo['size'] = (int)@filesize($source);
+
 		$imginfo = @getimagesize($source);
 		if($imginfo === FALSE) {
 			return -1;
@@ -177,6 +179,10 @@ class image {
 		$this->imginfo['width'] = $imginfo[0];
 		$this->imginfo['height'] = $imginfo[1];
 		$this->imginfo['mime'] = $imginfo['mime'];
+		$this->imginfo['orientation'] = $this->detectOrientation($source);
+		if($this->imginfo['orientation'] >= 5 && $this->imginfo['orientation'] <= 8) {
+			[$this->imginfo['width'], $this->imginfo['height']] = [$this->imginfo['height'], $this->imginfo['width']];
+		}
 		$this->libmethod = $this->param['imagelib'];
 		if(!$this->param['imagelib'] && $this->extension['gd']) {
 			$this->libmethod = 0;
@@ -216,7 +222,7 @@ class image {
 			if(!($fp = @fopen($source, 'rb'))) {
 				return -2;
 			}
-			$content = fread($fp, $this->imginfo['size']);
+			$content = $this->imginfo['size'] > 0 ? fread($fp, $this->imginfo['size']) : '';
 			fclose($fp);
 			$this->imginfo['animated'] = !str_contains($content, 'NETSCAPE2.0') ? 0 : 1;
 		} elseif(!$this->libmethod && $this->imginfo['mime'] == 'image/webp') {
@@ -263,25 +269,28 @@ class image {
 	function sizevalue($method) {
 		$x = $y = $w = $h = 0;
 		if($method > 0) {
-			$imgratio = $this->imginfo['width'] / $this->imginfo['height'];
-			$thumbratio = $this->param['thumbwidth'] / $this->param['thumbheight'];
-			if($imgratio >= 1 && $imgratio >= $thumbratio || $imgratio < 1 && $imgratio > $thumbratio) {
-				$h = $this->imginfo['height'];
-				$w = $h * $thumbratio;
-				$x = ($this->imginfo['width'] - $thumbratio * $this->imginfo['height']) / 2;
-			} elseif($imgratio >= 1 && $imgratio <= $thumbratio || $imgratio < 1 && $imgratio <= $thumbratio) {
-				$w = $this->imginfo['width'];
-				$h = $w / $thumbratio;
+			$imgwidth = $this->imginfo['width'];
+			$imgheight = $this->imginfo['height'];
+			$thumbwidth = max(1, $this->param['thumbwidth']);
+			$thumbheight = max(1, $this->param['thumbheight']);
+			if($imgwidth * $thumbheight > $imgheight * $thumbwidth) {
+				$h = $imgheight;
+				$w = max(1, min($imgwidth, (int)round($h * $thumbwidth / $thumbheight)));
+				$x = (int)floor(($imgwidth - $w) / 2);
+			} else {
+				$w = $imgwidth;
+				$h = max(1, min($imgheight, (int)round($w * $thumbheight / $thumbwidth)));
+				$y = (int)floor(($imgheight - $h) / 2);
 			}
 		} else {
 			$x_ratio = $this->param['thumbwidth'] / $this->imginfo['width'];
 			$y_ratio = $this->param['thumbheight'] / $this->imginfo['height'];
 			if(($x_ratio * $this->imginfo['height']) < $this->param['thumbheight']) {
-				$h = ceil($x_ratio * $this->imginfo['height']);
-				$w = $this->param['thumbwidth'];
+				$h = (int)ceil($x_ratio * $this->imginfo['height']);
+				$w = (int)$this->param['thumbwidth'];
 			} else {
-				$w = ceil($y_ratio * $this->imginfo['width']);
-				$h = $this->param['thumbheight'];
+				$w = (int)ceil($y_ratio * $this->imginfo['width']);
+				$h = (int)$this->param['thumbheight'];
 			}
 		}
 		return [$x, $y, $w, $h];
@@ -302,7 +311,104 @@ class image {
 				return -1;
 			}
 		}
+		$im = $this->fixOrientation($im);
+		return $im ? $im : -1;
+	}
+
+	function detectOrientation($source) {
+		if(!isset($this->imginfo['mime']) || $this->imginfo['mime'] != 'image/jpeg' || !function_exists('exif_read_data')) {
+			return 1;
+		}
+		$exif = @exif_read_data($source, 'IFD0');
+		$orientation = !empty($exif['Orientation']) ? intval($exif['Orientation']) : 1;
+		return $orientation >= 1 && $orientation <= 8 ? $orientation : 1;
+	}
+
+	function fixOrientation($im) {
+		$orientation = !empty($this->imginfo['orientation']) ? intval($this->imginfo['orientation']) : 1;
+		if($orientation <= 1 || $orientation > 8 || !function_exists('imagerotate')) {
+			return $im;
+		}
+		switch($orientation) {
+			case 2:
+				if(function_exists('imageflip')) {
+					imageflip($im, IMG_FLIP_HORIZONTAL);
+				}
+				break;
+			case 3:
+				$rotated = @imagerotate($im, 180, 0);
+				if($rotated) {
+					imagedestroy($im);
+					$im = $rotated;
+				}
+				break;
+			case 4:
+				if(function_exists('imageflip')) {
+					imageflip($im, IMG_FLIP_VERTICAL);
+				}
+				break;
+			case 5:
+				$rotated = @imagerotate($im, 270, 0);
+				if($rotated) {
+					imagedestroy($im);
+					$im = $rotated;
+					if(function_exists('imageflip')) {
+						imageflip($im, IMG_FLIP_HORIZONTAL);
+					}
+				}
+				break;
+			case 6:
+				$rotated = @imagerotate($im, 270, 0);
+				if($rotated) {
+					imagedestroy($im);
+					$im = $rotated;
+				}
+				break;
+			case 7:
+				$rotated = @imagerotate($im, 90, 0);
+				if($rotated) {
+					imagedestroy($im);
+					$im = $rotated;
+					if(function_exists('imageflip')) {
+						imageflip($im, IMG_FLIP_HORIZONTAL);
+					}
+				}
+				break;
+			case 8:
+				$rotated = @imagerotate($im, 90, 0);
+				if($rotated) {
+					imagedestroy($im);
+					$im = $rotated;
+				}
+				break;
+		}
 		return $im;
+	}
+
+	function resampleImage($dst_photo, $src_photo, $srcx, $srcy, $srcwidth, $srcheight, $dstwidth, $dstheight) {
+		$dstwidth = intval($dstwidth);
+		$dstheight = intval($dstheight);
+		$srcwidth = intval($srcwidth);
+		$srcheight = intval($srcheight);
+		if($dstwidth <= 0 || $dstheight <= 0 || $srcwidth <= 0 || $srcheight <= 0) {
+			return false;
+		}
+		if($srcwidth > $dstwidth * 2 || $srcheight > $dstheight * 2) {
+			$midwidth = $dstwidth * 2;
+			$midheight = $dstheight * 2;
+			$mid_photo = imagecreatetruecolor($midwidth, $midheight);
+			if($mid_photo) {
+				if($this->imginfo['mime'] == 'image/png') {
+					imagealphablending($mid_photo, false);
+					imagesavealpha($mid_photo, true);
+				}
+				imagecopyresampled($mid_photo, $src_photo, 0, 0, $srcx, $srcy, $midwidth, $midheight, $srcwidth, $srcheight);
+				imagecopyresampled($dst_photo, $mid_photo, 0, 0, 0, 0, $dstwidth, $dstheight, $midwidth, $midheight);
+				imagedestroy($mid_photo);
+				return true;
+			}
+		}
+		return imagecopyresampled($dst_photo, $src_photo, 0, 0, $srcx, $srcy, $dstwidth, $dstheight, $srcwidth, $srcheight);
 	}
 
 	function Thumb_GD() {
@@ -315,9 +421,10 @@ class image {
 		if($attach_photo < 0) {
 			return $attach_photo;
 		}
-		if($this->imginfo['mime'] != 'image/png') {
+		if($this->imginfo['mime'] == 'image/gif') {
 			$copy_photo = imagecreatetruecolor($this->imginfo['width'], $this->imginfo['height']);
 			imagecopy($copy_photo, $attach_photo, 0, 0, 0, 0, $this->imginfo['width'], $this->imginfo['height']);
+			imagedestroy($attach_photo);
 			$attach_photo = $copy_photo;
 		}
 
@@ -327,7 +434,7 @@ class image {
 			case 1:
 				if($this->imginfo['width'] >= $this->param['thumbwidth'] || $this->imginfo['height'] >= $this->param['thumbheight']) {
 					$thumb = [];
-					list(, , $thumb['width'], $thumb['height']) = $this->sizevalue(0);
+					[, , $thumb['width'], $thumb['height']] = $this->sizevalue(0);
 					$cx = $this->imginfo['width'];
 					$cy = $this->imginfo['height'];
 					$thumb_photo = imagecreatetruecolor($thumb['width'], $thumb['height']);
@@ -335,21 +442,19 @@ class image {
 						imagealphablending($thumb_photo, false);
 						imagesavealpha($thumb_photo, true);
 					}
-					imagecopyresampled($thumb_photo, $attach_photo, 0, 0, 0, 0, $thumb['width'], $thumb['height'], $cx, $cy);
+					$this->resampleImage($thumb_photo, $attach_photo, 0, 0, $cx, $cy, $thumb['width'], $thumb['height']);
 				}
 				break;
 			case 'fixwr':
 			case 2:
 				if(!($this->imginfo['width'] <= $this->param['thumbwidth'] || $this->imginfo['height'] <= $this->param['thumbheight'])) {
-					list($startx, $starty, $cutw, $cuth) = $this->sizevalue(1);
-					$dst_photo = imagecreatetruecolor($cutw, $cuth);
-					imagecopymerge($dst_photo, $attach_photo, 0, 0, $startx, $starty, $cutw, $cuth, 100);
+					[$startx, $starty, $cutw, $cuth] = $this->sizevalue(1);
 					$thumb_photo = imagecreatetruecolor($this->param['thumbwidth'], $this->param['thumbheight']);
 					if($this->imginfo['mime'] == 'image/png') {
 						imagealphablending($thumb_photo, false);
 						imagesavealpha($thumb_photo, true);
 					}
-					imagecopyresampled($thumb_photo, $dst_photo, 0, 0, 0, 0, $this->param['thumbwidth'], $this->param['thumbheight'], $cutw, $cuth);
+					$this->resampleImage($thumb_photo, $attach_photo, $startx, $starty, $cutw, $cuth, $this->param['thumbwidth'], $this->param['thumbheight']);
 				} else {
 					$thumb_photo = imagecreatetruecolor($this->param['thumbwidth'], $this->param['thumbheight']);
 					if($this->imginfo['mime'] == 'image/png') {
@@ -358,8 +463,8 @@ class image {
 					}
 					$bgcolor = imagecolorallocate($thumb_photo, 255, 255, 255);
 					imagefill($thumb_photo, 0, 0, $bgcolor);
-					$startx = ($this->param['thumbwidth'] - $this->imginfo['width']) / 2;
-					$starty = ($this->param['thumbheight'] - $this->imginfo['height']) / 2;
+					$startx = (int)round(($this->param['thumbwidth'] - $this->imginfo['width']) / 2);
+					$starty = (int)round(($this->param['thumbheight'] - $this->imginfo['height']) / 2);
 					imagecopymerge($thumb_photo, $attach_photo, $startx, $starty, 0, 0, $this->imginfo['width'], $this->imginfo['height'], 100);
 				}
 				break;
@@ -371,8 +476,11 @@ class image {
 			} else {
 				@$imagefunc($thumb_photo, $this->target);
 			}
+			imagedestroy($thumb_photo);
+			imagedestroy($attach_photo);
 			return 1;
 		} else {
+			imagedestroy($attach_photo);
 			return 0;
 		}
 	}
@@ -387,6 +495,7 @@ class image {
 				if($this->imginfo['width'] >= $this->param['thumbwidth'] || $this->imginfo['height'] >= $this->param['thumbheight']) {
 					$im = new Imagick();
 					$im->readImage(realpath($this->source));
+					$this->autoOrientImagick($im);
 					$im->setImageCompressionQuality($this->param['thumbquality']);
 					$im->thumbnailImage($this->param['thumbwidth'], $this->param['thumbheight'], true);
 					if(!$im->writeImage($this->target)) {
@@ -399,9 +508,10 @@ class image {
 			case 'fixwr':
 			case 2:
 				if(!($this->imginfo['width'] <= $this->param['thumbwidth'] || $this->imginfo['height'] <= $this->param['thumbheight'])) {
-					list($startx, $starty, $cutw, $cuth) = $this->sizevalue(1);
+					[$startx, $starty, $cutw, $cuth] = $this->sizevalue(1);
 					$im = new Imagick();
 					$im->readImage(realpath($this->source));
+					$this->autoOrientImagick($im);
 					$im->setImageCompressionQuality($this->param['thumbquality']);
 					$im->cropImage($cutw, $cuth, $startx, $starty);
 					if(!$im->writeImage($this->target)) {
@@ -422,32 +532,32 @@ class image {
 					}
 					$im->destroy();
 				} else {
-					$startx = -($this->param['thumbwidth'] - $this->imginfo['width']) / 2;
-					$starty = -($this->param['thumbheight'] - $this->imginfo['height']) / 2;
-
 					$im = new Imagick();
-					$im->readImage(realpath($this->source));
+					$im->newImage($this->param['thumbwidth'], $this->param['thumbheight'], new ImagickPixel('white'));
+					$src = new Imagick();
+					$src->readImage(realpath($this->source));
+					$this->autoOrientImagick($src);
+					$startx = (int)round(($this->param['thumbwidth'] - $this->imginfo['width']) / 2);
+					$starty = (int)round(($this->param['thumbheight'] - $this->imginfo['height']) / 2);
+					$im->compositeImage($src, Imagick::COMPOSITE_OVER, $startx, $starty);
 					$im->setImageCompressionQuality($this->param['thumbquality']);
-					$im->cropImage($this->param['thumbwidth'], $this->param['thumbheight'], $startx, $starty);
 					if(!$im->writeImage($this->target)) {
+						$src->destroy();
 						$im->destroy();
 						return -3;
 					}
-
-					$im->readImage(realpath($this->target));
-					$im->setImageCompressionQuality($this->param['thumbquality']);
-					$im->thumbnailImage($this->param['thumbwidth'], $this->param['thumbheight']);
-					$im->setGravity(Imagick::GRAVITY_CENTER);
-					$im->extentImage($this->param['thumbwidth'], $this->param['thumbheight'], 0, 0);
-					if(!$im->writeImage($this->target)) {
-						$im->destroy();
-						return -3;
-					}
+					$src->destroy();
 					$im->destroy();
 				}
 				break;
 		}
 		return 1;
+	}
+
+	function autoOrientImagick($im) {
+		if(!empty($this->imginfo['orientation']) && $this->imginfo['orientation'] > 1 && method_exists($im, 'autoOrient')) {
+			$im->autoOrient();
+		}
 	}
 
 	function Cropper_GD() {
@@ -466,6 +576,7 @@ class image {
 	function Cropper_IM() {
 		$im = new Imagick();
 		$im->readImage(realpath($this->source));
+		$this->autoOrientImagick($im);
 		$im->cropImage($this->param['srcwidth'], $this->param['srcheight'], $this->param['srcx'], $this->param['srcy']);
 		$im->thumbnailImage($this->param['dstwidth'], $this->param['dstheight']);
 
@@ -495,7 +606,7 @@ class image {
 			if(!$watermark_logo) {
 				return 0;
 			}
-			list($logo_w, $logo_h) = $watermarkinfo;
+			[$logo_w, $logo_h] = $watermarkinfo;
 		} else {
 			if(!function_exists('imagettfbbox') || !function_exists('imagettftext') || !function_exists('imagecolorallocate')) {
 				return -4;
@@ -553,6 +664,8 @@ class image {
 					$y = $this->imginfo['height'] - $logo_h - 5;
 					break;
 			}
+			$x = round($x);
+			$y = round($y);
 			if($this->imginfo['mime'] != 'image/png') {
 				$color_photo = imagecreatetruecolor($this->imginfo['width'], $this->imginfo['height']);
 			}
@@ -626,83 +739,148 @@ class image {
 
 		if($this->param['watermarktype'][$type] != 'text') {
 			$watermark = new Imagick(realpath($this->param['watermarkfile'][$type]));
+			$opacity = 1.0;
 			if($this->param['watermarktype'][$type] != 'png' && $this->param['watermarktrans'][$type] != '100') {
-				$watermark->setImageOpacity($this->param['watermarktrans'][$type]);
+				$opacity = $this->param['watermarktrans'][$type] / 100;
 			}
 			if($this->imginfo['mime'] == 'image/gif') {
+				$watermark->destroy();
 				return 0;
 			}
 
 			$canvas = new Imagick(realpath($this->source));
+			$this->autoOrientImagick($canvas);
 			$canvas->setImageCompressionQuality($this->param['watermarkquality'][$type]);
+
+			$wmW = $watermark->getImageWidth();
+			$wmH = $watermark->getImageHeight();
+			$tempWm = new Imagick();
+			$tempWm->newImage($wmW, $wmH, new ImagickPixel('transparent'));
+			if($opacity < 1.0) {
+				$watermark->setImageAlphaChannel(Imagick::ALPHACHANNEL_ACTIVATE);
+				$watermark->evaluateImage(Imagick::EVALUATE_MULTIPLY, $opacity, Imagick::CHANNEL_ALPHA);
+			}
+			$tempWm->compositeImage($watermark, Imagick::COMPOSITE_OVER, 0, 0);
 
 			$dw = new ImagickDraw();
 			$dw->setGravity($gravity);
-			$dw->composite($watermark->getImageCompose(), 0, 0, 0, 0, $watermark);
+			$dw->composite($tempWm->getImageCompose(), 0, 0, 0, 0, $tempWm);
 			$canvas->drawImage($dw);
 
 			$result = $canvas->writeImage($this->target);
+
+			$dw->destroy();
+			$tempWm->destroy();
 			$watermark->destroy();
 			$canvas->destroy();
-			$dw->destroy();
 
 			if(!$result) {
 				return -3;
 			}
 		} else {
-			$watermarktextcvt = escapeshellcmd(pack('H*', $this->param['watermarktext']['text'][$type]));
+			$txtRaw = pack('H*', $this->param['watermarktext']['text'][$type]);
 			$angle = -$this->param['watermarktext']['angle'][$type];
-			$translate = $this->param['watermarktext']['translatex'][$type] || $this->param['watermarktext']['translatey'][$type] ? ' translate '.intval($this->param['watermarktext']['translatex'][$type]).','.intval($this->param['watermarktext']['translatey'][$type]) : '';
-			$skewX = $this->param['watermarktext']['skewx'][$type] ? ' skewX '.intval($this->param['watermarktext']['skewx'][$type]) : '';
-			$skewY = $this->param['watermarktext']['skewy'][$type] ? ' skewY '.intval($this->param['watermarktext']['skewy'][$type]) : '';
+
+			$tx = (int)$this->param['watermarktext']['translatex'][$type];
+			$ty = (int)$this->param['watermarktext']['translatey'][$type];
+			$skX = (float)$this->param['watermarktext']['skewx'][$type];
+			$skY = (float)$this->param['watermarktext']['skewy'][$type];
+
+			$opacity = 1.0;
+			if($this->param['watermarktrans'][$type] != '100') {
+				$opacity = $this->param['watermarktrans'][$type] / 100;
+			}
+
+			$shadowColor = $this->normalizeColor($this->param['watermarktext']['shadowcolor'][$type] ?? '', '#000000');
+			$fontColorInput = trim((string)($this->param['watermarktext']['fontcolor'][$type] ?? ''));
+			if($fontColorInput === '') {
+				$fontColorInput = $this->param['watermarktext']['color'][$type] ?? '';
+			}
+			$fontColor = $this->normalizeColor($fontColorInput, '#ffffff');
 
 			$canvas = new Imagick(realpath($this->source));
+			$this->autoOrientImagick($canvas);
+			$srcW = $canvas->getImageWidth();
+			$srcH = $canvas->getImageHeight();
 			$canvas->setImageCompressionQuality($this->param['watermarkquality'][$type]);
+
+			$textLayer = new Imagick();
+			$textLayer->newImage($srcW, $srcH, new ImagickPixel('transparent'));
+			$fontSize = $this->param['watermarktext']['size'][$type];
+
+			if(($this->param['watermarktext']['shadowx'][$type] || $this->param['watermarktext']['shadowy'][$type]) && !empty($this->param['watermarktext']['shadowcolor'][$type])) {
+				$dwShadow = new ImagickDraw();
+				$dwShadow->setFont($this->param['watermarktext']['fontpath'][$type]);
+				$dwShadow->setFontSize($fontSize);
+				$dwShadow->setFillColor($shadowColor);
+				$dwShadow->setGravity($gravity);
+				if($tx || $ty) $dwShadow->translate($tx, $ty);
+				if($skX) $dwShadow->skewX($skX);
+				if($skY) $dwShadow->skewY($skY);
+				$sx = $this->param['watermarktext']['shadowx'][$type];
+				$sy = $this->param['watermarktext']['shadowy'][$type];
+				$dwShadow->annotation($sx, $sy, $txtRaw);
+				$textLayer->drawImage($dwShadow);
+				$dwShadow->destroy();
+			}
 
 			$dw = new ImagickDraw();
 			$dw->setFont($this->param['watermarktext']['fontpath'][$type]);
-			$dw->setFontSize($this->param['watermarktext']['size'][$type]);
-
-			if(($this->param['watermarktext']['shadowx'][$type] || $this->param['watermarktext']['shadowy'][$type]) && $this->param['watermarktext']['shadowcolor'][$type]) {
-				$dw->setFillColor(new ImagickPixel($this->param['watermarktext']['shadowcolor'][$type]));
-				$dw->setGravity($gravity);
-				if($translate) {
-					$dw->translate($this->param['watermarktext']['translatex'][$type], $this->param['watermarktext']['translatey'][$type]);
-				}
-				if($skewX) {
-					$dw->skewX($this->param['watermarktext']['skewx'][$type]);
-				}
-				if($skewY) {
-					$dw->skewY($this->param['watermarktext']['skewy'][$type]);
-				}
-				$dw->annotation($this->param['watermarktext']['shadowx'][$type], $this->param['watermarktext']['shadowy'][$type], escapeshellcmd(pack('H*', $this->param['watermarktext']['text'][$type])));
-				$canvas->drawImage($dw);
-
-			}
-
-			$dw->setFillColor(new ImagickPixel($this->param['watermarktext']['shadowcolor'][$type]));
+			$dw->setFontSize($fontSize);
+			$dw->setFillColor($fontColor);
 			$dw->setGravity($gravity);
-			if($translate) {
-				$dw->translate($this->param['watermarktext']['translatex'][$type], $this->param['watermarktext']['translatey'][$type]);
-			}
-			if($skewX) {
-				$dw->skewX($this->param['watermarktext']['skewx'][$type]);
-			}
-			if($skewY) {
-				$dw->skewY($this->param['watermarktext']['skewy'][$type]);
-			}
-			$dw->rotate($angle);
-			$dw->annotation(0, 0, escapeshellcmd(pack('H*', $this->param['watermarktext']['text'][$type])));
+			if($tx || $ty) $dw->translate($tx, $ty);
+			if($skX) $dw->skewX($skX);
+			if($skY) $dw->skewY($skY);
+			if($angle != 0) $dw->rotate($angle);
+			$dw->annotation(0, 0, $txtRaw);
+			$textLayer->drawImage($dw);
+			$dw->destroy();
 
-			$canvas->drawImage($dw);
+			if($opacity < 1.0) {
+				$textLayer->setImageAlphaChannel(Imagick::ALPHACHANNEL_ACTIVATE);
+				$textLayer->evaluateImage(Imagick::EVALUATE_MULTIPLY, $opacity, Imagick::CHANNEL_ALPHA);
+			}
+
+			$canvas->compositeImage($textLayer, Imagick::COMPOSITE_OVER, 0, 0);
+			$textLayer->destroy();
 
 			$result = $canvas->writeImage($this->target);
 			$canvas->destroy();
-			$dw->destroy();
+
 			if(!$result) {
 				return -3;
 			}
 		}
+		return 1;
+	}
+
+	function normalizeColor($color, $default = '#ffffff') {
+		$color = trim((string)$color);
+		if($color === '') {
+			return $default;
+		}
+		if(preg_match('/^\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}$/', $color)) {
+			[$r, $g, $b] = array_map('intval', explode(',', $color));
+			return 'rgb('.max(0, min(255, $r)).','.max(0, min(255, $g)).','.max(0, min(255, $b)).')';
+		}
+		if(preg_match('/^(#[0-9a-fA-F]{3,8}|rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)|rgba\(\s*[\d.,\s]+\)|[a-zA-Z]{3,20})$/', $color)) {
+			return $color;
+		}
+		return $default;
+	}
+
+	function Transform($source) {
+		if(!extension_loaded('imagick')) {
+			return 0;
+		}
+		$im = new Imagick(realpath($source));
+		$im->setImageFormat('jpg');
+		if(!$im->writeImage($source)) {
+			$im->destroy();
+			return -3;
+		}
+		$im->destroy();
 		return 1;
 	}
 

@@ -1,0 +1,295 @@
+{
+    "Title": "Discuz! Style",
+    "Version": "X5.0",
+    "Time": "2026-07-16 22:13",
+    "From": "Shiguang Notes",
+    "Data": {
+        "styleid": "16",
+        "name": "X5 Blog Template",
+        "desc": "X5 Blog Template, built specifically for blogs. Optimized for the aggregated homepage, forum list, and thread view; you can set the aggregated homepage as the site homepage and import DIY files automatically.",
+        "available": "1",
+        "templateid": "15",
+        "extstyle": "",
+        "version": "X5.0",
+        "tplname": "X5 Blog Template",
+        "directory": ".\/template\/discuz_blog",
+        "copyright": "Discuz!",
+        "style": {
+            "menuhoverbgcolor": "#0051cc",
+            "menucurbgcolor": "#0051cc",
+            "lightlink": "#ccc",
+            "floatbgcolor": "#FFF",
+            "dropmenubgcolor": "#FEFEFE",
+            "floatmaskbgcolor": "#000",
+            "dropmenuborder": "#eeeeee",
+            "specialbg": "#d6e4ff",
+            "specialborder": "#d6e4ff",
+            "commonbg": "#F9f9f9",
+            "commonborder": "#eeeeee",
+            "inputbg": "#FFF",
+            "stypeid": "1",
+            "inputborderdarkcolor": "#e3e3e3",
+            "headerbgcolor": "",
+            "headerborder": "0",
+            "sidebgcolor": "#E8F0F7",
+            "msgfontsize": "14px",
+            "bgcolor": "#f7f9fa",
+            "noticetext": "#F26C4F",
+            "highlightlink": "#0066ff",
+            "link": "#333",
+            "lighttext": "#999",
+            "midtext": "#666",
+            "tabletext": "#333",
+            "smfontsize": "0.83em",
+            "threadtitlefont": "Tahoma,Helvetica,'Microsoft Yahei',sans-serif",
+            "threadtitlefontsize": "16px",
+            "smfont": "Tahoma,Helvetica,sans-serif",
+            "titlebgcolor": "#E5EDF2",
+            "fontsize": "12px\/1.5",
+            "font": "Tahoma,Helvetica,'Microsoft Yahei',sans-serif",
+            "styleimgdir": "template\/discuz_blog\/static\/",
+            "imgdir": "",
+            "boardimg": "logo.png",
+            "searchimg": "logo_sc.svg",
+            "touchimg": "logo_m.svg",
+            "available": "",
+            "headertext": "#444",
+            "footertext": "#666",
+            "menubgcolor": "#0066ff",
+            "menutext": "#0066ff",
+            "menuhovertext": "#FFF",
+            "wrapbg": "#FFF",
+            "wrapbordercolor": "#CCC",
+            "contentwidth": "630px",
+            "contentseparate": "#d6e4ff",
+            "inputborder": "#e3e3e3",
+            "btnbg": "#d6e4ff",
+            "btntxt": "#0066ff",
+            "btnbga": "#0066ff",
+            "btntxta": "#ffffff"
+        },
+        "var": {
+            "template": {
+                "displayorder": "0",
+                "title": "Interface Settings",
+                "description": "",
+                "variable": "template",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "blog_mod": {
+                "displayorder": "1",
+                "title": "Blog Mode",
+                "description": "",
+                "variable": "blog_mod",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "template_top": {
+                "displayorder": "10",
+                "title": "Template Header",
+                "description": "",
+                "variable": "template_top",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "is_search": {
+                "displayorder": "11",
+                "title": "Search Box",
+                "description": "Toggle the top search box",
+                "variable": "is_search",
+                "type": "radio",
+                "value": "0",
+                "extra": ""
+            },
+            "is_fixtop": {
+                "displayorder": "12",
+                "title": "Fixed Top Navigation",
+                "description": "When scrolling up, the main navigation appears at the top of the screen immediately",
+                "variable": "is_fixtop",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "top_navnum": {
+                "displayorder": "13",
+                "title": "Number of Navigation Items",
+                "description": "Maximum number of navigation items before showing \"More\"",
+                "variable": "top_navnum",
+                "type": "number",
+                "value": "8",
+                "extra": ""
+            },
+            "top_nav_widthauto": {
+                "displayorder": "14",
+                "title": "Auto-width Navigation",
+                "description": "Select Yes for auto-width navigation, No for fixed width",
+                "variable": "top_nav_widthauto",
+                "type": "radio",
+                "value": "0",
+                "extra": ""
+            },
+            "top_nav_bgc": {
+                "displayorder": "15",
+                "title": "Navigation Background Color",
+                "description": "Set the navigation background color; leave blank for the default white",
+                "variable": "top_nav_bgc",
+                "type": "color",
+                "value": "",
+                "extra": ""
+            },
+            "top_nav_dark": {
+                "displayorder": "16",
+                "title": "Dark Navigation Background",
+                "description": "Used with the navigation background color above; if a dark background is set and this option is Yes, navigation text is shown in white",
+                "variable": "top_nav_dark",
+                "type": "radio",
+                "value": "0",
+                "extra": ""
+            },
+            "top_fastnav": {
+                "displayorder": "17",
+                "title": "Quick Navigation",
+                "description": "Show quick navigation in the username dropdown",
+                "variable": "top_fastnav",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "sider_tool": {
+                "displayorder": "20",
+                "title": "Side Toolbar",
+                "description": "",
+                "variable": "sider_tool",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "sider_wechat": {
+                "displayorder": "22",
+                "title": "WeChat Support",
+                "description": "",
+                "variable": "sider_wechat",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "sider_wechat_qrcode": {
+                "displayorder": "23",
+                "title": "WeChat Support QR Code",
+                "description": "",
+                "variable": "sider_wechat_qrcode",
+                "type": "uploadimage",
+                "value": "template\/discuz_blog\/static\/images\/wechat.jpg",
+                "extra": ""
+            },
+            "sider_wechat_txt": {
+                "displayorder": "24",
+                "title": "WeChat Support Caption",
+                "description": "",
+                "variable": "sider_wechat_txt",
+                "type": "text",
+                "value": "Follow Our Official Account",
+                "extra": ""
+            },
+            "sider_fastpost": {
+                "displayorder": "25",
+                "title": "Quick Post",
+                "description": "",
+                "variable": "sider_fastpost",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "template_bottom": {
+                "displayorder": "30",
+                "title": "Template Footer",
+                "description": "",
+                "variable": "template_bottom",
+                "type": "styleTitle",
+                "value": "",
+                "extra": ""
+            },
+            "bottom_bgc": {
+                "displayorder": "31",
+                "title": "Footer Background Color",
+                "description": "Set the footer background color",
+                "variable": "bottom_bgc",
+                "type": "color",
+                "value": "#333333",
+                "extra": ""
+            },
+            "bottom_dark": {
+                "displayorder": "32",
+                "title": "Dark Footer Background",
+                "description": "Used with the footer background color above; if a dark background is set and this option is Yes, footer text is shown in white",
+                "variable": "bottom_dark",
+                "type": "radio",
+                "value": "1",
+                "extra": ""
+            },
+            "bottom_qrcode": {
+                "displayorder": "33",
+                "title": "QR Code",
+                "description": "Leave blank to show the default image; if both QR code and caption are blank, nothing is shown",
+                "variable": "bottom_qrcode",
+                "type": "uploadimage",
+                "value": "template\/discuz_blog\/static\/images\/ewm_a.jpg",
+                "extra": ""
+            },
+            "bottom_qrcodetxt": {
+                "displayorder": "34",
+                "title": "QR Code Caption",
+                "description": "Leave blank to show the default text; if both QR code and caption are blank, nothing is shown",
+                "variable": "bottom_qrcodetxt",
+                "type": "text",
+                "value": "Follow Our Official Account",
+                "extra": ""
+            },
+            "bottom_txt": {
+                "displayorder": "35",
+                "title": "Footer Text",
+                "description": "",
+                "variable": "bottom_txt",
+                "type": "text",
+                "value": "For copyright, report, complaint, and feedback matters, please email admin@discuz.vip",
+                "extra": ""
+            },
+            "viewthread": {
+                "displayorder": "36",
+                "title": "Thread View",
+                "description": "",
+                "variable": "viewthread",
+                "type": "stylePage",
+                "value": "",
+                "extra": ""
+            },
+            "viewthread_pl": {
+                "displayorder": "37",
+                "title": "Enable comments",
+                "description": "",
+                "variable": "viewthread_pl",
+                "type": "radio",
+                "value": "0",
+                "extra": ""
+            }
+        },
+        "diy": [
+            {
+                "filename": "forum_forumdisplay.php",
+                "tplname": "forum\/forumdisplay"
+            },
+            {
+                "filename": "forum_index_portal.php",
+                "tplname": "forum\/index_portal"
+            },
+            {
+                "filename": "forum_viewthread.php",
+                "tplname": "forum\/viewthread"
+            }
+        ]
+    }
+}

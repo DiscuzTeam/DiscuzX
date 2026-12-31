@@ -101,5 +101,11 @@ class table_common_member_profile extends discuz_table_archive {
 		}
 		return $birthlist;
 	}
-}
 
+	public function insert($data, $return_insert_id = false, $replace = false, $silent = false) {
+		if(is_array($data) && !array_key_exists('fields', $data)) {
+			$data['fields'] = '{}';
+		}
+		return parent::insert($data, $return_insert_id, $replace, $silent);
+	}
+}
